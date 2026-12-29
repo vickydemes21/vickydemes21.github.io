@@ -1,8 +1,8 @@
 /* Accueil : le KUKA iiwa de NOVA_05, vu strictement de profil et boulonné sur son socle.
-   La pince suit le pointeur, ou la ligne de projet survolée. */
+   La pince suit le pointeur, ou la ligne de projet survolée. Sans visiteur, elle va d'un poste à l'autre. */
 Atelier.definir('accueil', function (a) {
   'use strict';
-  const T = a.T, L0 = 760, H0 = 700, E = 510, O = [410, 650], SVG = 'http://www.w3.org/2000/svg';
+  const T = a.T, L0 = 760, H0 = 700, E = 510, O = [528, 650], SVG = 'http://www.w3.org/2000/svg';
   const bras = Iiwa.creer(T), rad = Math.PI / 180; a.aj(bras.groupe);
 
   /* Socle : bride en acier, quatre vis, massif. Le dessus est à z = 0. */
@@ -16,24 +16,37 @@ Atelier.definir('accueil', function (a) {
   cam.position.set(D, (O[1] - H0 / 2) / E, (O[0] - L0 / 2) / E); cam.lookAt(0, cam.position.y, cam.position.z);
   a.soleil({ pos: [3.2, 4.2, 2.6], cible: [0, .5, 0], etendue: 1.4, force: 2.1 }); a.scene.environmentIntensity = .72;
 
-  /* Consigne à l'écran (repère 760 x 700) vers un point atteignable du plan de travail. */
-  const cible = (g) => {
-    const u = (g[0] - O[0]) / E, m0 = Math.abs(u), bas = m0 < .42 ? .34 + Math.sqrt(.1764 - m0 * m0) : m0 < .56 ? .34 - (m0 - .42) * 1.7 : .1, z = Math.max(bas, (O[1] - g[1]) / E) - .34;
-    const r = Math.hypot(u, z), k = r > .86 ? .86 / r : r < .5 ? .5 / (r || 1) : 1; return [0, u * k, Math.max(.1, z * k + .34)];
+  /* Le bras travaille dans le plan de l'écran, à gauche de son socle : seuls A2, A4 et A6 tournent, il reste donc de profil et son coude ne
+     change jamais de côté. x : distance au socle, z : hauteur, en mètres. L'outil est vertical près de la table et se relève en hauteur.
+     Cinématique inverse exacte : triangle épaule, coude, poignet, dont deux côtés mesurent 400 mm. Les bords de la zone de travail (bras tendu,
+     bras replié, table, socle) sont arrondis : à leur approche la cible ralentit au lieu de buter, et aucun axe ne s'emballe. */
+  const EP = .34, OUT = .126, borne = (v, m, n) => Math.max(m, Math.min(n, v)), doux = a.doux;
+  const mou = (v, m, n, s) => m + s * Math.log1p(Math.exp((n - s * Math.log1p(Math.exp((n - v) / s)) - m) / s));
+  const pose = (x, z) => {
+    z = mou(z, .1, 1.4, .02); x = mou(x, .4 - .23 * doux((z - .45) / .75), 2, .03);
+    const f = Math.PI - 1.15 * doux((z - .36) / .8), px = x - OUT * Math.sin(f), py = z - EP - OUT * Math.cos(f), k = Math.acos(mou(Math.hypot(px, py), .45, .76, .02) / .8), g = Math.atan2(px, py);
+    return [g - k, -2 * k, f - g - k];
   };
-  /* Le bras travaille dans le plan de l'écran : seuls A2, A4 et A6 tournent, il reste donc de profil. La cinématique inverse est exacte :
-     direction de l'outil d'abord, puis triangle épaule, coude, poignet (deux segments de 400 mm). Pour changer de côté, les trois angles
-     changent de signe : le bras se redresse et bascule par-dessus son épaule. */
-  const repos = [175, 330]; let but = repos.slice(), cur = [240, 220], dernier = 0, manuel = false, reste = 0, cote = 1; const w = [0, 0, 0];
-  const angles = (c) => {
-    const x = -c[1] * cote, y = c[2] - .34, f = Math.min(Math.PI, Math.atan2(x, y) + .9), px = x - .126 * Math.sin(f), py = y - .126 * Math.cos(f), g = Math.atan2(px, py), k = Math.acos(Math.min(1, Math.hypot(px, py) / .8));
-    return [(g - k) * cote, -2 * k * cote, (f - g - k) * cote];
-  };
+  const bout = ([a2, a4, a6]) => { const v = a2 - a4, f = v + a6; return [.4 * (Math.sin(a2) + Math.sin(v)) + OUT * Math.sin(f), EP + .4 * (Math.cos(a2) + Math.cos(v)) + OUT * Math.cos(f)]; };
+  const poser = (q) => bras.poser([-Math.PI / 2, q[0], 0, q[1], 0, q[2], 0]);
+
+  /* Commande dans l'espace des articulations, en deux étages : une consigne à vitesse bornée, les trois axes partant et arrivant ensemble,
+     puis un filtre du second ordre sans dépassement. Passer d'une pose à l'autre ne traverse donc aucune singularité. */
+  const VITESSE = 7, REPONSE = 20, H = 1 / 240, POSTES = [[.76, .1], [.47, .3], [.62, .1], [.8, .42]];
+  let but = pose(...POSTES[1]), ref = but.slice(), etat = but.slice(), dernier = -9, manuel = false, reste = 0, trajet = null, poste = 1; const w = [0, 0, 0];
   const unPas = () => {
-    cur[0] += (but[0] - cur[0]) * .2; cur[1] += (but[1] - cur[1]) * .2; const u = cur[0] - O[0]; if (Math.abs(u) > 24) cote = u < 0 ? 1 : -1;
-    const v = angles(cible(cur)), q = bras.q.slice(); [1, 3, 5].forEach((i, n) => { w[n] = Math.max(-2.6, Math.min(2.6, w[n] + ((v[n] - q[i]) * 49 - w[n] * 14) / 60)); q[i] += w[n] / 60; }); bras.poser(q);
+    const e = but.map((v, i) => v - ref[i]), n = Math.max(...e.map(Math.abs)), k = n > VITESSE * H ? VITESSE * H / n : 1; ref = ref.map((v, i) => v + e[i] * k);
+    etat = etat.map((v, i) => { w[i] += (REPONSE * REPONSE * (ref[i] - v) - 2 * REPONSE * w[i]) * H; return v + w[i] * H; });
   };
-  bras.poser([-Math.PI / 2, 0, 0, 0, 0, 0, 0]); angles(cible(cur)).forEach((v, n) => { bras.q[1 + 2 * n] = v; }); bras.poser(bras.q.slice());
+  /* Trajet d'un poste à l'autre : monter, traverser, descendre, avec des angles arrondis et un seul départ arrêté. */
+  const tracer = (A, B) => {
+    const haut = Math.max(A[1], B[1], .4) + .12, P = [A, [A[0], haut], [B[0], haut], B], L = [A]; let l = 0; const D = [0];
+    for (let i = 1; i < 3; i++) { const p = P[i], u = P[i - 1], v = P[i + 1], dp = Math.hypot(u[0] - p[0], u[1] - p[1]), dv = Math.hypot(v[0] - p[0], v[1] - p[1]), r = Math.min(.13, dp / 2, dv / 2), q = (o, d) => [p[0] + (o[0] - p[0]) * r / (d || 1), p[1] + (o[1] - p[1]) * r / (d || 1)], a1 = q(u, dp), b1 = q(v, dv); for (let t = 0; t <= 16; t++) { const s = t / 16; L.push([0, 1].map((c) => a1[c] * (1 - s) * (1 - s) + 2 * p[c] * s * (1 - s) + b1[c] * s * s)); } }
+    L.push(B); for (let i = 1; i < L.length; i++) { l += Math.hypot(L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]); D.push(l); }
+    return { L, D, l, t: 0, T: .7 + l * 1.5, B };
+  };
+  const suivre = (tr, dt) => { tr.t += dt; const u = borne(tr.t / tr.T, 0, 1), s = tr.l * u * u * u * (10 + u * (6 * u - 15)); let i = 1; while (i < tr.D.length - 1 && tr.D[i] < s) i++; const k = (s - tr.D[i - 1]) / (tr.D[i] - tr.D[i - 1] || 1), A = tr.L[i - 1], B = tr.L[i]; but = pose(A[0] + (B[0] - A[0]) * k, A[1] + (B[1] - A[1]) * k); };
+  poser(etat);
 
   /* Cotes, bâti et viseur, en vectoriel par-dessus la scène. */
   const g = document.createElementNS(SVG, 'g'); a.calque.querySelector('svg').append(g);
@@ -42,12 +55,12 @@ Atelier.definir('accueil', function (a) {
   forme('path', { d: `M${O[0] - 180} ${sol}H${O[0] + 180}` + hach });
   const cotes = [340, 400, 400, 126].map((v) => { const c = forme('g', {}); const t = forme('text', { 'text-anchor': 'middle', dy: 5, fill: 'currentColor', 'font-family': 'var(--mono)' }, c); t.textContent = v; return { c, l: forme('path', {}, c), t }; });
   const viseur = forme('g', { stroke: 'var(--accent)', 'stroke-width': 1.5, fill: 'none' }); forme('circle', { r: 11 }, viseur); const croix = forme('path', { d: 'M-19 0H-5M5 0H19M0-19V-5M0 5V19' }, viseur); croix.style.cssText = 'stroke:var(--accent);opacity:1';
-  const axes = [...document.querySelectorAll('[data-axe]')], sens = [1, 1, 1]; let premier = 3;
+  const axes = [...document.querySelectorAll('[data-axe]')], sens = [1, 1, 1]; let premier = 3, vis = bout(but);
   const ecran = (p) => [O[0] + E * p[1], O[1] - E * p[2]], f = (n) => n.toFixed(1);
   const dessinerCotes = () => {
     const M = bras.T, pt = (i) => ecran([0, M[i][10], M[i][11]]), P = [pt(0), pt(2), pt(4), ecran([0, M[5][10] + M[5][7] * .19, M[5][11] + M[5][8] * .19]), ecran(bras.E)], k = Math.max(1, Math.min(2, 610 / (a.L || 760)));
     const cx = (i) => (P[i + 1][0] - P[i][0]) * (P[i + 2][1] - P[i + 1][1]) - (P[i + 1][1] - P[i][1]) * (P[i + 2][0] - P[i + 1][0]);
-    [(Math.abs(P[2][0] - P[0][0]) > 60 ? P[2][0] : P[4][0]) < P[0][0] ? 1 : -1, cx(1) < 0 ? 1 : -1, cx(2) < 0 ? 1 : -1].forEach((c, i) => { sens[i] += (c - sens[i]) * (premier > 0 ? 1 : .14); }); premier--;
+    [1, cx(1) < 0 ? 1 : -1, cx(2) < 0 ? 1 : -1].forEach((c, i) => { sens[i] += (c - sens[i]) * (premier > 0 ? 1 : .14); }); premier--;
     cotes.forEach((c, i) => {
       const p = P[i], q = P[i + 1], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, sg = sens[[0, 1, 1, 2][i]], nx = -sg * dy / l, ny = sg * dx / l, o = [92, 76, 76, 66][i], A = [p[0] + nx * o, p[1] + ny * o], B = [q[0] + nx * o, q[1] + ny * o], h = A[1] < B[1] ? A : B;
       const lx = (A[0] + B[0]) / 2 + nx / (Math.abs(sg) || 1) * 26 * k, bord = lx > L0 - 14 * k || lx < 14 * k, x = bord ? Math.max(-14, Math.min(774, h[0])) : lx, y = bord ? h[1] - 11 * k : (A[1] + B[1]) / 2 + ny / (Math.abs(sg) || 1) * 18 * k;
@@ -56,24 +69,25 @@ Atelier.definir('accueil', function (a) {
       /* Une cote vue en raccourci n'a pas de sens : elle s'efface pendant que le bras pivote. */
       const vrai = [340, 400, 400, 126][i] / 1000 * E; c.c.setAttribute('opacity', f(Math.max(0, Math.abs(sg) * 2 - 1) * Math.max(0, Math.min(1, (l / vrai - .9) * 14))));
     });
-    const t = ecran(cible(cur)); viseur.setAttribute('transform', `translate(${f(t[0])} ${f(t[1])})`);
+    const t = ecran([0, -vis[0], vis[1]]); viseur.setAttribute('transform', `translate(${f(t[0])} ${f(t[1])})`);
     axes.forEach((e, i) => { e.textContent = String(Math.round(bras.q[i] / rad)).replace('-', '\u2212') + '°'; });
   };
 
   /* Pointeur sur toute la première section, et survol de la liste de projets. */
-  const zone = a.hote.closest('[data-zone-bras]') || a.hote, viser = (x, y) => { but = [x, y]; dernier = a.t; manuel = true; if (a.enPause) { for (let i = 0; i < (a.reduit ? 160 : 0); i++) unPas(); a.demander(); } };
-  a.ecoute(zone, 'pointermove', (e) => { const r = a.hote.getBoundingClientRect(), x = (e.clientX - r.left) * L0 / r.width; if (x > -10) viser(Math.min(738, x), (e.clientY - r.top) * H0 / r.height); });
-  zone.querySelectorAll('[data-vise]').forEach((l) => ['pointerenter', 'focus'].forEach((t) => a.ecoute(l, t, () => { const r = a.hote.getBoundingClientRect(), b = l.getBoundingClientRect(); viser(36, Math.max(120, Math.min(600, (b.top + b.height / 2 - r.top) * H0 / r.height))); })));
-  a.ecoute(zone, 'pointerleave', () => { but = repos.slice(); dernier = a.t; });
+  const zone = a.hote.closest('[data-zone-bras]') || a.hote, viser = (x, y) => { but = pose((O[0] - x) / E, (O[1] - y) / E); vis = bout(but); trajet = null; dernier = a.t; manuel = true; if (a.enPause) { if (a.reduit) { ref = but.slice(); etat = but.slice(); w.fill(0); poser(etat); } a.demander(); } };
+  a.ecoute(zone, 'pointermove', (e) => { const r = a.hote.getBoundingClientRect(), x = (e.clientX - r.left) * L0 / r.width; viser(Math.max(20, x), (e.clientY - r.top) * H0 / r.height); });
+  zone.querySelectorAll('[data-vise]').forEach((l) => ['pointerenter', 'focus'].forEach((t) => a.ecoute(l, t, () => { const r = a.hote.getBoundingClientRect(), b = l.getBoundingClientRect(); viser(20, Math.max(120, Math.min(600, (b.top + b.height / 2 - r.top) * H0 / r.height))); })));
+  a.ecoute(zone, 'pointerleave', () => { dernier = Math.min(dernier, a.t - 3.6); });
 
   return {
-    /* Sans pointeur, un cycle lent de prise et de dépose, toujours du même côté : le bras reste ainsi de profil. */
+    /* Sans pointeur : un trajet, une seconde d'arrêt sur le poste, puis le suivant. */
     pas(dt, t) {
-      if (t - dernier > (manuel ? 5 : 2.6)) { const s = [[96, 358], [80, 514], [104, 328], [230, 198], [300, 224], [196, 498], [176, 348]], i = Math.floor((t - dernier) / 2.4) % s.length; but = s[i]; }
-      reste = Math.min(reste + dt * 60, 3); while (reste >= 1) { unPas(); reste--; }
+      if (t - dernier > (manuel ? 4.5 : .8)) { if (!trajet || trajet.t > trajet.T + 1) { poste = (poste + 1) % POSTES.length; trajet = tracer(trajet ? trajet.B : bout(but), POSTES[poste]); } suivre(trajet, dt); }
+      reste = Math.min(reste + dt / H, 24); while (reste >= 1) { unPas(); reste--; } poser(etat);
+      if (trajet) { const k = 1 - Math.exp(-dt * 9); vis = vis.map((x, i) => x + (trajet.B[i] - x) * k); }
     },
     avantRendu: dessinerCotes,
     taille(l, h) { g.setAttribute('transform', `scale(${l / L0} ${h / H0})`); },
-    etat: () => ({ q: bras.q, E: bras.E, cible: cible(cur), but, cur, cote, coude: [bras.T[4][10], bras.T[4][11]] }), viser
+    etat: () => ({ q: bras.q, E: bras.E, cible: bout(but), coude: [bras.T[4][10], bras.T[4][11]] }), viser
   };
 });

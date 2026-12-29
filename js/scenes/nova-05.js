@@ -1,5 +1,5 @@
 /* NOVA_05 : commande d'un bras KUKA iiwa sous l'eau.
-   1. le cœur de commande, écrit pour cette page à partir des équations du rapport ;
+   1. le cœur de commande, écrit pour cette page à partir des équations du projet ;
    2. la scène du fond marin et le vecteur d'état en direct ;
    3. la scène de l'espace nul ;
    4. les graphiques. */
@@ -17,74 +17,107 @@
   /* Factorisation de Cholesky de J J^T + l2 I. */
   const cholesky = (J, l2) => { const L = []; for (let i = 0; i < 6; i++) { L.push([0, 0, 0, 0, 0, 0]); for (let j = 0; j <= i; j++) { let s = i === j ? l2 : 0; for (let k = 0; k < 7; k++) s += J[k][i] * J[k][j]; for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k]; L[i][j] = i === j ? Math.sqrt(Math.max(s, 1e-14)) : s / L[j][j]; } } return L; };
   const resoudre = (L, b) => { const y = b.slice(); for (let i = 0; i < 6; i++) { for (let k = 0; k < i; k++) y[i] -= L[i][k] * y[k]; y[i] /= L[i][i]; } for (let i = 5; i >= 0; i--) { for (let k = i + 1; k < 6; k++) y[i] -= L[k][i] * y[k]; y[i] /= L[i][i]; } return y; };
-  /* Équation maîtresse du rapport : dq = J#(e) + (I - J#J) g, avec J# = J^T (J J^T + lambda^2 I)^-1. */
+  /* Équation maîtresse du projet : dq = J#(e) + (I - J#J) g, avec J# = J^T (J J^T + lambda^2 I)^-1. */
   const commander = (J, e, g) => { const L = cholesky(J, LAMBDA * LAMBDA), r = e.slice(); if (g) for (let i = 0; i < 6; i++) for (let k = 0; k < 7; k++) r[i] -= J[k][i] * g[k]; const y = resoudre(L, r); return J.map((c, k) => (g ? g[k] : 0) + c[0] * y[0] + c[1] * y[1] + c[2] * y[2] + c[3] * y[3] + c[4] * y[4] + c[5] * y[5]); };
   const manipulabilite = (J) => { const L = cholesky(J, 0); return L.reduce((s, l, i) => s * l[i], 1); };
   /* Écart d'orientation entre la pose et une pince verticale tournée de lacet. */
   const ecartRot = (M, lacet) => { const c = Math.cos(lacet), s = Math.sin(lacet), D = [[c, s, 0], [s, -c, 0], [0, 0, -1]], e = [0, 0, 0]; for (let i = 0; i < 3; i++) { const v = croix([M[i * 3], M[i * 3 + 1], M[i * 3 + 2]], D[i]); e[0] += v[0] / 2; e[1] += v[1] / 2; e[2] += v[2] / 2; } return e; };
-  /* Barrière d'obstacle du rapport (équation 3.15). */
+  /* Pénalité d’obstacle du projet. */
   const barriere = (d) => (d < SEUIL ? borne(1 / (Math.max(d, 0) + EPS) - 2, 0, 10) : 0);
   const versSegment = (p, a, b) => { const u = moins(b, a), t = borne(sc(moins(p, a), u) / (sc(u, u) || 1), 0, 1); return plus(a, u, t); };
 
 
   /* Simulation du plan de travail, dans le repère du robot (x vers l'avant, z vers le haut, mètres).
      decors : objets fixes { pts: nuage de points de leur surface } ou mobiles { centre(t, courant), r }.
-     cibles : { p: point de saisie, lacet: orientation de la pince par rapport au rayon }. */
+     cibles : { p: point de saisie, lacet: orientation de la pince par rapport au rayon }.
+     Le détour, que l'agent entraîné choisit dans le projet, vient ici d'un calcul d'anticipation : parmi quelques trajets
+     lisses, le plus court qui passe à distance des obstacles, dont la dérive est connue. */
   const OUTIL = .185, SEGMENTS = [[0, 2, .085], [2, 4, .082], [4, 6, .078], [6, 7, .06]];
+  const EPAULE = .34, SEGMENT = .4, POIGNET = .081 + OUTIL, GAIN = 9, GAIN_POSTURE = 5, VMAX = 2.5, SAISIE = .55, GARDE = .03;
+  /* Course de 0 à 1 sans à-coup : vitesse et accélération nulles aux deux bouts. */
+  const course = (x) => { x = borne(x, 0, 1); return x * x * x * (10 - 15 * x + 6 * x * x); };
+  /* Bras dans un plan vertical, coude en haut, pince vers le bas : angles des axes 1 à 6 pour la pointe en (azimut, rayon, hauteur). */
+  const posture = (az, r, z) => { const h = z + POIGNET - EPAULE, d = (r * r + h * h - 2 * SEGMENT * SEGMENT) / (2 * SEGMENT * SEGMENT), a = Math.acos(borne(d, -1, 1)), b = Math.atan2(r, h) - a / 2; return [az, b, 0, -a, 0, PI - b - a, 0]; };
   function Simulation(bras, decors, cibles, sol) {
     const h = (() => { let s = 7; return () => { s = (s + 0x6D2B79F5) >>> 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; })();
-    const gauss = () => Math.sqrt(-2 * Math.log(h() + 1e-9)) * Math.cos(2 * PI * h());
-    const s = { q: [-.35, .25, 0, -1.55, 0, 1.25, 0], qp: null, t: 0, n: 0, decision: 0, dx: [0, 0, 0], dxp: [0, 0, 0], obs: new Float64Array(47), courant: .2, espaceNul: true, cible: 0, suivante: null, phase: 'approche', attente: 0, pince: 1, depart: null, echos: [[], []], xref: null, dMin: 1, trace: [], dq: [0, 0, 0, 0, 0, 0, 0], dqn: [0, 0, 0, 0, 0, 0, 0], delta: 0, sens: 1 };
-    s.qp = s.q.slice(); s.T = bras.fk(s.q); s.E = bras.bout(s.T); s.depart = s.E.slice(); s.w = .1;
-    const posture = [0, .45, 0, -1.55, 0, 1.1, 0];
-    s.position = (d) => (d.r ? d.c : null);
+    const gauss = () => Math.sqrt(-2 * Math.log(h() + 1e-9)) * Math.cos(2 * PI * h()), nul = () => [0, 0, 0, 0, 0, 0, 0];
+    const s = { q: posture(-.9, .5, .2), qp: null, t: 0, n: 0, decision: 0, dx: [0, 0, 0], dxp: [0, 0, 0], obs: new Float64Array(47), courant: .2, derive: .2, espaceNul: true, cible: 0, suivante: null, phase: 'approche', attente: 0, pince: 1, echos: [[], []], dMin: 1, trace: [], dq: nul(), delta: 0, sens: 1, marge: 1 };
+    s.qp = s.q.slice(); s.T = bras.fk(s.q); s.E = bras.bout(s.T); s.w = .1;
+    cibles.forEach((c) => { c.az = Math.atan2(c.p[1], c.p[0]); c.r = Math.hypot(c.p[0], c.p[1]); });
     /* Point le plus proche de p sur la surface d'un objet. */
     const proche = (d, p) => { if (d.r) { const u = moins(p, d.c), n = norme(u) || 1; return { d: n - d.r, p: plus(d.c, u, d.r / n) }; } let m = 1e9, k = 0; const P = d.pts; for (let i = 0; i < P.length; i += 3) { const x = P[i] - p[0], y = P[i + 1] - p[1], z = P[i + 2] - p[2], v = x * x + y * y + z * z; if (v < m) { m = v; k = i; } } return { d: Math.sqrt(m), p: [P[k], P[k + 1], P[k + 2]] }; };
     s.capsules = (T, E) => SEGMENTS.map(([a, b, r]) => [a ? org(T[a]) : [0, 0, 0], org(T[b]), r]).concat([[org(T[7]), E, .05]]);
     /* Un flotteur touché par le bras est repoussé : il est au bout d'une corde. */
-    const flotteurs = (T, E) => { const C = s.capsules(T, E); decors.forEach((d) => { if (!d.r) return; const v = d.centre(s.t, s.courant); d.pousse = d.pousse || [0, 0, 0]; let c = plus(v, d.pousse, 1), touche = false; for (let k = 0; k < 2; k++) C.forEach(([a, b, r]) => { const q = versSegment(c, a, b), u = moins(c, q), n = norme(u) || 1, m = r + d.r + .004 - n; if (m > 0) { c = plus(c, u, m / n); touche = true; } }); const e = moins(c, v); d.pousse = touche ? e : [e[0] * .9, e[1] * .9, e[2] * .9]; d.c = c; }); };
+    const flotteurs = (T, E) => { const C = s.capsules(T, E); decors.forEach((d) => { if (!d.r) return; const v = d.centre(s.t, s.derive); d.pousse = d.pousse || [0, 0, 0]; let c = plus(v, d.pousse, 1), touche = false; for (let k = 0; k < 2; k++) C.forEach(([a, b, r]) => { const q = versSegment(c, a, b), u = moins(c, q), n = norme(u) || 1, m = r + d.r + .004 - n; if (m > 0) { c = plus(c, u, m / n); touche = true; } }); const e = moins(c, v); d.pousse = touche ? e : [e[0] * .9, e[1] * .9, e[2] * .9]; d.c = c; }); };
     s.sonars = (T) => [plus(plus(org(T[7]), axeZ(T[7]), .01), [T[7][3], T[7][4], T[7][5]], .075), plus(org(T[4]), axeZ(T[4]), .0)];
-    s.viser = (i) => { if (i !== s.cible) { s.suivante = i; if (s.phase !== 'atteinte') partir(); } };
-    const partir = () => { if (s.suivante == null) { if (s.cible + s.sens < 0 || s.cible + s.sens >= cibles.length) s.sens = -s.sens; s.cible += s.sens; } else s.cible = s.suivante; s.suivante = null; s.phase = 'degagement'; s.depart = s.E.slice(); s.haut = [s.E[0], s.E[1], Math.max(s.E[2], cibles[s.cible].p[2]) + .13]; if (s.E[2] - sol > .24) s.phase = 'approche'; s.trace.length = 0; };
-    const but = () => { const c = cibles[s.cible].p; if (s.phase === 'degagement') return s.haut; const r = Math.hypot(c[0] - s.E[0], c[1] - s.E[1]), th = Math.atan2(s.E[1], s.E[0]), rc = Math.hypot(c[0], c[1]), dt = Math.atan2(c[1], c[0]) - th, z = c[2] + .2 * doux((r - .012) / .16); if (Math.abs(dt) < .6) return [c[0], c[1], z]; const a = th + borne(dt, -.6, .6); return [rc * Math.cos(a), rc * Math.sin(a), z]; };
 
-    /* 10 Hz : ce que ferait l'agent. Ici un champ répulsif borné à +-0,1 m, de même forme que la barrière du rapport. */
-    const decider = (T) => {
-      const c = cibles[s.cible], cap = s.sonars(T), e = moins(c.p, s.E), D = norme(e), b = but(), ALL = [];
-      s.echos = cap.map((o) => decors.map((d, k) => ({ k, ...proche(d, o) })).sort((x, y) => x.d - y.d).slice(0, 5));
-      s.C = s.capsules(T, s.E); let m = 9; decors.forEach((d) => s.C.slice(1).forEach(([a, z, r]) => { for (let k = 0; k <= 2; k++) { const v = proche(d, plus(a, moins(z, a), k / 2)).d - r; if (v < m) { m = v; s.qui = decors.indexOf(d); } } })); s.dMin = Math.max(0, m);
-      let v = [0, 0, 0]; const u = unite(moins(b, s.E)), aile = plus(s.E, axeZ(T[7]), -.09), avant = plus(org(T[6]), moins(org(T[4]), org(T[6])), .4), pres = doux(D / .22);
-      decors.forEach((d) => [[s.E, .05], [aile, .06], [org(T[6]), .08], [avant, .08]].forEach(([p, r]) => { const x = proche(d, p), n = unite(moins(p, x.p)), f = barriere(x.d - r) * .042 * (s.phase === 'degagement' ? 1 : pres); if (!f) return; v = plus(v, n, f); const a = sc(u, n); if (a < .3) { let g = plus(u, n, -a); g = plus(g, [0, 0, 1], .35); v = plus(v, unite(g), f * .9); } }));
-      const recul = sc(v, u); if (recul < -.045) v = plus(v, u, -.045 - recul);
-      const nv = norme(v), mv = s.phase === 'degagement' ? .1 : .5 * D; if (nv > mv) v = v.map((x) => x * mv / nv);
-      const B = v.map((x) => borne(x, -.1, .1)); s.dxp = s.dx; s.dx = s.dx.map((x, i) => x + (B[i] - x) * .55);
-      const O = s.obs, sp = () => 1 + .02 * gauss(); let i = 0; e.forEach((x) => { O[i++] = borne(x, -1, 1); });
-      s.echos.forEach((l, j) => l.forEach((x) => { const n = unite(moins(x.p, cap[j])); O[i++] = borne(x.d * sp(), 0, 1); O[i++] = n[0]; O[i++] = n[1]; O[i++] = n[2]; })); O[i++] = borne(s.w / .21, 0, 1); s.dxp.forEach((x) => { O[i++] = x * 10; });
-      s.but = b; s.D = D; s.decision++;
+    /* Un trajet : la pince monte, tourne et redescend, les trois mouvements fondus. Retourne [azimut, rayon, hauteur, lacet]. */
+    const lieu = (P, t) => {
+      const x = t - P.t0 - P.attente, a = course(x / P.monte), b = course((x - P.duree + P.pose) / P.pose), c = course((x - P.a) / (P.duree - P.a - P.b)), f = 16 * c * c * (1 - c) * (1 - c), o = P.de, v = P.vers;
+      const r = [o[0] + (v[0] - o[0]) * c, o[1] + (v[1] - o[1]) * c + P.rayon * f, o[2] + (P.haut - o[2]) * a + (v[2] - P.haut) * b, o[3] + (v[3] - o[3]) * course(x / (P.duree - .7 * P.b))];
+      /* Départ en mouvement : la vitesse et l'accélération du moment s'éteignent en douceur. */
+      const y = (t - P.t0) / P.relais; if (P.v && y < 1) { const h1 = y * (1 + y * y * (-6 + y * (8 - 3 * y))) * P.relais, h2 = y * y * (.5 + y * (-1.5 + y * (1.5 - .5 * y))) * P.relais * P.relais; for (let i = 0; i < 4; i++) r[i] += P.v[i] * h1 + P.g[i] * h2; }
+      return r;
     };
-    /* 40 Hz : cinématique inverse amortie et espace nul. */
-    s.pas = () => {
-      s.t += DT; s.qp = s.q; let T = s.T = bras.fk(s.q); s.E = bras.bout(T); flotteurs(T, s.E);
-      if (s.n++ % 4 === 0) decider(T);
-      const c = cibles[s.cible], K = 3.6, v = moins(but(), s.E), n = norme(v), a = unite(v), L = Math.min(n, .1); s.xref = plus(plus(s.E, a, L), s.dx, 1);
-      const az = Math.atan2(s.E[1], s.E[0]); s.delta += (c.lacet - s.delta) * .04;
-      let r = moins(s.xref, s.E); const nr = norme(r); if (nr > .13) r = r.map((x) => x * .13 / nr);
-      const e = r.map((x) => K * x).concat(ecartRot(T[7], az + PI + s.delta).map((x) => K * x)), J = jacobien(T, s.E); s.w = manipulabilite(J);
-      let g = null; const el = org(T[4]);
-      if (s.espaceNul) {
-        const Je = jacobien(T, el, 3); let f = [0, 0, 0];
-        g = s.q.map((x, i) => -.35 * Math.pow(x / bras.limites[i], 5) + [.5, .12, .7, .12, .5, .1, 0][i] * ((i ? posture[i] : az) - x));
-        decors.forEach((d) => { const x = proche(d, el), p = barriere(x.d - .1); if (p) f = plus(f, unite(moins(el, x.p)), p * .45); }); const m = norme(f); if (m > 1.2) f = f.map((x) => x * 1.2 / m); s.fe = (s.fe || [0, 0, 0]).map((x, i) => x + (f[i] - x) * .12);
-        const r = Je.map((c) => 16 * sc(c, s.fe)), nr = Math.hypot(...r), kr = nr > 3 ? 3 / nr : 1; g = g.map((x, i) => x + r[i] * kr);
+    /* Distance d'un point à un segment, sans créer de tableau : elle est appelée des milliers de fois par trajet. */
+    const ecart = (x, y, z, a, b) => { const u = b[0] - a[0], v = b[1] - a[1], w = b[2] - a[2], t = borne(((x - a[0]) * u + (y - a[1]) * v + (z - a[2]) * w) / (u * u + v * v + w * w || 1), 0, 1); return Math.hypot(a[0] + u * t - x, a[1] + v * t - y, a[2] + w * t - z); };
+    let sommet = -1; const rocs = []; decors.forEach((d) => { if (!d.r) for (let i = 0; i < d.pts.length; i += 3 * 29) if (Math.hypot(d.pts[i], d.pts[i + 1]) < .75) { rocs.push(d.pts[i], d.pts[i + 1], d.pts[i + 2]); sommet = Math.max(sommet, d.pts[i + 2] + .09); } });
+    /* Marge la plus faible entre le bras et les obstacles sur le reste du trajet, au pas de 40 ms. La butée de l'axe 4 compte comme un obstacle. */
+    const marge = (P, depart, assez = 0) => {
+      let m = 1; const fin = P.t0 + P.attente + P.duree + SAISIE + .3;
+      /* Un premier passage quatre fois plus large écarte vite les mauvais trajets, et ce pas suffit pendant l'attente, bras immobile. */
+      for (const saut of assez > 0 ? [.16, .04] : [.04]) for (let t = depart; t < fin && m > assez; t += t + .16 < P.t0 + P.attente ? .16 : saut) {
+        const l = lieu(P, t), q = posture(l[0], l[1], l[2]), c = Math.cos(l[0]), n = Math.sin(l[0]), k = SEGMENT * Math.sin(q[1]), pt = (r, z) => [r * c, r * n, z], e = pt(k, EPAULE + SEGMENT * Math.cos(q[1])), w = plus(pt(l[1], l[2] + POIGNET), [n, -c, 0], .0607), f = pt(l[1], l[2] + OUTIL), b = pt(l[1], l[2]);
+        const C = [[pt(0, EPAULE), e, .082], [e, w, .078], [w, f, .06], [f, b, .05]]; m = Math.min(m, .5 * (2.07 + q[3]));
+        for (const d of decors) if (d.r) { const o = d.centre(t, s.derive); for (const [u, v, r] of C) m = Math.min(m, ecart(o[0], o[1], o[2], u, v) - r - d.r); }
+        if (l[2] < sommet) for (let i = 0; i < rocs.length; i += 3) for (let k = 2; k < 4; k++) m = Math.min(m, ecart(rocs[i], rocs[i + 1], rocs[i + 2], C[k][0], C[k][1]) - C[k][2]);
       }
-      let dq = commander(J, e, g); const pur = commander(J, e, null), der = .072 * s.courant * (1 + .45 * Math.sin(s.t * 1.7) + .25 * Math.sin(s.t * 4.1 + 1)), dc = commander(J, [.15 * der, der, 0, 0, 0, 0], null);
-      const max = Math.max(...dq.map(Math.abs)), k = max > 1.9 ? 1.9 / max : 1; s.dqn = dq.map((x, i) => (x - pur[i]) * k); s.dq = s.dq.map((x, i) => x + (dq[i] * k + dc[i] - x) * .5);
-      s.q = s.q.map((x, i) => borne(x + s.dq[i] * DT, -bras.limites[i], bras.limites[i]));
+      return m;
+    };
+    const RAYONS = [0, -.05, -.1, -.15, .04], MONTEES = [.12, .2, .28], ATTENTES = [0, .3, .7, 1.2, 1.8, 2.4], RETARDS = [.36, .65], ESSAIS = []; RAYONS.forEach((r) => MONTEES.forEach((m) => ATTENTES.forEach((a) => RETARDS.forEach((k) => ESSAIS.push([r, m, a, k, a + 1.2 * m + 1.6 * Math.abs(r) + .3 * k]))))); ESSAIS.sort((a, b) => a[4] - b[4]);
+    /* Un trajet dont la marge passe sous « seuil » est abandonné en route. Si aucun ne convient, la recherche reprend sans seuil, avec des attentes plus longues quand le bras est à l'arrêt. */
+    const tracer = (seuil = .012) => {
+      const c = cibles[s.cible], t = s.t, d = DT, A = s.plan, l = A ? lieu(A, t) : [Math.atan2(s.E[1], s.E[0]), Math.hypot(s.E[0], s.E[1]), s.E[2], s.delta], vers = [c.az, c.r, c.p[2], c.lacet]; let v = null, g = null;
+      if (A && t < A.t0 + A.attente + A.duree) { const l1 = lieu(A, t + d), l0 = lieu(A, t - d); v = l.map((x, i) => (l1[i] - l0[i]) / 2 / d); g = l.map((x, i) => (l1[i] - 2 * x + l0[i]) / d / d); if (Math.max(...v.map(Math.abs)) < .02) v = g = null; }
+      let mieux = null; const sursis = seuil < 0 && !v ? 2.7 : 0;
+      for (const [rayon, montee, attente, retard] of ESSAIS) {
+        if (v && attente) continue; const haut = Math.max(v ? l[2] : 0, Math.max(v ? vers[2] : l[2], vers[2]) + montee), angle = Math.abs(vers[0] - l[0]), P = { t0: t, attente: attente + sursis, de: l, vers, haut, rayon, v, g, relais: .6 };
+        P.monte = .34 + 1.0 * Math.max(0, haut - l[2]); P.pose = .42 + 1.0 * (haut - vers[2]); P.a = haut - l[2] < .05 ? 0 : P.monte * retard; P.b = P.pose * .36; P.duree = Math.max(P.a + P.b + Math.max(.36 + 4.4 * Math.abs(rayon), 1.875 * Math.max(angle, .5 * Math.abs(vers[3] - l[3]), 2 * Math.abs(vers[1] - l[1])) / VMAX), .62 * (P.monte + P.pose), P.pose, v ? P.relais + .1 : 0);
+        P.marge = marge(P, t, Math.max(seuil, mieux ? mieux.marge : -1)); if (!mieux || P.marge > mieux.marge) mieux = P; if (P.marge > GARDE) { mieux = P; break; }
+      }
+      if (seuil === .012 && mieux.marge <= seuil) tracer(-1); else s.plan = mieux;
+    };
+    /* Un changement de cible en plein mouvement attend, au besoin, qu'un trajet sûr existe. */
+    s.viser = (i) => { s.suivante = i === s.cible ? null : i; essayer(); };
+    const essayer = () => { if (s.suivante == null || s.phase === 'atteinte') return; const c = s.cible, p = s.plan, n = s.suivante; s.cible = n; tracer(.02); if (s.plan.marge <= .02) { s.cible = c; s.plan = p; } else { s.suivante = null; s.trace.length = 0; } };
+    const partir = () => { if (s.suivante == null) { if (s.cible + s.sens < 0 || s.cible + s.sens >= cibles.length) s.sens = -s.sens; s.cible += s.sens; } else s.cible = s.suivante; s.suivante = null; s.phase = 'approche'; s.trace.length = 0; tracer(); };
+
+    const point = (t) => { const l = lieu(s.plan, t); return [l[1] * Math.cos(l[0]), l[1] * Math.sin(l[0]), l[2]]; };
+    /* 10 Hz : le point visé, son écart au chemin direct, et les 47 valeurs que recevrait l'agent. */
+    const decider = (T) => {
+      const c = cibles[s.cible], cap = s.sonars(T), e = moins(c.p, s.E), D = norme(e);
+      s.echos = cap.map((o) => decors.map((d, k) => ({ k, ...proche(d, o) })).sort((x, y) => x.d - y.d).slice(0, 5));
+      let m = 9; decors.forEach((d) => s.capsules(T, s.E).slice(1).forEach(([a, z, r]) => { for (let k = 0; k <= 2; k++) m = Math.min(m, proche(d, plus(a, moins(z, a), k / 2)).d - r); })); s.dMin = Math.max(0, m);
+      /* Le courant a changé, ou un flotteur a été bousculé : le trajet est recalculé s'il ne passe plus. */
+      if (s.phase !== 'atteinte' && s.plan.marge > .012 && (s.plan.marge = marge(s.plan, s.t)) < .012) { const p = s.plan; tracer(); if (s.plan.marge < p.marge) s.plan = p; }
+      if (s.decision % 3 === 0) essayer(); const x = point(s.t + .1), L = Math.min(norme(moins(x, s.E)), D), u = D ? unite(e) : e; s.dxp = s.dx; s.dx = moins(x, plus(s.E, u, L)).map((v) => borne(v, -.1, .1));
+      const O = s.obs, sp = () => 1 + .05 * gauss(); let i = 0; e.forEach((v) => { O[i++] = borne(v, -1, 1); });
+      s.echos.forEach((l, j) => l.forEach((v) => { const n = unite(moins(v.p, cap[j])); O[i++] = borne(v.d * sp(), 0, 1); O[i++] = n[0]; O[i++] = n[1]; O[i++] = n[2]; })); O[i++] = borne(s.w / .21, 0, 1); s.dxp.forEach((v) => { O[i++] = v * 10; });
+      s.decision++;
+    };
+    /* 40 Hz : cinématique inverse amortie, et rappel de posture dans l'espace nul. */
+    s.pas = () => {
+      s.derive += (s.courant - s.derive) * .05; s.qp = s.q; const T = s.T = bras.fk(s.q); s.E = bras.bout(T); flotteurs(T, s.E); if (!s.plan) tracer();
+      if (s.n++ % 4 === 0) decider(T);
+      const c = cibles[s.cible], l = lieu(s.plan, s.t), l1 = lieu(s.plan, s.t + DT), x0 = point(s.t), x1 = point(s.t + DT), cap = l[0] + PI + l[3], tourne = (l1[0] - l[0] + l1[3] - l[3]) / DT; s.delta = l[3];
+      const e = [0, 1, 2].map((i) => (x1[i] - x0[i]) / DT + GAIN * (x0[i] - s.E[i])).concat(ecartRot(T[7], cap).map((x, i) => GAIN * x + (i === 2 ? tourne : 0))), J = jacobien(T, s.E); s.w = manipulabilite(J);
+      let g = null; if (s.espaceNul) { const a = posture(l[0], l[1], l[2]), b = posture(l1[0], l1[1], l1[2]); g = a.map((x, i) => (i === 6 ? 0 : (b[i] - x) / DT + GAIN_POSTURE * (x - s.q[i]))); }
+      const dq = commander(J, e, g), der = .05 * s.derive * (1 + .45 * Math.sin(s.t * 1.7) + .25 * Math.sin(s.t * 4.1 + 1)), dc = commander(J, [.15 * der, der, 0, 0, 0, 0], null);
+      s.dq = dq.map((x, i) => borne(x + dc[i], -5, 5)); s.q = s.q.map((x, i) => borne(x + s.dq[i] * DT, -bras.limites[i], bras.limites[i])); s.t += DT;
       const err = norme(moins(c.p, s.E));
-      if (s.phase === 'degagement' && s.haut[2] - s.E[2] < .05) s.phase = 'approche';
-      else if (s.phase === 'approche' && err < .02) { s.phase = 'atteinte'; s.attente = 0; }
-      else if (s.phase === 'atteinte') { s.attente += DT; s.pince += ((s.attente < 1 ? 0 : 1) - s.pince) * .18; if (s.attente > 1.5) partir(); }
-      if (s.phase !== 'atteinte') s.pince += (1 - s.pince) * .2;
+      if (s.phase === 'approche' && err < .02) { s.phase = 'atteinte'; s.attente = 0; }
+      else if (s.phase === 'atteinte') { s.attente += DT; s.pince += ((s.attente < SAISIE ? 0 : 1) - s.pince) * .3; if (s.attente > SAISIE + .2 || (s.suivante != null && s.t > s.plan.t0 + s.plan.attente + s.plan.duree)) partir(); }
+      if (s.phase !== 'atteinte') s.pince += (1 - s.pince) * .3;
       if (s.n % 2 === 0) { s.trace.push(s.E.slice()); if (s.trace.length > 160) s.trace.shift(); }
       s.err = err;
     };
@@ -192,8 +225,8 @@ float hr(vec3 p){float w=b3(p*9.);float s=abs(fract(p.y*13.+w*1.6+p.x*1.5)-.5)*2
     };
     const decors = [
       roc(.02, .55, .085, .17, .075, 5),
-      flotteur(.42, .7, .34, .08, 1, 0, .15, 5, 0),
-      flotteur(.62, .33, .5, .06, .76, .65, .08, 6.5, 2),
+      flotteur(.44, .54, .41, .07, .73, .68, .11, 5, 0),
+      flotteur(.8, .3, .16, .06, .96, .28, .08, 6.5, 2),
       flotteur(-.6, .42, .5, .06, -.7, .7, .08, 7.5, 1),
       roc(-.82, -.32, .3, .3, .24, 23), roc(1.02, -.5, .36, .46, .3, 31)
     ];
@@ -237,13 +270,13 @@ float hr(vec3 p){float w=b3(p*9.);float s=abs(fract(p.y*13.+w*1.6+p.x*1.5)-.5)*2
 
     const cible = new T.Vector3(), nCible = a.etiquette('Cible', cible, { dx: 46, dy: 40 }), nP = a.etiquette('Sonar, axe 7', new T.Vector3(), { dx: 60, dy: 40, min: 640 }), nC = a.etiquette('Sonar, axe 4', new T.Vector3(), { dx: -60, dy: -52, min: 640 });
     const oeil = [new T.Vector3(), new T.Vector3()]; nP.ancre = oeil[0]; nC.ancre = oeil[1];
-    const vue = a.orbite({ cible: [.02, .4, .08], az: 16, el: 13, dist: 2.62, largeur: 1.62, elMin: 5, elMax: 55, amplitude: 180 });
+    const vue = a.orbite({ cible: [.02, .4, .08], az: 28, el: 14, dist: 2.4, largeur: 1.62, elMin: 5, elMax: 55, amplitude: 180 });
 
     let sonar = true, acc = 0, vu = -1;
     const dD = a.donnee('Distance à la cible', 6), dO = a.donnee('Obstacle le plus proche', 6), dW = a.donnee('Manipulabilité', 5);
     /* À l'arrêt (pause ou mouvement réduit), un réglage montre directement son résultat. */
     const avancer = (n, fini) => { if (!a.enPause) return; for (let i = 0; i < n && !(fini && fini()); i++) S.pas(); acc = 0; montrer(1); };
-    const viser = (i) => { S.viser(i); avancer(480, () => S.cible === i && S.phase === 'atteinte' && S.attente > .8); };
+    const viser = (i) => { S.viser(i); avancer(480, () => S.cible === i && S.phase === 'atteinte' && S.attente > .5); };
     a.bouton('Sonar', (v) => { sonar = v; if (a.enPause) montrer(0); }, { actif: true }); a.bouton('Espace nul', (v) => { S.espaceNul = v; avancer(100); }, { actif: true });
     a.bouton('Cible suivante', () => viser(((S.suivante == null ? S.cible : S.suivante) + 1) % dechets.length));
     a.curseur('Courant', { min: 0, max: .5, pas: .05, valeur: .2, unite: 'm/s' }, (v) => { S.courant = v; if (a.enPause) uC.value = v; avancer(12); });
@@ -265,7 +298,7 @@ float hr(vec3 p){float w=b3(p*9.);float s=abs(fract(p.y*13.+w*1.6+p.x*1.5)-.5)*2
     return {
       pas(dt) { acc += dt; while (acc >= DT) { S.pas(); acc -= DT; } uT.value += dt; uC.value += (S.courant - uC.value) * Math.min(1, dt * 2); for (let i = 0; i < NN; i++) { let x = pn[i * 3] + S.courant * dt * (.8 + vn[i] * 20), y = pn[i * 3 + 1] - vn[i] * dt; if (x > 2.2) x -= 4.4; if (y < 0) y += 1.7; pn[i * 3] = x; pn[i * 3 + 1] = y; } gn.attributes.position.needsUpdate = true; montrer(dt); },
       /* Sur un écran étroit la caméra recule : la brume est réglée sur sa distance. */
-      taille(l, h) { vue.largeur = l < 640 ? 1.4 : 1.62; vue.cible.y = l < 640 ? .44 : .4; vue.placer(); a.scene.fog.density = .235 * 2.62 / a.camera.position.distanceTo(vue.cible); },
+      taille(l, h) { vue.largeur = l < 640 ? 1.4 : 1.62; vue.cible.y = l < 640 ? .44 : .4; vue.placer(); a.scene.fog.density = .235 * 2.4 / a.camera.position.distanceTo(vue.cible); },
       avantRendu(r) { const v = r.getRenderTarget(); r.setRenderTarget(caustique); r.render(ecran, cadreur); r.setRenderTarget(v); },
       detruire() { caustique.dispose(); env.dispose(); mc.dispose(); quad.geometry.dispose(); }, S, decors
     };
@@ -316,7 +349,7 @@ float hr(vec3 p){float w=b3(p*9.);float s=abs(fract(p.y*13.+w*1.6+p.x*1.5)-.5)*2
       if (n10++ % 6 === 0) { const e = 1000 * norme(moins(but, bras.E)), f = angle(v), R = coudes[20], d = coude.distanceTo(R); dE(a.nombre(e, 2) + '\u00a0mm'); dC(a.nombre(d * 100, 0) + '\u00a0cm'); etiqueter(f); if (balayage) cur.regler(Math.round(f)); document.dispatchEvent(new CustomEvent('nova-axes', { detail: { q: v, lim } })); }
     };
     montrer();
-    return { pas(dt) { if (balayage) { tb += dt / 13; consigne = 72 * Math.sin(2 * PI * tb); } acc += dt; while (acc >= DT) { pas(); acc -= DT; } montrer(); }, get etat() { return { q, consigne, ecart: 1000 * norme(moins(but, bras.bout(bras.fk(q)))), angle: angle(q), table: table.map((x) => x[0]) }; } };
+    return { pas(dt) { if (balayage) { tb += dt / 10; consigne = 72 * Math.sin(2 * PI * tb); } acc += dt; while (acc >= DT) { pas(); acc -= DT; } montrer(); }, get etat() { return { q, consigne, ecart: 1000 * norme(moins(but, bras.bout(bras.fk(q)))), angle: angle(q), table: table.map((x) => x[0]) }; } };
   });
 
   /* ---------- 4. Ce que voit l'agent, en direct ---------- */
@@ -341,12 +374,14 @@ float hr(vec3 p){float w=b3(p*9.);float s=abs(fract(p.y*13.+w*1.6+p.x*1.5)-.5)*2
   });
 
   /* ---------- 5. Graphiques ---------- */
-  /* Courbes relevées sur les figures 4.2 et 4.3 du rapport : 151 points de 0 à 3 millions de pas. */
+  /* Journaux d'entraînement : moyenne par tranche de 20 000 pas, 151 points de 0 à 3 millions de pas. */
   const COURBES = {
-    sacS: [3.1,55.9,69.7,75.5,75,76.3,80.1,75.3,72.1,70.9,68.6,65.7,70,77,81.2,80.8,81.6,82.9,81.4,81.1,79,81.6,81.9,81.7,81.9,79.7,80.5,83.4,82.8,80.8,79.6,81.4,80.4,81.4,80.9,80.4,80.7,81.5,80.8,82.5,84,81.4,82.6,82.3,83.5,85.8,85.1,82.8,83,84.4,82.4,84.6,83.6,82.9,84.3,82.7,86.8,87.1,83.4,86,86,83.1,83.5,80.6,82.6,83.2,81.8,86.2,82.2,83.5,83.3,84.1,84.2,84,82,82,84,83.5,86.4,83.1,82.2,84.5,85.2,86.4,84.8,88.9,86.2,84.4,83.6,85.4,85.7,86.4,83.8,86.7,84,87.1,84.9,87,84,86.1,85.2,84.2,88.6,87.1,86.2,86.6,87.1,86.4,86.4,87.1,87.5,90.1,85,87.9,84.4,88.4,86.8,86.7,86.1,85.2,85.5,90,87.2,89.3,87.6,86.1,89.5,85.3,86.3,87.4,87.4,88.1,86,90.3,89.8,85.7,90.5,88.9,87.1,87.9,88.1,85.7,87.1,87.2,85.9,89.2,87.8,89,87.3,87.3,90.1],
-    td3S: [3.1,30,58.7,68.6,73.4,75.7,77.9,79,84.5,83.5,83.9,83.2,82.9,80.5,79.9,77.3,76.6,77.8,80.5,83.9,82.4,83.1,82.4,81.8,81.9,83,77.7,76.8,78.7,80.2,81,79.8,82,82.3,84.9,84,84.8,83.5,82.2,86,86,84.4,82.5,83.3,82.4,85,81.5,84.3,82.3,83.4,82.6,83.4,82.5,83,83.3,82.1,84.6,85.6,84.7,84.8,84.8,84.1,84.4,86,83.4,86,86.1,84.1,83.5,82.1,82.6,85.8,86.8,85,83.7,86.1,84.4,82.9,80.6,85,84.6,86.4,85.7,85.2,85.2,85.2,84.9,83.7,85,85.7,86.4,87.4,88.1,87,85.8,88.5,85.3,87.1,86.5,84.3,86.4,85,85.2,85.5,86.2,84.7,85.4,86.4,85.2,87.1,85.9,87.5,87.8,87.7,84.5,84.7,88.3,87.1,86.7,85.8,86,86.5,86.4,86.8,86.3,87.8,86,87.1,90.8,86.3,86.8,89.8,87.3,87.4,87.2,86.9,88.9,89.7,86.2,86.9,86.1,89.6,85.6,88.9,88,87.1,88.2,89.5,88.2,89.1,87.7],
-    sacL: [1,25.3,4.7,5.3,5.7,10,31.7,77.2,86,79.6,74.2,88.1,71.6,72.6,45.8,46.4,29.3,43.9,46.5,46.8,50,46.6,61.7,58.2,73.9,69.3,69.4,57.2,69.1,72.4,73,72.2,79.6,85.8,85.1,69.7,69.6,55.2,59.4,55.2,42,65.6,61.4,54,48.7,45.7,46.5,45.5,52.6,43.5,44.6,34.7,42.1,48.8,44.4,44.6,26.1,31,40.1,32.4,36,45.2,39.7,46,32,39.1,35,46.1,42.7,40.1,48.3,45.3,36.6,33.7,48.4,49.6,36.6,26.9,27.8,39.5,33.4,25.9,28.7,23.4,35.8,22.4,21.2,34.4,24.6,36.4,21.1,22.5,27.5,27,28.4,15.2,19,12.6,17.2,17.4,17.5,10.2,13.7,14.1,17.6,22.7,11.3,20.5,16.9,15.9,18.6,10.4,15.4,11,13.9,14.4,11.6,10.5,17.9,14.7,21.9,16.7,13.6,9.4,17.4,13,10.3,9.6,10.2,8.7,14.8,9.4,7.7,10,6.9,5.9,6.9,7.7,12.2,6.5,9.2,9.1,15.4,5.1,5.3,5.1,6.1,6.4,5.9,8.5,10],
-    td3L: [1,13.9,36.6,13.5,7,8.2,11,43.9,19.5,13.5,25.8,22.6,32,60.4,45.3,34.8,33.2,34.6,18.1,27.3,18.7,21.9,15.7,20.2,30,29.8,44.5,53.5,47.1,37.3,30.6,39.3,33,38.2,26.3,33.8,27.6,26.9,27.8,21.5,24,20.6,30.4,35.6,24.6,26.8,34,34,22.4,21,35.2,24,15.4,19.9,18.9,23.5,21,14.3,16.7,15.6,25,26.3,19.1,24.6,27.9,12.9,19.2,16.9,27.3,33.9,24,14.2,12.5,15.2,21.8,17.5,21.6,17.8,23.8,16.9,14.3,23.6,19.8,11.8,17.4,15.7,14.9,19.2,16.1,13.8,18.1,10,8.1,5.7,11.7,13.7,7.4,6.9,8.5,4.9,5.5,9.8,6.2,5.5,5,9.3,12.6,5.5,12.2,8.5,11.6,9,7.8,9.8,10.8,10.1,6.9,6.5,10.1,8.1,8.6,6.7,5.3,5.3,9.6,4.1,9.9,6.4,4.7,4.8,4,3.7,4.4,6.4,5.3,3.7,4.4,4,3.5,4.1,7.5,3.6,6.2,4.5,5.4,5.9,3.9,3.3,3.6,3.7,4.6] };
+    sacS: [55.4,62.5,70.3,74.4,76.9,76.5,81.7,71.1,69.2,64.7,65.9,69,75.2,80.4,82.7,81,81.2,83.1,80,79.3,80.2,83.2,82.2,81.8,81.8,77.7,81.8,84.3,80.6,80.6,79.8,82,79.2,81,81,79.8,79.6,79.2,83.6,82.7,83.8,80.6,82.8,81.9,85,84.7,84.7,85.4,81.7,85.8,82.5,85.7,84.7,81.9,85.9,81,87.1,84.8,83.4,88,84.9,83.5,83.3,80.7,84.1,82.2,84.4,83.7,81,86.6,82.6,83.4,83.7,82.6,83,81.5,84.6,84.1,83.9,84.2,83.8,85.2,84.3,86.4,85.6,87.4,83.9,84.2,83.8,86,84.8,86.1,84.8,86.3,84.7,84.9,87.7,85.7,84.9,85.6,86,85.8,88.5,86.7,87.3,86.6,86.2,87.2,85.8,86.7,85.5,88.6,84.5,86.1,85.3,87.7,86.9,85.1,87,86.3,86.1,89,87.5,87.6,87.2,86.8,87.6,86.5,86.5,86.6,87.3,87.4,88,88.4,88.1,86.7,87.7,88.3,88.1,87.4,88.1,87.7,88,87.5,87.4,88.1,87.6,87.7,87.6,87.7,88.2],
+    td3S: [43.6,37,73.6,75.7,74.3,75.2,78.2,83,84.1,83.1,82.9,84.1,81.2,79.5,76.7,76.9,77,79.6,81.4,83.7,84.4,83.4,82.1,81.6,82.2,82.5,73.8,76.4,80.9,81.5,78.9,81.7,84.2,82.4,86.8,85,82.9,82.9,82.6,86.1,85.7,83.8,79.3,84.9,83.5,85.2,82.3,84.8,81.8,83.3,82.2,82.9,84.1,83.2,82.4,82.9,85.5,83.7,84.7,84.2,84.5,83.2,85.6,86.4,82.9,86.4,84.1,83,82,79,85.1,85.6,85.4,83.3,84.1,83.6,82.5,84.2,83.1,84.3,84.3,85.8,85.8,85.7,85.2,86.4,85.1,84.1,85.4,85.2,86.4,86.7,85.1,87.4,86.7,86.5,84.7,86.2,86.5,85.4,85.6,85.9,85.6,86.6,85.8,86,86.1,85.7,86.4,87.5,85.9,86.5,87.8,86.6,85.6,85.8,87.5,86.7,85.4,87.4,86.2,86.4,87.5,87.4,86.9,86.4,86.8,87.7,88.2,87.1,87.5,88,87.4,87.1,88.2,87.5,88.4,89,87.9,87.4,87.7,88,87.4,88.6,88.4,87.1,88.3,88.8,88.4,88.7,87.3],
+    /* PPO : une mesure toutes les 262 144 actions, en millions de pas. */
+    ppo: [35, 41, 44, 36, 42, 39, 55, 56, 46, 60, 48, 56].map((v, i) => [(i + 1) * .262144, v]),
+    sacL: [7.3,14.4,5.6,6.1,6,23,43.1,97.6,76.6,96.6,83.5,83.9,62.8,63.6,40.4,38.8,33.2,41.4,47.6,57.6,53.9,53.3,70.5,63.4,70,72.1,70.9,61.7,80.1,66.6,69.9,70.5,92.9,89.9,77.9,65.4,70.3,60.7,55.9,48.1,47.3,68.6,61.3,52.6,43.8,45.3,38.3,42.6,52.6,40.1,44.5,34,40.4,53,40.1,39.3,32.3,33.4,42.7,30.6,34.9,39,40.3,43.5,35,42.8,28.7,43,49.1,35.7,48.9,41.8,45.3,39.2,42.3,39.8,33.4,29.3,35.3,37.3,36.1,31.7,29.4,30.5,33.4,24.2,29.6,28.4,25.8,28.1,24.9,23.2,22.2,23.8,22.7,20,16.7,17.1,18.2,16.4,14.4,13.4,18.1,16.6,16.1,18,15.7,13.3,13.4,14.5,13.9,12.8,16.6,17.6,16.6,13.2,16.2,16.2,15.9,13.8,16,16.3,15.7,13.4,14.9,12.6,12.4,12.1,13.1,9,10.5,11.2,10,8.9,8.9,7.7,8,8.4,9.2,8.9,8.3,6.8,8.9,7,7.1,6.5,6.4,7,7.1,7.8,6.5],
+    td3L: [10,8.3,38.1,12.6,8.6,8.8,10.3,40.5,20.9,22,21.3,27.1,30.9,55.1,35.7,37.3,35.7,28.1,24.1,22.3,19.7,21,20.6,20.2,33.4,33,52.7,54.8,40.5,34,38.6,38.8,37.8,31.8,26,30.1,31.7,29.5,26.8,20.7,19.9,29.7,31.8,33,35.2,24.5,34.5,29.1,25.4,25.9,32.8,24.4,17.3,21.2,17.6,24.3,21.4,15.3,17.7,21,24.9,25.9,21.1,21.4,21.8,14.3,21.3,24.9,26.6,34.9,22.1,16.5,12.9,15,19.8,17.9,21.5,16.9,24,16,19.9,23.5,19.6,15.8,16.4,14,15.3,16.7,17,11.4,14.6,13.8,10.6,9.7,9.2,9.2,8.1,9.2,8.6,8.4,8.6,10.2,9.3,9.4,8.5,8.7,9.9,6.9,10.1,9.5,9.5,10.2,8.2,9.6,9.3,9,8.7,7.9,7.4,8.2,6.8,5.8,6.5,6.7,8.1,6,8,5.6,5.5,5.5,4.4,5.3,5.6,4.9,4.2,4.2,4.5,4.4,4.1,4,4.3,3.9,4.1,4,4.1,4.8,4.1,3.9,3.8,4.6,3.9] };
   const NS = 'http://www.w3.org/2000/svg', sv = (p, n, at, t) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); if (t != null) e.textContent = t; p.append(e); return e; };
   const coul = (h, n) => getComputedStyle(h).getPropertyValue(n).trim();
   const tracer = (id, fn) => { const h = document.getElementById(id); if (!h || h.__trace) return; h.__trace = true; let l0 = 0; new ResizeObserver(() => { const l = h.clientWidth; if (l && l !== l0) { l0 = l; h.textContent = ''; fn(h, l); } }).observe(h); };
@@ -358,36 +393,37 @@ float hr(vec3 p){float w=b3(p*9.);float s=abs(fract(p.y*13.+w*1.6+p.x*1.5)-.5)*2
   };
   const survol = (h, r, l, o) => {
     const g = sv(r.s, 'g', { style: 'display:none' }), v = sv(g, 'line', { y1: r.m.h, y2: r.H - r.m.b, class: 'viseur' }), pts = o.series.map((s) => sv(g, 'circle', { r: 4.5, fill: s.c, stroke: coul(h, '--fond'), 'stroke-width': 2 })), b = el('div', 'bulle'); b.hidden = true; h.append(b);
-    const bouger = (e) => { const x0 = e.clientX - h.getBoundingClientRect().left, i = o.indice(x0); if (i == null) return cacher(); const x = r.X(o.abs(i)); g.style.display = ''; v.setAttribute('x1', x); v.setAttribute('x2', x); b.textContent = ''; b.append(el('span', '', o.entete(i))); o.series.forEach((s, k) => { pts[k].setAttribute('cx', x); pts[k].setAttribute('cy', r.Y(s.v(i))); const p = el('span', 'bulle-l', (s.n ? s.n + ' ' : '')); p.append(el('b', '', s.t(i))); b.append(p); }); b.hidden = false; const w = b.offsetWidth; b.style.left = (x + 12 + w > l ? x - 12 - w : x + 12) + 'px'; b.style.top = r.m.h + 'px'; }, cacher = () => { g.style.display = 'none'; b.hidden = true; };
+    const bouger = (e) => { const x0 = e.clientX - h.getBoundingClientRect().left, i = o.indice(x0); if (i == null) return cacher(); const x = r.X(o.abs(i)); g.style.display = ''; v.setAttribute('x1', x); v.setAttribute('x2', x); b.textContent = ''; b.append(el('span', '', o.entete(i))); o.series.forEach((s, k) => { pts[k].setAttribute('cx', s.x ? r.X(s.x(i)) : x); pts[k].setAttribute('cy', r.Y(s.v(i))); const p = el('span', 'bulle-l', (s.n ? s.n + ' ' : '')); p.append(el('b', '', s.t(i))); b.append(p); }); b.hidden = false; const w = b.offsetWidth; b.style.left = (x + 12 + w > l ? x - 12 - w : x + 12) + 'px'; b.style.top = (o.bas ? r.H - r.m.b - b.offsetHeight - 6 : r.m.h) + 'px'; }, cacher = () => { g.style.display = 'none'; b.hidden = true; };
     r.s.style.touchAction = 'pan-y'; r.s.addEventListener('pointermove', bouger); r.s.addEventListener('pointerdown', bouger); r.s.addEventListener('pointerleave', cacher);
   };
   const chemin = (t, X, Y) => t.map((v, i) => (i ? 'L' : 'M') + X(i / 50).toFixed(1) + ' ' + Y(v).toFixed(1)).join('');
   const courbes = (h, l, o) => {
-    const ac = coul(h, '--accent'), gr = coul(h, '--encre3'), en = coul(h, '--encre'), r = repere(h, l, { x: [0, 3], gx: l < 480 ? [0, 1, 2, 3] : [0, .5, 1, 1.5, 2, 2.5, 3], fx: (v) => nb(v, v % 1 ? 1 : 0), tx: "millions de pas d’entraînement", ...o }), { s, X, Y } = r;
+    const ac = coul(h, '--accent'), gr = coul(h, '--encre3'), en = coul(h, '--encre'), xm = o.xm || 3, r = repere(h, l, { x: [0, xm], gx: l < 480 ? [0, 1, 2, 3] : [0, .5, 1, 1.5, 2, 2.5, 3], fx: (v) => nb(v, v % 1 ? 1 : 0), tx: "millions de pas d’entraînement", ...o }), { s, X, Y } = r;
     if (o.avant) o.avant(r, ac, gr); sv(s, 'path', { d: chemin(o.t, X, Y), fill: 'none', stroke: gr, 'stroke-width': 1.75, 'stroke-linejoin': 'round' }); sv(s, 'path', { d: chemin(o.s, X, Y), fill: 'none', stroke: ac, 'stroke-width': 2.25, 'stroke-linejoin': 'round' });
-    const nom = (x, y, c, t, f) => { sv(s, 'circle', { cx: x + 10, cy: y, r: 4, fill: c }); sv(s, 'text', { x: x + 19, y: y + 4.5, class: f ? 'fort' : '' }, t); }; nom(X(3), o.ys(Y), ac, 'SAC', 1); nom(X(3), o.yt(Y), gr, 'TD3');
-    survol(h, r, l, { indice: (x) => { const i = Math.round((x - r.m.g) / (l - r.m.g - r.m.d) * 150); return i < 0 || i > 150 ? null : i; }, abs: (i) => i / 50, entete: (i) => nb(i / 50, 2) + ' million' + (i >= 100 ? 's' : '') + ' de pas', series: [{ n: 'SAC', c: ac, v: (i) => o.s[i], t: (i) => nb(o.s[i], o.dec) + o.unite }, { n: 'TD3', c: gr, v: (i) => o.t[i], t: (i) => nb(o.t[i], o.dec) + o.unite }] }); return r;
+    const nom = (x, y, c, t, f) => { sv(s, 'circle', { cx: x + 10, cy: y, r: 4, fill: c }); sv(s, 'text', { x: x + 19, y: y + 4.5, class: f ? 'fort' : '' }, t); }; nom(X(xm), o.ys(Y), ac, 'SAC', 1); nom(X(xm), o.yt(Y), gr, 'TD3');
+    if (o.p) { sv(s, 'path', { d: o.p.map((v, i) => (i ? 'L' : 'M') + X(v[0]).toFixed(1) + ' ' + Y(v[1]).toFixed(1)).join(''), fill: 'none', stroke: en, 'stroke-width': 1.25, 'stroke-linejoin': 'round' }); o.p.forEach((v) => sv(s, 'circle', { cx: X(v[0]), cy: Y(v[1]), r: 2.75, fill: en })); nom(X(xm), Y(o.p[o.p.length - 1][1]), en, 'PPO'); }
+    const proche = (i) => o.p.reduce((a, b) => Math.abs(b[0] - i / 50) < Math.abs(a[0] - i / 50) ? b : a);
+    survol(h, r, l, { bas: o.bas, indice: (x) => { const i = Math.round((x - r.m.g) / (l - r.m.g - r.m.d) * 50 * xm); return i < 0 ? null : Math.min(i, 150); }, abs: (i) => i / 50, entete: (i) => nb(i / 50, 2) + ' million' + (i >= 100 ? 's' : '') + ' de pas', series: [{ n: 'SAC', c: ac, v: (i) => o.s[i], t: (i) => nb(o.s[i], o.dec) + o.unite }, { n: 'TD3', c: gr, v: (i) => o.t[i], t: (i) => nb(o.t[i], o.dec) + o.unite }].concat(o.p ? [{ n: 'PPO', c: en, x: (i) => proche(i)[0], v: (i) => proche(i)[1], t: (i) => nb(proche(i)[1], 0) + o.unite }] : []) }); return r;
   };
   const graphiques = () => {
-    tracer('nova-reussite', (h, l) => courbes(h, l, { titre: "Taux de réussite lissé de SAC et de TD3 pendant l’entraînement en simulation, de 0 à 3 millions de pas. Les deux courbes montent vite puis se stabilisent autour de 88 %.", haut: l < 480 ? 320 : 500, marges: { d: 62 }, y: [0, 100], gy: [0, 25, 50, 75, 100], ty: "% d’essais réussis, courbe lissée", s: COURBES.sacS, t: COURBES.td3S, dec: 0, unite: '\u00a0%', ys: (Y) => Y(90.5), yt: (Y) => Y(90.5) + 18, avant(r, ac, gr) {
-      const { s, X, Y } = r; sv(s, 'line', { x1: X(0), x2: X(3), y1: Y(99), y2: Y(99), class: 'pic' }); sv(s, 'text', { x: X(3) + 6, y: Y(99) + 1, class: 'fort' }, 'pic\u00a099'); sv(s, 'line', { x1: X(.5), x2: X(3), y1: Y(60), y2: Y(60), class: 'pic' }); sv(s, 'text', { x: X(.5), y: Y(60) - 8 }, 'PPO au pic\u00a0: 60');
-      sv(s, 'rect', { x: X(.5) - 4.5, y: Y(38) - 4.5, width: 9, height: 9, transform: 'rotate(45 ' + X(.5) + ' ' + Y(38) + ')', fill: gr }); sv(s, 'text', { x: X(.5) + 12, y: Y(38) + 4.5 }, 'PPO à 500\u00a0000 pas\u00a0: 38'); } }));
+    tracer('nova-reussite', (h, l) => courbes(h, l, { titre: "Taux de réussite de SAC, TD3 et PPO pendant l’entraînement en simulation, sur 3 millions de pas. SAC et TD3 montent vite puis se stabilisent autour de 88 %. La meilleure mesure de SAC, 99 %, tombe vers 2,5 millions de pas. PPO progresse lentement et culmine à 60 %.", bas: true, xm: 3.146, p: COURBES.ppo, haut: l < 480 ? 320 : 500, marges: { d: 62 }, y: [0, 100], gy: [0, 25, 50, 75, 100], ty: "% d’essais réussis", s: COURBES.sacS, t: COURBES.td3S, dec: 0, unite: '\u00a0%', ys: (Y) => Y(90.5), yt: (Y) => Y(90.5) + 18, avant(r, ac, gr) {
+      const { s, X, Y } = r; sv(s, 'line', { x1: X(2.545), x2: X(2.545), y1: Y(99), y2: Y(COURBES.sacS[127]), class: 'pic' }); sv(s, 'circle', { cx: X(2.545), cy: Y(99), r: 4.5, fill: ac }); sv(s, 'text', { x: X(2.545) - 11, y: Y(95.5) + 4, 'text-anchor': 'end', class: 'fort' }, l < 480 ? 'pic\u00a099' : 'meilleure mesure de SAC\u00a0: 99'); } }));
     tracer('nova-duree', (h, l) => courbes(h, l, { titre: "Nombre moyen d’actions par essai pour SAC et TD3 pendant l’entraînement.", haut: l < 480 ? 230 : 240, marges: { d: 52 }, y: [0, 100], gy: [0, 25, 50, 75, 100], ty: 'actions par essai', gx: [0, 1, 2, 3], s: COURBES.sacL, t: COURBES.td3L, dec: 0, unite: ' actions', ys: (Y) => Y(11.5), yt: (Y) => Y(11.5) + 17 }));
     tracer('nova-barriere', (h, l) => {
       const ac = coul(h, '--accent'), en = coul(h, '--encre'), r = repere(h, l, { titre: "Pénalité d’obstacle en fonction de la distance : nulle au-delà de 45 centimètres, elle monte jusqu’à 10 au contact.", haut: 270, x: [0, .6], y: [0, 10], gy: [0, 5, 10], gx: [0, .1, .2, .3, .4, .5, .6], fx: (v) => nb(v, v ? 1 : 0), tx: "distance à l’obstacle, en mètres", ty: 'pénalité', marges: { d: 14, g: 28 } }), { s, X, Y } = r;
-      const z = document.createElementNS(NS, 'rect'); for (const [k, v] of Object.entries({ x: X(0), y: Y(10), width: X(.05) - X(0), height: Y(0) - Y(10), fill: en, opacity: .14 })) z.setAttribute(k, v); s.prepend(z);
+      const z = document.createElementNS(NS, 'rect'); for (const [k, v] of Object.entries({ x: X(0), y: Y(10), width: X(.03) - X(0), height: Y(0) - Y(10), fill: en, opacity: .14 })) z.setAttribute(k, v); s.prepend(z);
       const d = Array.from({ length: 241 }, (_, i) => i * .0025); sv(s, 'path', { d: d.map((v, i) => (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Y(barriere(v)).toFixed(1)).join(''), fill: 'none', stroke: ac, 'stroke-width': 2.25, 'stroke-linejoin': 'round' });
-      sv(s, 'text', { x: X(.05) + 10, y: Y(9.2), class: 'fort' }, 'collision sous 0,05\u00a0m'); sv(s, 'text', { x: X(.05) + 10, y: Y(9.2) + 18 }, "l’essai s’arrête");
+      sv(s, 'text', { x: X(.05) + 10, y: Y(9.2), class: 'fort' }, 'collision sous 0,03\u00a0m'); sv(s, 'text', { x: X(.05) + 10, y: Y(9.2) + 18 }, "l’essai s’arrête");
       survol(h, r, l, { indice: (x) => { const v = (x - r.m.g) / (l - r.m.g - r.m.d) * .6; return v < 0 || v > .6 ? null : Math.round(v * 100) / 100; }, abs: (v) => v, entete: (v) => nb(v, 2) + '\u00a0m', series: [{ n: 'pénalité', c: ac, v: barriere, t: (v) => nb(barriere(v), 1) }] });
     });
-    /* Une demi-seconde de la scène, enregistrée : 5 décisions de l'agent, 20 pas de commande. */
-    const bande = (id, dessin, haut) => tracer(id, (h, l) => { const s = sv(h, 'svg', { width: l, height: haut, viewBox: '0 0 ' + l + ' ' + haut, 'aria-hidden': 'true' }), X = (t) => 1 + t / .5 * (l - 2); for (let i = 0; i <= 5; i++) sv(s, 'line', { x1: X(i * .1), x2: X(i * .1), y1: 0, y2: Math.min(haut, 80), class: 'grille' }); dessin(s, X, coul(h, '--accent'), coul(h, '--encre'), l); });
-    const barres40 = (cle) => (s, X, ac, en) => { const v = DEMI[cle], m = Math.max(...v), H = 72; sv(s, 'line', { x1: X(0), x2: X(.5), y1: H + 4, y2: H + 4, class: 'axe' }); v.forEach((x, i) => { const w = X(.025) - X(0), k = Math.max(2, x / m * (H - 6)); sv(s, 'rect', { x: X(i * .025) + 1.5, y: H + 4 - k, width: Math.max(2, w - 3), height: k, fill: en, opacity: i % 4 ? .5 : .85 }); }); };
-    bande('nova-s1', (s, X, ac, en, l) => { const v = DEMI.dx, m = Math.max(...v), H = 72; sv(s, 'line', { x1: X(0), x2: X(.5), y1: H + 4, y2: H + 4, class: 'axe' }); v.forEach((x, i) => { const k = x / m * (H - 26); sv(s, 'rect', { x: X(i * .1) + 1.5, y: H + 4 - k, width: X(.1) - X(0) - 3, height: k, fill: ac }); sv(s, 'text', { x: X(i * .1 + .05), y: H - 3 - k, 'text-anchor': 'middle' }, nb(x * 100, 1) + '\u00a0cm'); }); }, 80);
-    bande('nova-s2', barres40('dq'), 80);
-    bande('nova-s3', (s, X, ac, en, l) => { barres40('dqn')(s, X, ac, en); for (let i = 0; i <= 5; i++) sv(s, 'text', { x: borne(X(i * .1), 0, l), y: 98, 'text-anchor': i === 0 ? 'start' : i === 5 ? 'end' : 'middle' }, i ? nb(i * .1, 1) + (i === 5 ? '\u00a0s' : '') : '0'); }, 102);
   };
-  const DEMI = { dx: [.107, .115, .123, .109, .015], dq: [1.007, 1.03, 1.047, 1.064, 1.101, 1.13, 1.154, 1.176, 1.222, 1.259, 1.294, 1.332, 1.436, 1.515, 1.571, 1.609, 1.525, 1.564, 1.592, 1.596], dqn: [.375, .412, .447, .481, .513, .543, .572, .599, .625, .648, .67, .69, .709, .726, .742, .758, .774, .783, .789, .794] };
+  /* Architecture : ouvrir une strate ferme l'autre et surligne sa part de l'équation. */
+  const strates = () => {
+    const h = document.getElementById('nova-archi'); if (!h || h.__pret) return; h.__pret = true; const bs = [...h.querySelectorAll('.st')];
+    const ouvrir = (n) => { bs.forEach((b) => { const o = b.dataset.s === n; b.setAttribute('aria-expanded', o); document.getElementById(b.getAttribute('aria-controls')).hidden = !o; }); h.querySelectorAll('.equation b').forEach((b) => b.classList.toggle('vu', b.dataset.s === n)); };
+    bs.forEach((b) => b.addEventListener('click', () => { const y = b.getBoundingClientRect().top; ouvrir(b.getAttribute('aria-expanded') === 'true' ? '' : b.dataset.s); const d = b.getBoundingClientRect().top - y; if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' }); })); ouvrir('1');
+  };
+  strates(); document.addEventListener('vue', strates); document.addEventListener('DOMContentLoaded', strates);
   graphiques(); document.addEventListener('vue', graphiques); document.addEventListener('DOMContentLoaded', graphiques);
 
 })();

@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vicky Demesnad Babala</title>
-<meta name="description" content="Ingénierie robotique : bras manipulateurs, apprentissage par renforcement, systèmes embarqués. Dix projets expliqués en 3D.">
+<meta name="description" content="Ingénierie robotique : bras manipulateurs, apprentissage par renforcement, systèmes embarqués. Treize projets expliqués en 3D.">
 <meta name="author" content="Vicky Demesnad Babala">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 27h12M12 27V17l8-9 6 5' fill='none' stroke='%23171b18' stroke-width='3.5'/%3E%3Ccircle cx='12' cy='17' r='3.5' fill='%23b5460b'/%3E%3Ccircle cx='20' cy='8' r='3.5' fill='%23b5460b'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-9 -8 116 116'%3E%3Crect x='-9' y='-8' width='116' height='116' fill='%231b1d24'/%3E%3Cg fill='%23efe9de'%3E%3Cpath d='M8 16 H34 L49 50.5 V84 H38 Z'/%3E%3Ccircle cx='69' cy='31.5' r='15.5'/%3E%3Cpath d='M54 52 H74 A16 16 0 0 1 74 84 H54 Z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="img/icone.png">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <a class="saut" href="#contenu" onclick="event.preventDefault();document.querySelector('.vue:not([hidden]) h1').tabIndex=-1;document.querySelector('.vue:not([hidden]) h1').focus()">Aller au contenu</a>
 <header class="entete"><div class="cadre">
-<a class="nom" href="#accueil">Vicky Demesnad Babala</a>
+<a class="nom" href="#accueil"><svg class="logo" viewBox="8 16 82 68" width="36" height="30" fill="#1b1d24" aria-hidden="true"><path d="M8 16 H34 L49 50.5 V84 H38 Z"/><circle cx="69" cy="31.5" r="15.5"/><path d="M54 52 H74 A16 16 0 0 1 74 84 H54 Z"/></svg>Vicky Demesnad Babala</a>
 <nav class="menu" aria-label="Principal"><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main id="contenu">
@@ -23,9 +24,13 @@
 [data-vue="accueil"] .ouverture h1{font-size:clamp(38px,3.9vw,58px);text-wrap:pretty}
 [data-vue="accueil"] .ouverture h1+p{margin-top:20px}
 [data-vue="accueil"] .liste{border-top:1px solid var(--encre)}
-[data-vue="accueil"] .liste a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:7px 8px;border-bottom:1px solid var(--filet);text-decoration:none;transition:background-color 160ms var(--courbe)}
+[data-vue="accueil"] .liste a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:5px 8px;border-bottom:1px solid var(--filet);text-decoration:none;transition:background-color 160ms var(--courbe)}
 [data-vue="accueil"] .liste a:hover{background:var(--fond2);color:var(--encre)}
-[data-vue="accueil"] .liste b{font-weight:500;font-size:20px;line-height:1.35}
+[data-vue="accueil"] .liste .autres{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:5px 8px;border-bottom:1px solid var(--filet)}
+[data-vue="accueil"] .liste .autres span{display:flex;gap:4px 18px;flex-wrap:wrap}
+[data-vue="accueil"] .liste .autres a{display:inline-flex;align-items:center;padding:2px 0;border:0;color:var(--encre2);text-decoration:underline;text-decoration-color:var(--filet);text-underline-offset:4px;transition:color 160ms var(--courbe),text-decoration-color 160ms var(--courbe)}
+[data-vue="accueil"] .liste .autres a:hover{background:none;color:var(--encre);text-decoration-color:var(--accent)}
+[data-vue="accueil"] .liste b{font-weight:500;font-size:19px;line-height:1.4}
 [data-vue="accueil"] .liste span{font-size:15px;color:var(--encre3);text-align:right}
 [data-vue="accueil"] .bras{display:flex;flex-direction:column;gap:12px}
 [data-vue="accueil"] .bras .scene{height:auto;aspect-ratio:760/700;overflow:visible;cursor:default}
@@ -35,7 +40,7 @@
 [data-vue="accueil"] .axes dt{color:var(--encre3)}
 [data-vue="accueil"] .projets{padding-block:clamp(48px,5.6vw,80px)}
 [data-vue="accueil"] .projets>h2,[data-vue="accueil"] .parcours h2{margin-bottom:32px}
-[data-vue="accueil"] .projets>h2{margin-bottom:8px}
+[data-vue="accueil"] .projets>h2{margin-bottom:8px}[data-vue="accueil"] #autres-projets{padding-top:0}
 [data-vue="accueil"] .note{color:var(--encre2);max-width:44rem;margin-bottom:32px}
 [data-vue="accueil"] .mur{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 32px}
 [data-vue="accueil"] .tuile{grid-column:span 6;display:block;text-decoration:none}
@@ -45,18 +50,26 @@
 [data-vue="accueil"] .tuile h3{font-size:clamp(20px,1.7vw,24px);font-weight:500;line-height:1.25;letter-spacing:-.01em;padding-top:14px;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color 160ms var(--courbe)}
 [data-vue="accueil"] .tuile p{color:var(--encre2);font-size:16px;line-height:1.45;max-width:36rem;padding-top:2px}
 [data-vue="accueil"] .tuile:hover{color:var(--encre)}[data-vue="accueil"] .tuile:hover h3{text-decoration-color:var(--accent)}
-[data-vue="accueil"] .perso{grid-column:span 6;align-self:start}[data-vue="accueil"] .perso h3{font-size:clamp(20px,1.7vw,24px);font-weight:500;line-height:1.25;letter-spacing:-.01em;padding-bottom:14px;border-bottom:1px solid var(--encre)}[data-vue="accueil"] .perso li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-block:14px;border-bottom:1px solid var(--filet)}[data-vue="accueil"] .perso b{font-weight:500;font-size:18px}[data-vue="accueil"] .perso span{font-size:15px;color:var(--encre3)}
+[data-vue="accueil"] .perso{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 32px;border-top:1px solid var(--encre)}[data-vue="accueil"] .perso h3{font-size:clamp(20px,1.7vw,24px);font-weight:500;line-height:1.25;letter-spacing:-.01em;padding-block:14px}[data-vue="accueil"] .perso li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-block:14px;border-bottom:1px solid var(--filet)}[data-vue="accueil"] .perso b{font-weight:500;font-size:18px}[data-vue="accueil"] .perso span{flex:none;font-size:15px;color:var(--encre3)}
 [data-vue="accueil"] .dates{border-top:1px solid var(--encre)}
 [data-vue="accueil"] .dates>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding-block:20px;border-bottom:1px solid var(--filet)}
 [data-vue="accueil"] .dates dt{color:var(--encre3)}
 [data-vue="accueil"] .dates h3{font-size:20px}
 [data-vue="accueil"] .dates p{color:var(--encre2);max-width:44rem}
+[data-vue="accueil"] #certificats h2{margin-bottom:8px}
+[data-vue="accueil"] .certificats{display:flex;gap:32px;align-items:flex-start}
+[data-vue="accueil"] .certificats li{flex:var(--r) 1 0}
+[data-vue="accueil"] .certificats a{display:block;border:1px solid var(--filet);transition:border-color 160ms var(--courbe)}[data-vue="accueil"] .certificats a:hover{border-color:var(--encre)}
+[data-vue="accueil"] .certificats img{width:100%;height:auto;background:#fff}
+[data-vue="accueil"] .certificats h3{font-size:17px;padding-top:12px}
+[data-vue="accueil"] .certificats p{font-size:15px;line-height:1.45;color:var(--encre2);padding-top:2px}
 [data-vue="accueil"] .outils{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
 [data-vue="accueil"] .outils h3{font-size:17px;border-top:1px solid var(--encre);padding-top:12px;margin-bottom:8px}
 [data-vue="accueil"] .outils li{color:var(--encre2);line-height:1.7}
 @media (max-width:900px){[data-vue="accueil"] .mur{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .tuile,[data-vue="accueil"] .tuile.g7,[data-vue="accueil"] .tuile.g5,[data-vue="accueil"] .tuile.g4,[data-vue="accueil"] .perso{grid-column:1/-1}[data-vue="accueil"] .tuile img,[data-vue="accueil"] .tuile.g4 img{height:clamp(220px,56vw,420px)}[data-vue="accueil"] .outils{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){[data-vue="accueil"] .perso{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .certificats{display:grid;gap:20px}[data-vue="accueil"] .certificats li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:center}[data-vue="accueil"] .certificats h3{padding-top:0}[data-vue="accueil"] .certificats li:first-child a{width:70%;justify-self:center}}
 @media (max-width:600px){[data-vue="accueil"] .dates>div{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .mur{gap:36px}}
-@media (max-width:900px){[data-vue="accueil"] .ouverture{grid-template-columns:minmax(0,1fr);padding-top:36px}[data-vue="accueil"] .ouverture .gauche{display:contents}[data-vue="accueil"] .bras{order:1}[data-vue="accueil"] .liste{order:2;margin-top:8px}[data-vue="accueil"] .liste a{padding-block:11px}}
+@media (max-width:900px){[data-vue="accueil"] .liste .autres{grid-template-columns:minmax(0,1fr);padding-block:11px 5px}[data-vue="accueil"] .liste .autres a{padding-block:0;min-height:44px}[data-vue="accueil"] .ouverture{grid-template-columns:minmax(0,1fr);padding-top:36px}[data-vue="accueil"] .ouverture .gauche{display:contents}[data-vue="accueil"] .bras{order:1}[data-vue="accueil"] .liste{order:2;margin-top:8px}[data-vue="accueil"] .liste a{padding-block:11px}}
 .sans-webgl [data-vue="accueil"] .axes{visibility:hidden}
 </style>
 <section class="cadre ouverture" data-zone-bras>
@@ -67,12 +80,13 @@
 <li><a href="#drone" data-vise><b>Navigation de drone</b><span>DQN, AirSim</span></a></li>
 <li><a href="#lecteur-de-panneaux" data-vise><b>Véhicule lecteur de panneaux</b><span>Vision, Raspberry Pi</span></a></li>
 <li><a href="#bras-6-axes" data-vise><b>Bras à six axes</b><span>Cinématique, Arduino</span></a></li>
-<li><a href="#automate-ascenseur" data-vise><b>Ascenseur sur automate</b><span>Ladder, Schneider Electric</span></a></li>
+<li><a href="#automate-ascenseur" data-vise><b>Ascenseur sur automate</b><span>Grafcet, Schneider M221</span></a></li>
 <li><a href="#suiveur-de-mur" data-vise><b>Robot suiveur de mur</b><span>C++, Arduino</span></a></li>
+<li><a href="#robot-telecommande" data-vise><b>Robot télécommandé</b><span>Android, Raspberry Pi</span></a></li>
 <li><a href="#coffre-fort" data-vise><b>Coffre-fort RFID</b><span>C++, Arduino</span></a></li>
 <li><a href="#application-android" data-vise><b>Application Android</b><span>Kotlin, Google Play</span></a></li>
 <li><a href="#codes-mrz" data-vise><b>Codes MRZ</b><span>Python, stage</span></a></li>
-<li><a href="#prevision-lstm" data-vise><b>Prévision boursière</b><span>LSTM, Keras</span></a></li>
+<li class="autres"><b>Autres projets</b><span><a href="#pub-jus" data-vise>Publicité 3D</a><a href="#mclaren" data-vise>McLaren 3D</a><a href="#prevision-lstm" data-vise>Prévision boursière</a></span></li>
 </ul></div>
 <div class="bras plateau" style="--plateau:var(--fond);background:none"><div class="scene" data-scene="accueil" data-affiche="img/bras-iiwa.jpg" role="img" aria-label="Bras KUKA iiwa à sept axes, vu de profil et boulonné sur son socle. La pince suit le pointeur."></div>
 <dl class="axes" aria-hidden="true"><div><dt>A1</dt><dd data-axe>0°</dd></div><div><dt>A2</dt><dd data-axe>0°</dd></div><div><dt>A3</dt><dd data-axe>0°</dd></div><div><dt>A4</dt><dd data-axe>0°</dd></div><div><dt>A5</dt><dd data-axe>0°</dd></div><div><dt>A6</dt><dd data-axe>0°</dd></div><div><dt>A7</dt><dd data-axe>0°</dd></div></dl>
@@ -85,12 +99,19 @@
 <a class="tuile g7" href="#drone"><img src="img/vignette-drone.jpg" alt="Un drone vole entre des piliers gris vers une piste d’atterrissage" loading="lazy"><h3>Navigation autonome d’un drone</h3><p>Un drone simulé apprend à rejoindre sa piste entre 213&nbsp;piliers, sans carte.</p></a>
 <a class="tuile g5" href="#lecteur-de-panneaux"><img src="img/vignette-lecteur-de-panneaux.jpg" alt="Un véhicule miniature à caméra devant un panneau 70, sur une maquette de circuit" loading="lazy"><h3>Véhicule lecteur de panneaux</h3><p>Une voiture miniature lit les panneaux et règle sa vitesse seule.</p></a>
 <a class="tuile g4" href="#bras-6-axes"><img src="img/vignette-bras-6-axes.jpg" alt="Un bras robotique vert et rouge, imprimé en 3D, tient un cube jaune" loading="lazy"><h3>Bras à six axes</h3><p>Imprimé en 3D, piloté par Arduino, mis en équations.</p></a>
-<a class="tuile g4" href="#automate-ascenseur"><img src="img/vignette-automate-ascenseur.jpg" alt="Une maquette d’ascenseur à cabine orange, à côté d’une armoire d’automate câblée" loading="lazy"><h3>Ascenseur sur automate</h3><p>Une maquette d’ascenseur câblée et programmée en Ladder.</p></a>
+<a class="tuile g4" href="#automate-ascenseur"><img src="img/vignette-automate-ascenseur.jpg" alt="Maquette d’ascenseur orange à quatre niveaux, reliée par des cordons à un automate, devant un écran qui affiche le Grafcet" loading="lazy"><h3>Ascenseur sur automate</h3><p>Une maquette à quatre niveaux, commandée par un programme de 47&nbsp;étapes.</p></a>
 <a class="tuile g4" href="#suiveur-de-mur"><img src="img/vignette-suiveur-de-mur.jpg" alt="Un petit robot à roues jaunes longe un mur" loading="lazy"><h3>Robot suiveur de mur</h3><p>Il longe un mur à l’aide de deux capteurs à ultrasons et esquive les obstacles.</p></a>
-<a class="tuile g4" href="#coffre-fort"><img src="img/vignette-coffre-fort.jpg" alt="Un coffre noir avec écran bleu et clavier" loading="lazy"><h3>Coffre-fort RFID</h3><p>Un badge réveille l’écran, un code ouvre la porte.</p></a>
-<a class="tuile g4" href="#application-android"><img src="img/vignette-application-android.jpg" alt="Un téléphone dont l’interface se sépare en couches" loading="lazy"><h3>Application Android</h3><p>Conçue en Kotlin, publiée sur Google Play, plusieurs centaines de téléchargements.</p></a>
-<a class="tuile g4" href="#codes-mrz"><img src="img/vignette-codes-mrz.jpg" alt="Une carte fictive sur un lecteur, des colonnes de couleur dressées sur ses caractères" loading="lazy"><h3>Codes MRZ</h3><p>Un générateur des deux lignes lues par les machines, pour des cartes professionnelles.</p></a>
-<a class="tuile" href="#prevision-lstm"><img src="img/vignette-prevision-lstm.jpg" alt="Une machine imaginaire palpe une courbe de cours boursier découpée en relief" loading="lazy"><h3>Prévision boursière par LSTM</h3><p>Hors robotique&nbsp;: un réseau récurrent face à trois actions plus ou moins agitées.</p></a>
+<a class="tuile g7" href="#robot-telecommande"><img src="img/vignette-robot-telecommande.jpg" alt="Un petit robot à roues jaunes et le téléphone qui le pilote, avec l’image de sa caméra à l’écran" loading="lazy"><h3>Robot télécommandé depuis Android</h3><p>Une application pilote le robot à distance, montre ce que voit sa caméra et reproduit son inclinaison en 3D.</p></a>
+<a class="tuile g5" href="#coffre-fort"><img src="img/vignette-coffre-fort.jpg" alt="Un coffre noir avec écran bleu et clavier" loading="lazy"><h3>Coffre-fort RFID</h3><p>Un badge réveille l’écran, un code ouvre la porte.</p></a>
+<a class="tuile" href="#application-android"><img src="img/vignette-application-android.jpg" alt="Un téléphone dont l’interface se sépare en couches" loading="lazy"><h3>Application Android</h3><p>Conçue en Kotlin, publiée sur Google Play, plusieurs centaines de téléchargements.</p></a>
+<a class="tuile" href="#codes-mrz"><img src="img/vignette-codes-mrz.jpg" alt="Une carte fictive sur un lecteur, des colonnes de couleur dressées sur ses caractères" loading="lazy"><h3>Codes MRZ</h3><p>Un générateur des deux lignes lues par les machines, pour des cartes professionnelles.</p></a>
+</div></section>
+<section class="cadre projets bloc" id="autres-projets"><h2>Autres projets</h2>
+<p class="note">Deux films en images de synthèse, faits avec Blender, et une étude de prévision boursière.</p>
+<div class="mur">
+<a class="tuile g4" href="#pub-jus"><img src="img/vignette-pub-jus.jpg" alt="Une bouteille de jus de mangue flotte entre des mangues, des feuilles et des glaçons, sur fond jaune" loading="lazy"><h3>Publicité pour un jus de mangue</h3><p>Une bouteille en lévitation, des glaçons, des mangues&nbsp;: 15&nbsp;secondes d’images de synthèse.</p></a>
+<a class="tuile g4" href="#mclaren"><img src="img/vignette-mclaren.jpg" alt="Une McLaren de course blanche dans un tunnel ajouré" loading="lazy"><h3>McLaren en images de synthèse</h3><p>Une voiture de course sur route et dans un tunnel, animée et filmée dans Blender.</p></a>
+<a class="tuile g4" href="#prevision-lstm"><img src="img/vignette-prevision-lstm.jpg" alt="Une machine imaginaire palpe une courbe de cours boursier découpée en relief" loading="lazy"><h3>Prévision boursière par LSTM</h3><p>Un réseau récurrent face à trois actions plus ou moins agitées.</p></a>
 <div class="perso"><h3>Aussi, en projets personnels</h3><ul>
 <li><b>Voiture radiocommandée</b><span>Robotique</span></li>
 <li><b>Convertisseur d’images PNG vers JPEG</b><span>Utilitaire</span></li>
@@ -104,15 +125,22 @@
 <div><dt>Février à juin 2026</dt><dd><h3>Novatiel, stage de recherche en apprentissage par renforcement</h3><p>Trajectoires d’un bras robotique pour la collecte de déchets marins. Entraînement massivement parallèle dans NVIDIA Isaac Sim. C’est le projet <a href="#nova-05">NOVA_05</a>.</p></dd></div>
 <div><dt>2021 à 2026</dt><dd><h3>Diplôme d’ingénieur en robotique, Université Euromed de Fès</h3><p>École d’ingénierie digitale et d’intelligence artificielle (EIDIA), classes préparatoires intégrées comprises.</p></dd></div>
 <div><dt>Juillet à septembre 2024</dt><dd><h3>Initial Développement, Gabon, stage en analyse de données</h3><p>Nettoyage d’une base de plus d’un million d’entrées, ramenée à environ 283&nbsp;000, et <a href="#codes-mrz">générateur de codes MRZ</a> en Python pour des cartes professionnelles d’agents publics.</p></dd></div>
-<div><dt>2025</dt><dd><h3>Certifications</h3><p>Universal Robots, programmation des bras UR20 et UR30. MathWorks, Reinforcement Learning Onramp. Alison, cinématique en robotique. NASA, Open Science Essentials.</p></dd></div>
 <div><dt>Langues</dt><dd><h3>Français, anglais intermédiaire</h3></dd></div>
 </dl></section>
+<section class="cadre bloc" id="certificats"><h2>Certificats</h2>
+<p class="note">Quatre formations en ligne suivies entre septembre et décembre 2025. Cliquez sur un certificat pour le lire en grand.</p>
+<ul class="certificats">
+<li style="--r:0.706"><a href="img/certificat-universal-robots.jpg" target="_blank" rel="noopener"><img src="img/certificat-universal-robots.jpg" width="1200" height="1699" loading="lazy" alt="Certificat Universal Robots, UR20/30 e-Learning, au nom de Vicky Demesnad Babala"></a><div><h3>UR20/30 e-Learning</h3><p>Universal Robots Academy<br>18&nbsp;décembre 2025</p></div></li>
+<li style="--r:1.414"><a href="img/certificat-mathworks.jpg" target="_blank" rel="noopener"><img src="img/certificat-mathworks.jpg" width="1600" height="1131" loading="lazy" alt="Certificat MathWorks, Reinforcement Learning Onramp, au nom de Vicky Babala"></a><div><h3>Reinforcement Learning Onramp</h3><p>MathWorks<br>30&nbsp;septembre 2025</p></div></li>
+<li style="--r:1.293"><a href="img/certificat-aws.jpg" target="_blank" rel="noopener"><img src="img/certificat-aws.jpg" width="1600" height="1237" loading="lazy" alt="Certificat AWS, Introduction to Robotics on AWS, au nom de Vicky Demesnad Babala"></a><div><h3>Introduction to Robotics on AWS</h3><p>AWS Training &amp; Certification<br>6&nbsp;décembre 2025</p></div></li>
+<li style="--r:1.293"><a href="img/certificat-nasa.jpg" target="_blank" rel="noopener"><img src="img/certificat-nasa.jpg" width="1600" height="1237" loading="lazy" alt="Certificat NASA, Open Science Essentials, au nom de Vicky Demesnad Babala"></a><div><h3>Open Science Essentials</h3><p>NASA<br>5&nbsp;décembre 2025</p></div></li>
+</ul></section>
 <section class="cadre bloc"><h2 style="margin-bottom:32px">Outils que j’utilise</h2>
 <div class="outils">
 <div><h3>Apprentissage</h3><ul><li>Python, PyTorch, Keras</li><li>Stable-Baselines3</li><li>SAC, DQN, LSTM</li><li>Optuna</li></ul></div>
 <div><h3>Simulation</h3><ul><li>NVIDIA Isaac Sim, Isaac Lab</li><li>Gazebo</li><li>AirSim, Unreal Engine</li><li>MATLAB</li></ul></div>
 <div><h3>Robotique</h3><ul><li>ROS 2</li><li>Cinématique directe et inverse</li><li>Navigation et localisation</li><li>Intégration de capteurs</li></ul></div>
-<div><h3>Automatisme et CAO</h3><ul><li>Langage Ladder</li><li>EcoStruxure Machine Expert</li><li>CATIA V6</li></ul></div>
+<div><h3>Automatisme, CAO, 3D</h3><ul><li>Ladder, Grafcet</li><li>EcoStruxure Machine Expert – Basic</li><li>CATIA V6</li><li>Blender</li></ul></div>
 <div><h3>Embarqué et mobile</h3><ul><li>Arduino, C++</li><li>Raspberry Pi</li><li>Vision par ordinateur</li><li>Android, Kotlin, Java</li></ul></div>
 </div></section>
 </div>
@@ -149,18 +177,12 @@
 [data-vue="nova-05"] .sonars{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:24px 56px;align-items:start}
 [data-vue="nova-05"] .sonars p+p{margin-top:16px}
 [data-vue="nova-05"] .sonars .portee{border-top:1px solid var(--encre);padding-top:12px;font-size:16px;color:var(--encre2)}
-[data-vue="nova-05"] .paire{display:grid;grid-template-columns:854fr 981.5fr;gap:0 4px;margin-top:32px}
+[data-vue="nova-05"] .paire{display:grid;grid-template-columns:1888fr 2088fr;gap:0 4px;margin-top:32px}
 [data-vue="nova-05"] .paire img{width:100%;height:auto}
 [data-vue="nova-05"] .paire figcaption{grid-column:1/-1}
 
-[data-vue="nova-05"] .strate{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 64px;align-items:end;padding-block:20px 0}
-[data-vue="nova-05"] .strate h3{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
-[data-vue="nova-05"] .strate h3 .mono{font-weight:500;font-size:17px;white-space:nowrap}
-[data-vue="nova-05"] .strate p{color:var(--encre2);max-width:36rem;padding-bottom:4px}
-[data-vue="nova-05"] :is(.strates,.resultats) .tete-s{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 64px;align-items:end}
+[data-vue="nova-05"] :is(.archi,.resultats) .tete-s{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 64px;align-items:end}
 [data-vue="nova-05"] .tete-s p{max-width:44rem}
-[data-vue="nova-05"] .strates .tete-s{margin-bottom:12px}
-[data-vue="nova-05"] .strates .legende{margin-left:calc(5/12*(100% - 64px) + 64px)}
 [data-vue="nova-05"] .graphe .axe{stroke:var(--encre)}
 [data-vue="nova-05"] .graphe .pic{stroke:var(--encre3);stroke-dasharray:5 4}
 [data-vue="nova-05"] .graphe .viseur{stroke:var(--encre)}
@@ -170,11 +192,65 @@
 [data-vue="nova-05"] .bulle[hidden]{display:none}
 [data-vue="nova-05"] .bulle span{display:block}
 [data-vue="nova-05"] .bulle b{font-family:var(--mono);font-weight:500}
-[data-vue="nova-05"] .loi{margin-top:32px;padding-top:18px;border-top:1px solid var(--encre);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 64px;align-items:start}
-[data-vue="nova-05"] .loi p{color:var(--encre2);max-width:36rem}
-[data-vue="nova-05"] .loi .equation{color:var(--encre);max-width:none;font:400 clamp(15px,1.45vw,20px)/1.8 var(--mono)}
+[data-vue="nova-05"] .schema{display:grid;grid-template-columns:minmax(0,1.05fr) 56px minmax(0,1.3fr) 104px minmax(0,1.5fr) 150px minmax(0,1.15fr);grid-template-rows:auto 16px auto 64px auto;margin-top:36px;align-items:stretch}
+[data-vue="nova-05"] .bl{position:relative;border:1px solid var(--filet);background:var(--fond2);border-radius:4px;padding:16px;font:400 16px/1.35 var(--texte);color:var(--encre2);text-align:left}
+[data-vue="nova-05"] .bl :is(b,span,small){display:block}
+[data-vue="nova-05"] .bl b{font-size:18px;font-weight:600;color:var(--encre);line-height:1.25;margin-bottom:4px}
+[data-vue="nova-05"] .bl small{font:400 14px/1.3 var(--mono);margin-top:10px;color:var(--encre2)}
+[data-vue="nova-05"] .st{background:#fff;border-color:var(--encre);padding-left:46px;cursor:pointer;min-height:104px}
+[data-vue="nova-05"] .st em{position:absolute;left:16px;top:15px;font:500 18px/1.3 var(--mono);color:var(--accent)}
+[data-vue="nova-05"] .st::after{content:"";position:absolute;right:16px;top:20px;width:9px;height:9px;border:solid var(--encre);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform 160ms var(--courbe)}
+[data-vue="nova-05"] .st[aria-expanded=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+[data-vue="nova-05"] .st[aria-expanded=true]::after{transform:translateY(5px) rotate(225deg);border-color:var(--accent)}
+[data-vue="nova-05"] .st:hover{background:var(--fond)}
+[data-vue="nova-05"] .st b{padding-right:20px}
+[data-vue="nova-05"] .b-e,[data-vue="nova-05"] .b-r{grid-row:1/4;display:flex;flex-direction:column;justify-content:center}
+[data-vue="nova-05"] .b-e{grid-column:1}
+[data-vue="nova-05"] .b-1{grid-area:1/3/4/4;align-self:center}
+[data-vue="nova-05"] .b-2{grid-area:1/5}
+[data-vue="nova-05"] .b-3{grid-area:3/5}
+[data-vue="nova-05"] .b-r{grid-column:7}
+[data-vue="nova-05"] .fl{position:relative;display:block;font-style:normal}
+[data-vue="nova-05"] .fl span{position:absolute;left:0;right:8px;bottom:calc(50% + 7px);text-align:center;font-size:14px;line-height:1.2;color:var(--encre2)}
+[data-vue="nova-05"] .fl::before{content:"";position:absolute;left:0;right:1px;top:50%;border-top:1.5px solid var(--encre)}
+[data-vue="nova-05"] .fl::after{content:"";position:absolute;right:1px;top:50%;width:8px;height:8px;border:solid var(--encre);border-width:1.5px 1.5px 0 0;transform:translateY(-3.3px) rotate(45deg)}
+[data-vue="nova-05"] .f-1{grid-area:1/2/4/3}
+[data-vue="nova-05"] .f-2{grid-area:1/4/4/5}
+[data-vue="nova-05"] .f-2::before{left:18px;top:var(--b)}
+[data-vue="nova-05"] .f-2::after{top:var(--b)}
+[data-vue="nova-05"] .f-2 span{left:14px;bottom:auto;top:calc(var(--b) - 24px)}
+[data-vue="nova-05"] .f-2{--b:calc(25% - 5px);background:linear-gradient(var(--encre),var(--encre)) 0 50%/19px 1.5px no-repeat,linear-gradient(transparent var(--b),var(--encre) var(--b),var(--encre) calc(50% + .7px),transparent 0) 18px 0/1.5px 100% no-repeat}
+[data-vue="nova-05"] .f-4{grid-area:1/6/4/7}
+[data-vue="nova-05"] .f-3{display:none}
+[data-vue="nova-05"] .f-4 span{left:26px;right:10px}
+[data-vue="nova-05"] .f-4::before{left:18px}
+[data-vue="nova-05"] .f-4{background:linear-gradient(var(--encre),var(--encre)) 18px 50%/1.5px calc(50% + 8px) no-repeat,linear-gradient(var(--encre),var(--encre)) 0 calc(25% - 4px)/18px 1.5px no-repeat,linear-gradient(var(--encre),var(--encre)) 0 calc(75% + 4px)/18px 1.5px no-repeat}
+[data-vue="nova-05"] .boucle{grid-area:4/1/5/8;position:relative;margin:0 7.5% 0 7%;height:44px;border:solid var(--encre);border-width:0 1.5px 1.5px;font-size:14px;color:var(--encre2);text-align:center}
+[data-vue="nova-05"] .boucle::before{content:"";position:absolute;left:-5.2px;top:1px;width:8px;height:8px;border:solid var(--encre);border-width:1.5px 0 0 1.5px;transform:rotate(45deg)}
+[data-vue="nova-05"] .boucle span{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);background:var(--fond);padding:0 12px;line-height:20px;white-space:nowrap}
+[data-vue="nova-05"] .vol{grid-area:5/1/6/8;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr);gap:20px 48px;margin-top:20px;padding-top:20px;border-top:2px solid var(--accent)}
+[data-vue="nova-05"] .vol[hidden]{display:none}
+[data-vue="nova-05"] .archi :is(sub,sup){font-size:max(13px,.8em)}
+[data-vue="nova-05"] .vol h3{font-size:16px;color:var(--accent);margin-bottom:10px}
+[data-vue="nova-05"] .vol :is(p,li){font-size:16px;line-height:1.5;color:var(--encre2);max-width:34rem}
+[data-vue="nova-05"] .vol li{padding-block:5px;border-bottom:1px solid var(--filet)}
+[data-vue="nova-05"] .vol p+p{margin-top:10px}
+[data-vue="nova-05"] .vol .mono{color:var(--encre);font-size:16px}
+[data-vue="nova-05"] .vol svg{display:block;width:270px;max-width:100%;height:auto;margin-bottom:12px;font:400 13px var(--mono);overflow:visible}
+[data-vue="nova-05"] .vol svg text{fill:var(--encre2)}
+[data-vue="nova-05"] .vol svg .fort{fill:var(--encre);font-weight:500}
+[data-vue="nova-05"] .vol .plein{fill:var(--encre)}
+[data-vue="nova-05"] .vol .voile{fill:var(--encre);opacity:.1}
+[data-vue="nova-05"] .vol .case{fill:none;stroke:var(--filet)}
+[data-vue="nova-05"] .vol .trait{stroke:var(--encre3);fill:none}
+[data-vue="nova-05"] .vol .membre{stroke:var(--encre);stroke-width:9;stroke-linejoin:round;stroke-linecap:round;fill:none}
+[data-vue="nova-05"] .vol .axe-c{fill:var(--fond);stroke:var(--accent);stroke-width:2.5}
+[data-vue="nova-05"] .loi{margin-top:32px;padding-top:20px;border-top:1px solid var(--encre);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:16px 64px;align-items:start}
+[data-vue="nova-05"] .loi p{color:var(--encre2);font-size:16px}
+[data-vue="nova-05"] .loi .equation{color:var(--encre2);font:400 clamp(15px,1.4vw,20px)/2 var(--mono)}
 [data-vue="nova-05"] .equation span{white-space:nowrap}
-[data-vue="nova-05"] .equation small{display:block;font:400 15px/1.5 var(--texte);color:var(--encre2);margin-top:8px}
+[data-vue="nova-05"] .equation b{font-weight:400;padding:4px 3px;border-radius:2px;transition:background-color 160ms var(--courbe),color 160ms var(--courbe)}
+[data-vue="nova-05"] .equation b.vu{background:var(--accent);color:#fff}
 
 [data-vue="nova-05"] .nul .cadre{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 48px}
 [data-vue="nova-05"] .nul .cote-texte{padding-block:clamp(36px,4vw,56px) 28px;align-self:center}
@@ -197,16 +273,11 @@
 [data-vue="nova-05"] .regle aside p{color:var(--encre2);margin-bottom:16px}
 
 [data-vue="nova-05"] .ferme{padding-top:0}
-[data-vue="nova-05"] .ferme>img{width:100%;height:clamp(300px,42vw,630px);object-fit:cover;object-position:40% 32%}
+[data-vue="nova-05"] .ferme>video{height:clamp(240px,46vw,720px);object-fit:cover}
 [data-vue="nova-05"] .ferme .cadre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px;padding-top:12px;align-items:start}
 [data-vue="nova-05"] .ferme h2{margin-bottom:16px}
 [data-vue="nova-05"] .ferme p+p{margin-top:16px}
 [data-vue="nova-05"] .ferme .legende{grid-column:1/-1;padding-top:0}
-[data-vue="nova-05"] .debit{display:grid;gap:10px;margin-bottom:24px}
-[data-vue="nova-05"] .debit li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;font-size:16px}
-[data-vue="nova-05"] .debit .mono{font-size:16px;font-weight:500}
-[data-vue="nova-05"] .debit i{grid-column:1/-1;height:12px;background:var(--encre3);width:var(--v);min-width:2px}
-[data-vue="nova-05"] .debit li:last-child i{background:var(--accent)}
 
 [data-vue="nova-05"] .resultats .grille-r{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px 56px;align-items:start;margin-top:28px}
 [data-vue="nova-05"] .resultats h3{margin:20px 0 8px}
@@ -218,16 +289,43 @@
 [data-vue="nova-05"] .reste li:first-child{border-top:0;padding-top:0}
 [data-vue="nova-05"] .reste b{font-weight:600;color:var(--encre)}
 
+[data-vue="nova-05"] .films .tete-s{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 64px;align-items:end;margin-bottom:28px}
+[data-vue="nova-05"] video{width:100%;height:auto;background:#141614}
+[data-vue="nova-05"] .points{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:12px;font-size:15px;color:var(--encre2)}
+[data-vue="nova-05"] .points i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px}
+[data-vue="nova-05"] .nul .film{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 48px;align-items:center;border-top:1px solid var(--p-filet);padding-block:32px 40px}
+[data-vue="nova-05"] .nul .film p{color:var(--p-encre2);max-width:34rem;margin-top:8px}
+[data-vue="nova-05"] .inconnu{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 64px;align-items:center}
+[data-vue="nova-05"] .inconnu p{color:var(--encre2);margin-top:16px;max-width:34rem}
+[data-vue="nova-05"] .tirages td{color:var(--encre2)}
+[data-vue="nova-05"] .tirages th{white-space:nowrap}
+[data-vue="nova-05"] .fin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:start}
+[data-vue="nova-05"] .fin h2{margin-bottom:24px}
 @media (max-width:1100px){
+  [data-vue="nova-05"] .schema{display:block;position:relative;padding-right:34px;margin-top:24px}
+  [data-vue="nova-05"] .bl{width:100%;min-height:0}
+  [data-vue="nova-05"] .vol{grid-template-columns:minmax(0,1fr);margin:0;padding:16px 0 4px 16px;border-top:0;border-left:2px solid var(--accent);gap:20px}
+  [data-vue="nova-05"] .fl:nth-child(n){height:36px;background:none}
+  [data-vue="nova-05"] .f-3{display:grid;place-items:center;height:40px;font:400 22px/1 var(--mono)}
+  [data-vue="nova-05"] .f-3::before{content:"+";position:static;border:0}
+  [data-vue="nova-05"] .f-3::after{display:none}
+  [data-vue="nova-05"] .fl:not(.f-3)::before{left:24px;right:auto;top:2px;bottom:3px;border:0;border-left:1.5px solid var(--encre)}
+  [data-vue="nova-05"] .fl:not(.f-3)::after{left:20.7px;right:auto;top:auto;bottom:4px;transform:rotate(135deg)}
+  [data-vue="nova-05"] .fl:nth-child(n) span{left:40px;right:0;top:auto;bottom:8px;text-align:left}
+  [data-vue="nova-05"] .boucle{position:absolute;right:6px;top:32px;bottom:32px;width:28px;height:auto;margin:0;border-width:1.5px 1.5px 1.5px 0}
+  [data-vue="nova-05"] .boucle::before{left:1px;top:-5.2px;transform:rotate(-45deg)}
+  [data-vue="nova-05"] .boucle span{left:auto;right:-9px;top:50%;bottom:auto;transform:translateY(-50%);writing-mode:vertical-rl;padding:12px 0}
   [data-vue="nova-05"] .vecteur{grid-template-columns:3fr minmax(114px,1fr) 3fr;gap:24px 22px}
   [data-vue="nova-05"] .gr--pince,[data-vue="nova-05"] .gr--coude{grid-column:1/-1;order:2}
   [data-vue="nova-05"] .gr{grid-template-rows:auto 92px auto}
   [data-vue="nova-05"] .gr-barres{height:92px}
 }
+@media (min-width:680px) and (max-width:1100px){
+  [data-vue="nova-05"] .vol{grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:20px 40px}
+  [data-vue="nova-05"] .vol>:nth-child(3){grid-column:1/-1}
+}
 @media (max-width:900px){
-  [data-vue="nova-05"] :is(.sous,.etat-tete,.sonars,.strate,.strates .tete-s,.resultats .tete-s,.loi,.nul .cadre,.regle,.ferme .cadre,.resultats .grille-r){grid-template-columns:minmax(0,1fr)}
-  [data-vue="nova-05"] .strates .legende{margin-left:0}
-  [data-vue="nova-05"] .strate{align-items:start}
+  [data-vue="nova-05"] :is(.sous,.etat-tete,.sonars,.films .tete-s,.nul .film,.fin,.inconnu,.archi .tete-s,.resultats .tete-s,.loi,.nul .cadre,.regle,.ferme .cadre,.resultats .grille-r){grid-template-columns:minmax(0,1fr)}
   [data-vue="nova-05"] .nul .scene{margin-left:calc(-1*var(--marge));width:calc(100% + 2*var(--marge));height:clamp(380px,60vh,520px)}
   [data-vue="nova-05"] .nul .cote-texte{padding-bottom:16px}
   [data-vue="nova-05"] .choix{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;align-items:start}
@@ -244,7 +342,15 @@
   [data-vue="nova-05"] .gr-barres{gap:2px}
   [data-vue="nova-05"] .gr-barres i:nth-child(4n+5){margin-left:4px}
 }
-.sans-webgl [data-vue="nova-05"] .vecteur{display:none}
+.sans-webgl [data-vue="nova-05"] :is(.aide,.etat,.nul .scene,.nul-axes,.nul .bas){display:none}
+.sans-webgl [data-vue="nova-05"] .nul .cote-texte{grid-column:1/-1}
+.sans-webgl [data-vue="nova-05"] .nul .film{border-top:0;padding-top:0}
+@media (min-width:901px){
+  .sans-webgl [data-vue="nova-05"] .nul .cote-texte{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 64px}
+  .sans-webgl [data-vue="nova-05"] .nul .cote-texte h2{grid-row:1/3}
+  .sans-webgl [data-vue="nova-05"] .nul .cote-texte p{grid-column:2;margin-top:0}
+  .sans-webgl [data-vue="nova-05"] .nul .cote-texte p+p{margin-top:16px}
+}
 </style>
 
 <header class="cadre tete">
@@ -260,45 +366,75 @@
 </dl>
 
 <figure class="plateau plateau--eau fond">
-<div class="scene" data-scene="nova-05-principale" data-affiche="img/vignette-nova-05.jpg" role="img" aria-label="Bras robotique blanc à sept axes boulonné sur un bloc de béton au fond de la mer. Sa pince rejoint tour à tour des bouteilles et une canette en contournant des roches et des flotteurs. Des traits fins montrent les échos de ses deux sonars."></div>
+<div class="scene" data-scene="nova-05-principale" data-affiche="img/vignette-nova-05.jpg" role="img" aria-label="Bras robotique blanc à sept axes boulonné sur un bloc de béton au fond de la mer. Sa pince rejoint tour à tour des bouteilles et une canette en évitant une roche et des flotteurs. Des traits fins montrent les échos de ses deux sonars."></div>
 <div class="cadre"><div class="reglages" data-reglages="nova-05-principale"></div>
-<div class="sous"><figcaption class="legende">Le bras est le modèle 3D du KUKA iiwa 7, commandé avec les équations de mon rapport. Le décor, la pince et les sonars sont reconstitués, et une règle d’évitement simple remplace le réseau entraîné.</figcaption>
-<p class="aide">Cliquez sur un déchet pour en faire la cible. Coupez «&nbsp;Espace nul&nbsp;»&nbsp;: le coude ne s’écarte plus du flotteur.</p></div></div>
+<div class="sous"><figcaption class="legende">Le bras est le modèle 3D du KUKA iiwa 7, commandé par les équations du projet. Le décor, la pince et les sonars sont reconstitués. Le détour, que l’agent choisit dans le projet, vient ici d’un calcul de trajectoire.</figcaption>
+<p class="aide">Cliquez sur un déchet pour en faire la cible. Coupez «&nbsp;Espace nul&nbsp;»&nbsp;: la pince arrive toujours au but, mais le coude dérive peu à peu.</p></div></div>
 </figure>
 
 <section class="plateau plateau--eau etat"><div class="cadre">
 <div class="etat-tete">
 <h2>Ce que voit l’agent</h2>
-<p>Dix fois par seconde, la scène est résumée par ces barres. Pour la pince et pour le coude, l’agent reçoit les cinq échos les plus proches&nbsp;: une distance (barre vive), puis une direction (trois barres ternes). Il ne connaît pas les angles du bras. La manipulabilité lui signale seulement qu’une posture bloquée approche.</p>
+<p>Dix fois par seconde, la scène est résumée par ces barres. Pour la pince et pour le coude, l’agent reçoit les cinq échos les plus proches&nbsp;: une distance (barre vive), bruitée de 5&nbsp;%, puis une direction (trois barres ternes). Il ne connaît pas les angles du bras. La manipulabilité l’avertit seulement quand une posture bloquée approche, où le bras perd une direction de mouvement.</p>
 </div>
 <div class="vecteur" id="nova-etat" role="img" aria-label="Vecteur d’état en direct : 3 valeurs d’écart à la cible, 20 valeurs d’échos vus de la pince, 20 valeurs d’échos vus du coude, 1 manipulabilité et 3 valeurs de l’action précédente."></div>
 </div></section>
+
+<section class="cadre bloc films">
+<div class="tete-s"><h2>Le vrai projet, dans Isaac Sim</h2>
+<p>La scène du haut est une reconstitution. Ici, un agent SAC enchaîne les cibles dans le simulateur, entre un panneau et des blocs dont certains se déplacent. Ce décor est plus chargé que celui de l’entraînement final, décrit plus bas.</p></div>
+<figure><video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/nova-05-video-evitement.jpg" data-src="video/nova-05-evitement.mp4" aria-label="Dans Isaac Sim, le bras KUKA enchaîne des cibles rouges entre un grand panneau et des blocs sombres."></video>
+<ul class="points"><li><i style="background:#e0201b"></i>la cible</li><li><i style="background:#1fc21f"></i>le point que l’agent choisit de viser</li></ul></figure>
+</section>
 
 <section class="cadre bloc">
 <div class="sonars">
 <h2>Un sonar pour remplacer la caméra</h2>
 <div>
-<p>L’eau trouble absorbe et disperse la lumière. J’ai donc écarté les capteurs optiques&nbsp;: le bras repère les obstacles avec des sonars simulés, sur le modèle de l’Oculus M1200d.</p>
-<p>Un sonar est bruité et le courant dévie le bras&nbsp;: une trajectoire calculée d’avance ne suffit pas. Un réseau de neurones seul ne garantit pas non plus la précision du geste. J’ai donc séparé les deux rôles&nbsp;: un agent apprend à choisir le chemin, un calcul géométrique l’exécute.</p>
+<p>L’eau trouble absorbe et disperse la lumière. J’ai donc écarté les capteurs optiques&nbsp;: le bras repère les obstacles avec deux sonars, un sur la pince et un sur le coude. Dans Isaac Sim, un télémètre à balayage générique joue ce rôle. Le profil d’un vrai modèle, l’Oculus M1200d, est préparé mais pas encore branché.</p>
+<p>Un sonar est bruité et les obstacles bougent&nbsp;: une trajectoire calculée d’avance ne suffit pas. Un réseau de neurones seul ne garantit pas non plus la précision du geste. J’ai donc séparé les deux rôles&nbsp;: le réseau choisit par où passer, un calcul exécute le geste.</p>
 </div>
 <p class="portee">NOVA_05 est le module de planification et de commande de NAUTILUS, un projet de collecte autonome de déchets sous-marins. La navigation du véhicule, la localisation des déchets et la prise n’en font pas partie. Le KUKA iiwa n’est pas un bras étanche&nbsp;: il sert ici de modèle à sept axes pour mettre au point la commande en simulation.</p>
 </div>
 <figure class="photo paire">
-<img src="img/nova-05-sonar.jpg" width="854" height="470" loading="lazy" alt="Vue d’Isaac Sim : le bras au centre d’un sol quadrillé, un panneau et deux blocs, balayés par les lignes du sonar simulé.">
-<img src="img/nova-05-points.jpg" width="898" height="430" loading="lazy" alt="Les mêmes échos affichés dans RViz sous forme de nuage de points blancs sur fond gris.">
-<figcaption>Captures du projet. Sur fond bleu, le sonar simulé balaie un panneau et deux blocs dans Isaac Sim&nbsp;; sur fond gris, ses échos arrivent en temps réel dans RViz.</figcaption></figure>
+<video controls muted loop playsinline preload="none" width="1280" height="678" poster="img/nova-05-video-sonar.jpg" data-src="video/nova-05-sonar.mp4" aria-label="Un nuage de points violets se dessine autour du bras, sur le sol et derrière un panneau."></video>
+<img src="img/nova-05-points.jpg" width="898" height="430" loading="lazy" alt="Les échos du sonar simulé affichés dans RViz sous forme de nuage de points blancs sur fond gris.">
+<figcaption>En vidéo, chaque point violet est un écho calculé pendant que le bras se déplace entre le panneau et les blocs. Sur fond gris, les échos arrivent en temps réel dans RViz, l’outil d’affichage de ROS.</figcaption></figure>
 </section>
 
-<section class="cadre bloc strates">
-<div class="tete-s"><h2>Trois niveaux de commande, de 10 à 40&nbsp;Hz</h2>
-<p>Pendant que l’agent prend une décision, le mouvement du bras est corrigé quatre fois.</p></div>
-<div class="strate"><div><h3>L’agent choisit un détour <span class="mono">10&nbsp;Hz</span></h3><p>Un réseau de neurones lit les 47&nbsp;nombres et déplace le point visé, de 10&nbsp;cm au plus en x, en y et en z. Il ne commande jamais les moteurs.</p></div><div class="graphe" id="nova-s1"></div></div>
-<div class="strate"><div><h3>La cinématique inverse suit <span class="mono">40&nbsp;Hz</span></h3><p>Elle convertit ce point en vitesses pour les sept axes. Un amortissement fixe (λ&nbsp;=&nbsp;0,05) évite les emballements près des postures bloquées.</p></div><div class="graphe" id="nova-s2"></div></div>
-<div class="strate"><div><h3>L’espace nul écarte le coude <span class="mono">40&nbsp;Hz</span></h3><p>Il ajoute un mouvement invisible pour la pince, qui éloigne le coude des obstacles et les axes de leurs butées.</p></div><div class="graphe" id="nova-s3"></div></div>
-<p class="legende">Une demi-seconde enregistrée dans la scène du haut de page&nbsp;: longueur du détour (x, y et z combinés), vitesse totale des axes, puis part due à l’espace nul.</p>
+<section class="cadre bloc archi" id="nova-archi">
+<div class="tete-s"><h2>Trois strates, du choix au mouvement</h2>
+<p>Un réseau de neurones choisit le point à viser. Un calcul géométrique y amène la pince, et un second garde le bras dans une bonne posture. Ouvrez une strate pour voir ce qu’elle reçoit, ce qu’elle en fait et ce qu’elle donne.</p></div>
+<div class="schema">
+<div class="bl b-e"><b>État mesuré</b><span>47&nbsp;nombres pour l’agent, sept angles pour les calculs</span></div>
+<i class="fl f-1" aria-hidden="true"></i>
+<button type="button" class="bl st b-1" aria-expanded="true" aria-controls="nova-st1" data-s="1"><em>1</em><b>L’agent SAC</b><span>choisit le point à viser</span><small>1&nbsp;décision</small></button>
+<div class="vol" id="nova-st1" data-s="1">
+<div><h3>Entrées</h3><ul><li>Écart à la cible&nbsp;: 3&nbsp;nombres</li><li>Échos vus de la pince&nbsp;: 20</li><li>Échos vus du coude&nbsp;: 20</li><li>Manipulabilité, la distance aux postures bloquées&nbsp;: 1</li><li>Action précédente&nbsp;: 3</li></ul></div>
+<div><h3>Traitement</h3><svg viewBox="0 0 270 164" role="img" aria-label="Réseau de neurones : 47 entrées, deux couches de 256 neurones, 3 sorties."><path class="voile" d="M37 54.1L98 10.0V118.0L37 73.9z"/><path class="voile" d="M107 10.0L168 10.0V118.0L107 118.0z"/><path class="voile" d="M177 10.0L234 62.5V65.5L177 118.0z"/><rect class="plein" x="28" y="54.1" width="9" height="19.8"/><text class="fort" x="32.5" y="138" text-anchor="middle">47</text><text x="32.5" y="156" text-anchor="middle">valeurs</text><rect class="plein" x="98" y="10.0" width="9" height="108.0"/><text class="fort" x="102.5" y="138" text-anchor="middle">256</text><rect class="plein" x="168" y="10.0" width="9" height="108.0"/><text class="fort" x="172.5" y="138" text-anchor="middle">256</text><text x="137.5" y="156" text-anchor="middle">neurones</text><rect class="plein" x="234" y="62.5" width="9" height="3.0"/><text class="fort" x="238.5" y="138" text-anchor="middle">3</text><text x="238.5" y="156" text-anchor="middle">x, y, z</text></svg><p>Deux couches de 256&nbsp;neurones. Leurs réglages viennent de l’entraînement, par essais et erreurs, avec l’algorithme SAC.</p></div>
+<div><h3>Sortie</h3><p>Un détour, de 10&nbsp;cm au plus en x, en y et en z. Ajouté à la cible, il donne le point à viser&nbsp;:</p><p class="mono">X<sub>visé</sub> = X<sub>cible</sub> + ΔX</p><p>L’agent ne commande jamais les moteurs.</p></div>
+</div>
+<i class="fl f-2" aria-hidden="true"><span>point visé</span></i>
+<button type="button" class="bl st b-2" aria-expanded="false" aria-controls="nova-st2" data-s="2"><em>2</em><b>La cinématique inverse</b><span>amène la pince au point visé</span><small>4&nbsp;corrections par&nbsp;décision</small></button>
+<div class="vol" id="nova-st2" data-s="2" hidden>
+<div><h3>Entrées</h3><ul><li>Point visé par l’agent</li><li>Orientation de la pince à tenir</li><li>Angles des sept axes</li></ul></div>
+<div><h3>Traitement</h3><svg viewBox="0 0 270 164" role="img" aria-label="Tableau de la jacobienne en posture de repos : 6 lignes pour le mouvement de la pince, 7 colonnes pour les axes. Une case foncée signale un axe qui agit fortement."><text x="102.0" y="13" text-anchor="middle">A1</text><text x="128.0" y="13" text-anchor="middle">A2</text><text x="154.0" y="13" text-anchor="middle">A3</text><text x="180.0" y="13" text-anchor="middle">A4</text><text x="206.0" y="13" text-anchor="middle">A5</text><text x="232.0" y="13" text-anchor="middle">A6</text><text x="258.0" y="13" text-anchor="middle">A7</text><text x="80" y="36" text-anchor="end">avance x</text><rect class="case" x="90" y="22" width="24" height="19"/><rect class="case" x="116" y="22" width="24" height="19"/><rect class="plein" x="116" y="22" width="24" height="19" opacity="0.37"/><rect class="case" x="142" y="22" width="24" height="19"/><rect class="case" x="168" y="22" width="24" height="19"/><rect class="plein" x="168" y="22" width="24" height="19" opacity="0.41"/><rect class="case" x="194" y="22" width="24" height="19"/><rect class="case" x="220" y="22" width="24" height="19"/><rect class="plein" x="220" y="22" width="24" height="19" opacity="0.28"/><rect class="case" x="246" y="22" width="24" height="19"/><text x="80" y="57" text-anchor="end">y</text><rect class="case" x="90" y="43" width="24" height="19"/><rect class="plein" x="90" y="43" width="24" height="19" opacity="1.00"/><rect class="case" x="116" y="43" width="24" height="19"/><rect class="case" x="142" y="43" width="24" height="19"/><rect class="plein" x="142" y="43" width="24" height="19" opacity="0.84"/><rect class="case" x="168" y="43" width="24" height="19"/><rect class="case" x="194" y="43" width="24" height="19"/><rect class="plein" x="194" y="43" width="24" height="19" opacity="0.25"/><rect class="case" x="220" y="43" width="24" height="19"/><rect class="case" x="246" y="43" width="24" height="19"/><text x="80" y="78" text-anchor="end">z</text><rect class="case" x="90" y="64" width="24" height="19"/><rect class="case" x="116" y="64" width="24" height="19"/><rect class="plein" x="116" y="64" width="24" height="19" opacity="1.00"/><rect class="case" x="142" y="64" width="24" height="19"/><rect class="case" x="168" y="64" width="24" height="19"/><rect class="plein" x="168" y="64" width="24" height="19" opacity="0.77"/><rect class="case" x="194" y="64" width="24" height="19"/><rect class="case" x="220" y="64" width="24" height="19"/><rect class="plein" x="220" y="64" width="24" height="19" opacity="0.21"/><rect class="case" x="246" y="64" width="24" height="19"/><text x="80" y="105" text-anchor="end">rotation x</text><rect class="case" x="90" y="91" width="24" height="19"/><rect class="case" x="116" y="91" width="24" height="19"/><rect class="case" x="142" y="91" width="24" height="19"/><rect class="plein" x="142" y="91" width="24" height="19" opacity="0.46"/><rect class="case" x="168" y="91" width="24" height="19"/><rect class="case" x="194" y="91" width="24" height="19"/><rect class="plein" x="194" y="91" width="24" height="19" opacity="0.98"/><rect class="case" x="220" y="91" width="24" height="19"/><rect class="case" x="246" y="91" width="24" height="19"/><rect class="plein" x="246" y="91" width="24" height="19" opacity="0.57"/><text x="80" y="126" text-anchor="end">y</text><rect class="case" x="90" y="112" width="24" height="19"/><rect class="case" x="116" y="112" width="24" height="19"/><rect class="plein" x="116" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="142" y="112" width="24" height="19"/><rect class="case" x="168" y="112" width="24" height="19"/><rect class="plein" x="168" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="194" y="112" width="24" height="19"/><rect class="case" x="220" y="112" width="24" height="19"/><rect class="plein" x="220" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="246" y="112" width="24" height="19"/><text x="80" y="147" text-anchor="end">z</text><rect class="case" x="90" y="133" width="24" height="19"/><rect class="plein" x="90" y="133" width="24" height="19" opacity="1.00"/><rect class="case" x="116" y="133" width="24" height="19"/><rect class="case" x="142" y="133" width="24" height="19"/><rect class="plein" x="142" y="133" width="24" height="19" opacity="0.93"/><rect class="case" x="168" y="133" width="24" height="19"/><rect class="case" x="194" y="133" width="24" height="19"/><rect class="plein" x="194" y="133" width="24" height="19" opacity="0.32"/><rect class="case" x="220" y="133" width="24" height="19"/><rect class="case" x="246" y="133" width="24" height="19"/><rect class="plein" x="246" y="133" width="24" height="19" opacity="0.87"/></svg><p>La jacobienne J dit de combien chaque axe déplace la pince (ici au repos, plus foncé pour un effet plus fort). On l’inverse pour trouver les vitesses utiles. L’amortissement λ&nbsp;=&nbsp;0,05 évite les emballements près des postures bloquées&nbsp;:</p><p class="mono">J<sup>†</sup> = J<sup>T</sup>(JJ<sup>T</sup> + λ²I)<sup>−1</sup></p></div>
+<div><h3>Sortie</h3><p>Une vitesse pour chacun des sept axes. La somme avec la strate&nbsp;3 est plafonnée à 5&nbsp;rad/s.</p></div>
+</div>
+<i class="fl f-3" aria-hidden="true"></i>
+<button type="button" class="bl st b-3" aria-expanded="false" aria-controls="nova-st3" data-s="3"><em>3</em><b>L’espace nul</b><span>ramène le bras à une bonne posture</span><small>4&nbsp;corrections par&nbsp;décision</small></button>
+<div class="vol" id="nova-st3" data-s="3" hidden>
+<div><h3>Entrées</h3><ul><li>Angles des sept axes</li><li>Posture de repos, coude en haut</li></ul></div>
+<div><h3>Traitement</h3><svg viewBox="0 0 270 164" role="img" aria-label="Bras vu de côté dans sa posture de repos, coude en haut."><path class="trait" d="M62 150H232"/><path class="membre" d="M100.0 150.0L100.0 90.2L126.5 25.3L195 41.3L206.4 60.3"/><circle class="axe-c" cx="100.0" cy="90.2" r="5.5"/><circle class="axe-c" cx="126.5" cy="25.3" r="5.5"/><circle class="axe-c" cx="195" cy="41.3" r="5.5"/><text x="86" y="95" text-anchor="end">A2 23°</text><text class="fort" x="112" y="28" text-anchor="end">coude, A4 −80°</text><text x="209" y="41">A6 46°</text><text x="218" y="76">pince</text></svg><p>L’écart à cette posture passe par le filtre I&nbsp;−&nbsp;J<sup>†</sup>J&nbsp;: il ne garde que les mouvements qui laissent la pince presque immobile.</p></div>
+<div><h3>Sortie</h3><p>Une vitesse ajoutée à celle de la strate&nbsp;2, avec un gain α&nbsp;=&nbsp;0,5.</p><p>Mon rapport prévoyait ici de repousser le coude loin des obstacles. Dans le code, c’est l’agent qui les évite, grâce aux échos vus du coude.</p></div>
+</div>
+<i class="fl f-4" aria-hidden="true"><span>vitesses des axes</span></i>
+<div class="bl b-r"><b>Bras simulé</b><span>Isaac Sim applique le mouvement</span></div>
+<p class="boucle"><span>nouvelle position, nouveaux échos</span></p>
+</div>
 <div class="loi">
-<p>Les trois niveaux se rejoignent dans une seule équation, qui fixe à chaque instant la vitesse des sept axes.</p>
-<p class="equation"><span>q̇ = J<sup>†</sup>[Ẋ<sub>cible</sub> + ΔẊ<sub>agent</sub> + K<sub>p</sub>(X<sub>réf</sub> − X)]</span> <span>+ α(I − J<sup>†</sup>J)∇H</span><small>J, la jacobienne, relie la vitesse des axes à celle de la pince&nbsp;; J<sup>†</sup> est son inverse amortie. H mesure ce que l’espace nul améliore&nbsp;: la marge avant les butées et la distance du coude aux obstacles.</small></p>
+<p class="equation"><span>q̇ = <b data-s="2">J<sup>†</sup></b> K<sub>p</sub> (<b data-s="1">X<sub>visé</sub></b> − X)</span> <span>+ <b data-s="3">α (I − J<sup>†</sup>J)(q<sub>repos</sub> − q)</b></span></p>
+<p>Les trois strates tiennent dans cette équation, qui donne la vitesse q̇ des sept axes. X est la position et l’orientation de la pince, q les angles, K<sub>p</sub> la force de la correction. En simulation, ces vitesses donnent directement les nouveaux angles du bras. Un vrai robot aurait besoin d’un contrôleur de vitesse. Les cadences visées sont de 10&nbsp;décisions et 40&nbsp;corrections par seconde.</p>
 </div>
 </section>
 
@@ -306,12 +442,15 @@
 <div class="cote-texte">
 <h2>Bouger le coude sans bouger la pince</h2>
 <p>Gardez le doigt posé sur une table&nbsp;: votre coude peut encore monter et descendre. Placer la pince et l’orienter demande six degrés de liberté, et ce bras en a&nbsp;sept.</p>
-<p>Celui qui reste laisse le coude parcourir un arc sans déranger la pince&nbsp;: plusieurs axes tournent ensemble et se compensent. Ce mouvement, l’espace nul, sert à écarter le coude d’un rocher sans lâcher la cible.</p>
+<p>Celui qui reste laisse le coude parcourir un arc sans déranger la pince&nbsp;: plusieurs axes tournent ensemble et se compensent. C’est l’espace nul. NOVA_05 s’en sert pour ramener le bras vers sa posture de repos pendant que la pince suit sa route.</p>
 <ul class="nul-axes" id="nova-axes" aria-label="Angles des sept axes, en direct"></ul>
 </div>
 <div class="scene" data-scene="nova-05-espace-nul" role="img" aria-label="Bras à sept axes boulonné sur un banc de métal percé. Sa pointe reste au contact d’une pointe fixe pendant que son coude parcourt un arc de cercle tracé en orange."></div>
 <div class="bas"><div class="reglages" data-reglages="nova-05-espace-nul"></div>
-<figcaption class="legende">Démonstration avec la géométrie réelle de l’iiwa&nbsp;7, la cadence de 40&nbsp;Hz et l’amortissement du projet. L’écart de la pointe est mesuré en direct&nbsp;; le banc et la pointe fixe sont ajoutés.</figcaption></div>
+<figcaption class="legende">Démonstration avec la géométrie de l’iiwa&nbsp;7, l’amortissement du projet et 40&nbsp;corrections par seconde. L’écart de la pointe est mesuré en direct&nbsp;; le banc et la pointe fixe sont ajoutés.</figcaption></div>
+<div class="film"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/nova-05-video-coude.jpg" data-src="video/nova-05-coude.mp4" aria-label="Dans Isaac Sim, deux cubes jaunes passent près du coude du bras pendant que sa pointe rejoint des cibles rouges."></video>
+<div><h3>Le coude à l’épreuve dans Isaac Sim</h3>
+<p>Deux cubes jaunes de 8&nbsp;cm vont et viennent autour du coude pendant que la pince va d’une cible à l’autre. Sur la dernière session enregistrée, le bras a atteint 20&nbsp;cibles sur&nbsp;20 sans collision.</p></div></div>
 </div></figure>
 
 <section class="cadre bloc"><div class="regle">
@@ -323,41 +462,38 @@
 <tbody>
 <tr><th>Progrès vers la cible</th><td>Proportionnel au chemin gagné vers la cible, retiré en cas de recul</td><td class="n">+15&nbsp;par&nbsp;mètre</td></tr>
 <tr><th>Temps</th><td>Coût fixe par action, pour que l’agent n’attende pas</td><td class="n">−0,1</td></tr>
-<tr><th>Obstacle proche</th><td>Pénalité qui monte quand la distance diminue</td><td class="n">−0,5</td></tr>
+<tr><th>Obstacle proche</th><td>Pénalité qui monte quand la distance diminue (voir la courbe)</td><td class="n">−0,5</td></tr>
 <tr><th>Taille du détour</th><td>Évite les grands écarts inutiles</td><td class="n">−0,1</td></tr>
-<tr><th>À-coups des moteurs</th><td>Évite les secousses entre deux corrections</td><td class="n">−0,01</td></tr>
-<tr><th>Cible atteinte</th><td>Fin de l’essai</td><td class="n">+200</td></tr>
+<tr><th>À-coups des moteurs</th><td>Pénalise les changements brusques de vitesse des axes</td><td class="n">−0,01</td></tr>
+<tr><th>Cible atteinte</th><td>Fin de l’essai</td><td class="n">+300</td></tr>
 <tr><th>Collision</th><td>Fin de l’essai</td><td class="n">−200</td></tr>
+<tr><th>Temps écoulé</th><td>Fin de l’essai au bout de 500&nbsp;actions</td><td class="n">−50</td></tr>
 </tbody></table>
 </div>
 <aside>
 <h3>La pénalité d’obstacle</h3>
 <p>Nulle de loin, elle grimpe vite à l’approche d’un obstacle. L’agent apprend ainsi à garder ses distances.</p>
 <div class="graphe" id="nova-barriere"></div>
-<p class="legende">Formule du rapport, plafonnée à 10&nbsp;: <span style="white-space:nowrap">1 / (d + 0,05) − 2</span>. Le résultat est ensuite multiplié par le poids de 0,5.</p>
+<p class="legende">Formule du code, plafonnée à 10&nbsp;: <span style="white-space:nowrap">1 / (d + 0,05) − 2</span>. Le résultat est ensuite multiplié par le poids de 0,5.</p>
 </aside>
 </div></section>
 
 <section class="ferme">
-<img src="img/nova-05-isaac.jpg" width="1600" height="857" loading="lazy" alt="Capture d’Isaac Sim : vingt bras KUKA identiques, chacun dans une posture différente, alignés sur un sol clair quadrillé.">
+<video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/nova-05-video-128-bras.jpg" data-src="video/nova-05-128-bras.mp4" aria-label="Cent vingt-huit bras KUKA alignés sur un sol gris bougent en même temps, chacun sur sa propre trajectoire."></video>
 <div class="cadre">
-<p class="legende">Capture du projet dans Isaac Sim, avec 20&nbsp;bras entraînés en parallèle.</p>
+<p class="legende">Démonstration du calcul groupé, sans agent&nbsp;: chaque bras suit sa propre boucle, et la cinématique inverse des 128&nbsp;bras est résolue d’un seul bloc. L’entraînement groupe ses calculs de la même façon, sans affichage.</p>
 <div>
 <h2>128&nbsp;bras s’entraînent en même temps</h2>
-<p>Un seul bras mettrait trop de temps à accumuler assez d’essais. Pour comparer les algorithmes, j’ai fait tourner 128&nbsp;copies sur une seule carte graphique, une RTX&nbsp;4060. SAC et TD3 y relisent une mémoire d’un million de situations, par paquets de 1&nbsp;024.</p>
-<p>Simuler chaque onde du sonar aurait été trop lent&nbsp;: pendant cet entraînement, la distance aux obstacles est calculée sur des volumes simplifiés, puis bruitée.</p>
+<p>Un seul bras mettrait trop de temps à accumuler assez d’essais. J’en ai donc calculé 128 d’un bloc sur une seule carte graphique, une RTX&nbsp;4060. SAC a ainsi parcouru 3&nbsp;millions de pas en 2&nbsp;h&nbsp;35, soit environ 320&nbsp;pas par seconde. Un pas est une action d’un des bras.</p>
+<p>Simuler chaque onde du sonar aurait été trop lent&nbsp;: pendant cet entraînement, la distance au point le plus proche de chaque obstacle est calculée sur des volumes simplifiés, puis bruitée. SAC et TD3 relisent une mémoire d’un million de situations, par paquets de 1&nbsp;024.</p>
 </div>
 <div>
-<ul class="debit">
-<li><span>Méthode classique, un calcul après l’autre sur le processeur</span><span class="mono">≈&nbsp;20&nbsp;images/s</span><i style="--v:1.05%"></i></li>
-<li><span>NOVA_05, 128&nbsp;bras calculés d’un bloc sur la carte graphique</span><span class="mono">≈&nbsp;1&nbsp;900&nbsp;images/s</span><i style="--v:100%"></i></li>
-</ul>
-<h3>Des conditions tirées au hasard à chaque essai</h3>
+<h3>Les conditions de l’entraînement final</h3>
 <table class="tirages"><tbody>
-<tr><th>Masse des segments</th><td class="n">±&nbsp;15&nbsp;%</td></tr>
-<tr><th>Inertie des segments</th><td class="n">±&nbsp;20&nbsp;%</td></tr>
-<tr><th>Courant marin</th><td class="n">0 à 0,5&nbsp;m/s</td></tr>
-<tr><th>Bruit du sonar</th><td class="n">gaussien, 0,02&nbsp;m</td></tr>
+<tr><th>Cible</th><td>Tirée au hasard à chaque essai, à 25&nbsp;cm au plus de la position de départ</td></tr>
+<tr><th>Bruit du sonar</th><td>Aléatoire, 5&nbsp;% de la distance (écart type)</td></tr>
+<tr><th>Obstacles</th><td>Une barre et un pilier, immobiles</td></tr>
+<tr><th>Eau</th><td>Ni courant ni traînée. Les démonstrations dans Isaac Sim en ajoutent un peu, avec un modèle simplifié. L’étape suivante est de s’entraîner avec.</td></tr>
 </tbody></table>
 </div>
 </div>
@@ -365,42 +501,52 @@
 
 <section class="cadre bloc resultats">
 <div class="tete-s"><h2>En simulation, 99&nbsp;% au pic et environ 88&nbsp;% en moyenne</h2>
-<p>J’ai comparé trois algorithmes d’apprentissage, SAC, TD3 et PPO, dans les mêmes conditions et sur 3&nbsp;millions de pas. 99&nbsp;% est la meilleure mesure isolée. La courbe lissée fait la moyenne des mesures voisines et finit autour de 88&nbsp;%.</p></div>
+<p>J’ai comparé trois algorithmes d’apprentissage, SAC, TD3 et PPO, dans le même environnement et sur 3&nbsp;millions de pas. 99&nbsp;% est la meilleure mesure de SAC&nbsp;: 99&nbsp;réussites sur les 100&nbsp;derniers essais, une seule fois. Après 2,5&nbsp;millions de pas, la moyenne de SAC est de 88&nbsp;%. Un essai est réussi quand la pointe du bras arrive à moins de 2&nbsp;cm de la cible sans rien toucher.</p></div>
 <div class="grille-r">
 <div class="graphe" id="nova-reussite"></div>
 <div>
 <div class="defile"><table>
 <thead><tr><th>En simulation</th><th class="n">SAC</th><th class="n">TD3</th><th class="n">PPO</th></tr></thead>
 <tbody>
-<tr><th>Réussite à 500&nbsp;000 pas</th><td class="n">77,4&nbsp;%</td><td class="n">81,6&nbsp;%</td><td class="n">38,0&nbsp;%</td></tr>
-<tr><th>Réussite au pic</th><td class="n">99,0&nbsp;%</td><td class="n">99,0&nbsp;%</td><td class="n">60,0&nbsp;%</td></tr>
-<tr><th>Actions par essai, à la fin (0,1&nbsp;s chacune)</th><td class="n">7,34</td><td class="n">4,16</td><td class="n">33,43</td></tr>
+<tr><th>Réussite vers 500&nbsp;000&nbsp;pas</th><td class="n">80&nbsp;%</td><td class="n">80&nbsp;%</td><td class="n">41&nbsp;%</td></tr>
+<tr><th>Réussite au pic</th><td class="n">99&nbsp;%</td><td class="n">99&nbsp;%</td><td class="n">60&nbsp;%</td></tr>
+<tr><th>Réussite après 2,5&nbsp;millions de pas</th><td class="n">88&nbsp;%</td><td class="n">88&nbsp;%</td><td class="n">55&nbsp;%</td></tr>
+<tr><th>Actions par essai après 2,5&nbsp;millions de pas</th><td class="n">8,5</td><td class="n">4,6</td><td class="n">33,4</td></tr>
 </tbody></table></div>
-<p class="legende">Tableau 4.2 et figures 4.2 et 4.3 du rapport. Pour PPO, seules les valeurs du tableau sont disponibles.</p>
+<p class="legende">Moyennes calculées sur les journaux d’entraînement. Les courbes de SAC et de TD3 font la moyenne par tranche de 20&nbsp;000&nbsp;pas. Celle de PPO relie les 12&nbsp;mesures de son journal.</p>
 <h3>Des essais de plus en plus courts</h3>
 <div class="graphe" id="nova-duree"></div>
 </div>
 </div>
 </section>
 
+<section class="cadre bloc inconnu">
+<video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/nova-05-video-obstacle-inconnu.jpg" data-src="video/nova-05-obstacle-inconnu.mp4" aria-label="Le bras atteint une cible rouge pendant qu’un cube blanc passe devant lui."></video>
+<div><h2>Un obstacle absent de l’entraînement</h2>
+<p>Le cube blanc, de 12&nbsp;cm et en mouvement, n’existait pas pendant l’entraînement.</p>
+<p>Sur deux sessions de 20&nbsp;cibles, le bras en a atteint 18 puis 19. Les trois échecs sont deux collisions et un dépassement de temps. La vidéo montre la seconde session en entier.</p></div>
+</section>
+
 <section class="cadre bloc"><div class="choix">
 <div class="pile">
 <h2>Pourquoi SAC, si TD3 fait aussi bien</h2>
 <p>Au pic, rien ne les départage, et TD3 finit même ses essais en moins d’actions. Mais TD3 apprend une seule réponse par situation, alors que SAC garde une part de hasard que l’entraînement règle lui-même.</p>
-<p>Entre 500&nbsp;000 pas et la fin, le coefficient qui dose ce hasard est monté de 0,534 à 0,719. J’y vois un agent qui garde plusieurs réponses possibles face au courant et au bruit du sonar.</p>
+<p>Entre 500&nbsp;000&nbsp;pas et la fin, le coefficient qui dose ce hasard est remonté de 0,33 à 0,78&nbsp;: l’algorithme pousse l’agent à garder plusieurs réponses possibles au lieu de se figer sur une seule.</p>
 <p>Je n’ai pas encore mesuré cet avantage&nbsp;: il faudra le vérifier dans une physique que l’agent n’a jamais vue.</p>
 </div>
 <figure class="photo"><img src="img/nova-05-agent-1.jpg" width="557" height="875" loading="lazy" alt="Capture d’Isaac Sim : le bras se tient à gauche d’un pilier sombre qui lui barre l’accès à une sphère rouge."><figcaption>Agent SAC entraîné, dans Isaac Sim&nbsp;: le bras s’écarte d’un obstacle mobile.</figcaption></figure>
 <figure class="photo"><img src="img/nova-05-agent-2.jpg" width="628" height="1004" loading="lazy" alt="Capture d’Isaac Sim : le pilier est à droite, loin du bras, dont l’extrémité touche la sphère rouge."><figcaption>Une fois la voie libre, il rejoint vite la cible.</figcaption></figure>
 </div></section>
 
-<section class="cadre bloc deux">
-<h2>Ce qui reste à faire</h2>
+<section class="cadre bloc fin">
+<div><h2>Ce qui reste à faire</h2>
 <ul class="reste">
-<li><b>Changer de simulateur.</b> La validation dans Gazebo Harmonic avec ROS&nbsp;2 est conçue et reste à faire. L’agent, déjà exporté au format ONNX, y affrontera une hydrodynamique plus complète qu’à l’entraînement.</li>
-<li><b>Rendre l’amortissement variable.</b> Avec λ fixe, le bras prend un léger retard près des postures bloquées. Le relier à la manipulabilité corrigerait ce défaut.</li>
+<li><b>Changer de simulateur.</b> La validation dans Gazebo Harmonic avec ROS&nbsp;2 est conçue et reste à faire. Le réseau, exporté au format d’échange ONNX, y affrontera le courant et la traînée, absents de l’entraînement final.</li>
+<li><b>Rendre l’amortissement variable.</b> Avec λ fixe, le bras prend un léger retard près des postures bloquées. La démonstration des 128&nbsp;bras relie déjà λ à la manipulabilité&nbsp;; il reste à le faire pour l’agent.</li>
 <li><b>Passer au vrai bras.</b> Tous les résultats de cette page viennent de la simulation, rien n’a encore été essayé sur du matériel.</li>
 </ul>
+</div>
+<figure class="photo"><img src="img/nova-05-soutenance.jpg" width="1400" height="638" loading="lazy" alt="Présentation orale devant un écran qui montre le bras, la cible rouge et le cube blanc dans Isaac Sim."><figcaption>Soutenance du projet à l’EIDIA, le 25&nbsp;juin 2026. À l’écran, le test avec l’obstacle inconnu.</figcaption></figure>
 </section>
 
 <a class="cadre suite" href="#drone"><span>Projet suivant</span><strong>Navigation autonome d’un drone</strong></a>
@@ -411,24 +557,26 @@
 [data-vue="drone"] .etiq--action{font-weight:600}
 [data-vue="drone"] .etiq--action small{font-weight:400}
 [data-vue="drone"] .etiq--action small[hidden]{display:none}
-[data-vue="drone"] .flux{display:grid;gap:14px;margin-top:40px}
+[data-vue="drone"] .flux{display:grid;gap:16px;margin-top:40px}
 [data-vue="drone"] .entrees{display:flex;gap:20px}
 [data-vue="drone"] .entrees>div{flex:1 1 0}
 [data-vue="drone"] .rang{display:flex;gap:clamp(4px,.9vw,14px);height:104px;background:linear-gradient(var(--filet),var(--filet)) 0 50%/100% 1px no-repeat}
 [data-vue="drone"] .rang i{flex:1;position:relative;background:var(--encre);transition:height 220ms var(--courbe),top 220ms var(--courbe)}
 [data-vue="drone"] .entrees p,[data-vue="drone"] .couche p{font-size:15px;line-height:1.35;color:var(--encre2)}
 [data-vue="drone"] .entrees p{padding-top:8px;white-space:nowrap}
-[data-vue="drone"] .couche{display:flex;gap:20px;align-items:center;--p:4px}
-[data-vue="drone"] .couche span{flex:none;height:22px;background:repeating-linear-gradient(90deg,var(--encre3) 0 1px,transparent 1px var(--p));width:calc(var(--p)*var(--n))}
+[data-vue="drone"] .couche{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 20px;align-items:center}
+[data-vue="drone"] .neurones{display:grid;grid-template-columns:repeat(64,minmax(0,1fr));gap:3px}
+[data-vue="drone"] .neurones i{height:24px;background:color-mix(in srgb,var(--encre) var(--a,0%),var(--fond2));transition:background-color 220ms var(--courbe)}
 [data-vue="drone"] .sorties{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0;margin-top:6px;border:1px solid var(--encre)}
-[data-vue="drone"] .sorties li{padding:12px 10px 14px;font-size:15px;line-height:1.3;color:var(--encre2);border-left:1px solid var(--filet)}
+[data-vue="drone"] .sorties li{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:12px 10px 12px;font-size:15px;line-height:1.3;color:var(--encre2);border-left:1px solid var(--filet)}
+[data-vue="drone"] .sorties b{font:500 16px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--encre)}
 [data-vue="drone"] .sorties li:first-child{border-left:0}
-[data-vue="drone"] .sorties li.choisie{background:var(--encre);color:#fff}
+[data-vue="drone"] .sorties li.choisie,[data-vue="drone"] .sorties li.choisie b{background:var(--encre);color:#fff}
 [data-vue="drone"] .captures{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 48px;align-items:start}
 [data-vue="drone"] .captures .pile{padding-top:4px}
 [data-vue="drone"] .calcul{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 40px;align-items:center;padding-block:20px 24px}
 [data-vue="drone"] .calcul .scene{height:clamp(480px,62vh,640px);margin-block:-20px -24px;margin-left:calc(-1*var(--marge));width:calc(100% + var(--marge))}
-[data-vue="drone"] .termes td,[data-vue="drone"] .termes th{border-color:var(--p-filet);padding-block:9px;vertical-align:middle;color:var(--p-encre)}
+[data-vue="drone"] .termes td,[data-vue="drone"] .termes th{border-color:var(--p-filet);padding-block:12px;vertical-align:middle;color:var(--p-encre)}
 [data-vue="drone"] .termes tbody th{font-size:16px;line-height:1.25}
 [data-vue="drone"] .termes small{display:block;font:400 13px/1.35 var(--mono);color:var(--p-encre2);margin-top:2px}
 [data-vue="drone"] .termes td.n{width:5.6rem;font-size:16px}
@@ -440,20 +588,31 @@
 [data-vue="drone"] .termes tfoot th{font-weight:600;font-size:16px}
 [data-vue="drone"] .termes tfoot td.n{font-weight:500;font-size:20px}
 [data-vue="drone"] .termes tfoot tr:last-child>*{border-bottom:0}
-[data-vue="drone"] .essais{display:grid;grid-template-columns:minmax(0,8fr) minmax(302px,4fr);gap:40px 64px;align-items:start}
+.sans-webgl [data-vue="drone"] .calcul{grid-template-columns:minmax(0,1fr)}
+.sans-webgl [data-vue="drone"] :is(.calcul .scene,.termes .n,.termes .barre,.termes tfoot,.plateau--jaune .legende){display:none}
+[data-vue="drone"] .essais{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 64px;align-items:start}
 [data-vue="drone"] .essais h2{margin-bottom:20px}
+[data-vue="drone"] .essais td.n{white-space:normal}
 [data-vue="drone"] .texte i{white-space:nowrap}
+[data-vue="drone"] .graphe{margin-top:40px}
+[data-vue="drone"] .suivi .graphe,[data-vue="drone"] .essais .graphe{margin-top:0}
+[data-vue="drone"] .jalons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:28px}
+[data-vue="drone"] .jalons li{position:relative;padding-left:36px;font-size:16px;line-height:1.5;color:var(--encre2)}
+[data-vue="drone"] .jalons b{display:block;color:var(--encre);font-weight:600}
+[data-vue="drone"] .jalons span{position:absolute;left:0;top:0;width:24px;height:24px;display:grid;place-items:center;border:1.5px solid var(--accent);border-radius:50%;font:400 13px/1 var(--mono);color:var(--accent)}
+[data-vue="drone"] .cartes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:56px}
+[data-vue="drone"] .cartes canvas{width:100%}
 [data-vue="drone"] .suivi{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px 64px;align-items:start}
-[data-vue="drone"] .film{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:32px 48px;align-items:end}
+[data-vue="drone"] .film{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+[data-vue="drone"] .film+.film{margin-top:56px}
 [data-vue="drone"] .film video{width:100%;height:auto;background:#141614}
-[data-vue="drone"] .dix{display:flex;gap:12px;margin-top:28px}
-[data-vue="drone"] .dix svg{width:44px;height:44px;flex:0 1 44px}
-@media (max-width:1280px){[data-vue="drone"] .couche{--p:3px}}
+@media (max-width:1200px){[data-vue="drone"] .essais{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 48px}}
+@media (max-width:1100px){[data-vue="drone"] .jalons{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
-  [data-vue="drone"] .couche{--p:2px}
   [data-vue="drone"] .captures,[data-vue="drone"] .calcul,[data-vue="drone"] .essais,[data-vue="drone"] .suivi,[data-vue="drone"] .film{grid-template-columns:minmax(0,1fr)}
   [data-vue="drone"] .calcul .scene{margin-right:calc(-1*var(--marge));margin-bottom:0;width:auto;height:clamp(340px,52vh,440px)}
   [data-vue="drone"] .calcul .termes{margin-bottom:24px}
+  [data-vue="drone"] .neurones{gap:2px}
   [data-vue="drone"] .sorties{grid-template-columns:repeat(3,minmax(0,1fr))}
   [data-vue="drone"] .sorties li:nth-child(3n+1){border-left:0}
   [data-vue="drone"] .sorties li:nth-child(n+4){border-top:1px solid var(--filet)}
@@ -462,33 +621,32 @@
   [data-vue="drone"] .entrees{flex-wrap:wrap;gap:20px 16px}
   [data-vue="drone"] .entrees>div:first-child{flex:1 0 100%}
   [data-vue="drone"] .rang{height:88px}
-  [data-vue="drone"] .couche{flex-wrap:wrap;row-gap:4px}
-  /* Petit écran : un trait par neurone, sur des rangées de 128. */
-  [data-vue="drone"] .couche span{width:256px;height:calc(18px*var(--n)/128 - 4px);background:linear-gradient(var(--fond),var(--fond)) 0 14px/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--encre3) 0 1px,transparent 1px 2px)}
-  [data-vue="drone"] .couche p{flex-basis:100%}
+  [data-vue="drone"] .couche{grid-template-columns:minmax(0,1fr)}
+  [data-vue="drone"] .neurones{grid-template-columns:repeat(32,minmax(0,1fr))}
+  [data-vue="drone"] .neurones i{height:16px}
   [data-vue="drone"] .termes .barre{width:24%}
-  [data-vue="drone"] .dix{gap:6px}
+  [data-vue="drone"] .jalons,[data-vue="drone"] .cartes{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 
 <header class="cadre tete">
 <a class="retour" href="#projets">Tous les projets</a>
 <h1>Un drone qui apprend à éviter 213&nbsp;piliers</h1>
-<p class="chapeau">Dans un simulateur, un réseau de neurones apprend par essais et erreurs à rejoindre une piste d’atterrissage, sans carte. Après 500&nbsp;000 pas d’entraînement, il y arrive dans 5&nbsp;évaluations sur&nbsp;10.</p>
+<p class="chapeau">Dans un simulateur, un réseau de neurones apprend par essais et erreurs à rejoindre une piste d’atterrissage à 118&nbsp;m, sans carte. La scène rejoue un vol enregistré pendant l’entraînement, qui arrive à la piste après 102&nbsp;décisions.</p>
 </header>
 
 <dl class="cadre fiche">
 <div><dt>Période</dt><dd>Mars à juin 2025</dd></div>
 <div><dt>Cadre</dt><dd>Article écrit à l’Université Euromed&nbsp;de&nbsp;Fès</dd></div>
-<div><dt>Écrit avec</dt><dd>Jean-Michel Corneille Fofana</dd></div>
+<div><dt>Équipe</dt><dd>Deux auteurs</dd></div>
 <div><dt>Outils</dt><dd>Python, Stable-Baselines3, Optuna, AirSim, Unreal Engine 4.27.2</dd></div>
 </dl>
 
 <figure class="plateau plateau--ciel">
-<div class="scene" data-scene="drone-principale" data-affiche="img/vignette-drone.jpg" role="img" aria-label="Un drone noir à quatre hélices vole entre de hauts piliers gris rayés. Des traits verts montrent les distances mesurées par son LiDAR, un trait violet son trajet, et une étiquette la piste d’atterrissage au loin."></div>
+<div class="scene" data-scene="drone-principale" data-affiche="img/vignette-drone.jpg" role="img" aria-label="Un drone noir à quatre hélices vole entre de hauts piliers gris rayés. Des anneaux de points verts montrent où son LiDAR touche le sol et les piliers, un trait violet montre son trajet, et une étiquette la piste d’atterrissage."></div>
 <div class="cadre">
 <div class="reglages" data-reglages="drone-principale"></div>
-<figcaption class="legende">Le départ, la piste et les piliers proches du trajet sont placés d’après l’article, les autres sont répartis à la même densité. Une règle simple pilote à la place du réseau entraîné&nbsp;: elle arrive toujours à la piste, le réseau y arrivait une fois sur deux.</figcaption>
+<figcaption class="legende">Un vol d’entraînement du 9&nbsp;juin 2025, rejoué&nbsp;: 102&nbsp;décisions, 208&nbsp;m de trajet, une arrivée à 4,8&nbsp;m de la piste. Les positions et les actions viennent de l’enregistrement. Le rythme, le cap et l’inclinaison du drone sont recalculés, comme les points verts de son LiDAR, le laser qui mesure les distances. Ce jour-là, huit copies du programme commandaient le même drone&nbsp;: l’action affichée est celle de la copie qui a enregistré l’arrivée, et le drone ne la suit pas toujours. Le faisceau vert va vers les 20&nbsp;points que retient le code du 11&nbsp;juin. 42&nbsp;piliers sont replacés d’après l’article et les vols enregistrés, les autres sont répartis à la même densité.</figcaption>
 </div>
 </figure>
 
@@ -496,39 +654,39 @@
 <div class="deux">
 <h2>28 nombres entrent, une action sort</h2>
 <div class="texte">
-<p>Le drone ne reçoit ni image ni carte. À chaque décision, il lit 28&nbsp;nombres. Son LiDAR, un télémètre laser qui balaie tout autour, en donne 20&nbsp;: les distances des points les plus proches, en vert dans la scène. Les 8&nbsp;autres sont sa position, le vecteur vers la piste et son cap.</p>
-<p>Ces nombres traversent un perceptron, un réseau de neurones à trois couches cachées avec activation ReLU. Il donne une note à chacune des 9&nbsp;actions et le drone exécute la mieux notée. C’est le principe du DQN, <i lang="en">Deep Q-Network</i>&nbsp;: apprendre à prévoir ce que chaque action rapportera par la suite.</p>
+<p>Le drone ne reçoit ni image ni carte. À chaque décision, il lit 28&nbsp;nombres. Son LiDAR, un télémètre laser qui balaie tout autour, en donne 20. Les 8&nbsp;autres sont sa position, la direction de la piste et son cap.</p>
+<p>Ces nombres traversent un perceptron multicouche, un réseau de neurones simple. Il a deux couches de 64&nbsp;neurones, avec l’activation ReLU, qui met à zéro les valeurs négatives. À la sortie, il donne une note à chacune des 9&nbsp;actions et le drone exécute la mieux notée. C’est le principe du DQN, <i lang="en">Deep Q-Network</i>&nbsp;: apprendre à prévoir ce que chaque action rapportera par la suite.</p>
+<p>L’article décrit une version plus grande&nbsp;: trois couches de 256, 256 et 128&nbsp;neurones, une récompense à sept termes et une piste à environ 200&nbsp;m. Cette page suit le code et les modèles enregistrés en juin&nbsp;2025.</p>
 </div>
 </div>
 <div class="flux">
-<div class="entrees" data-entrees role="img" aria-label="Les 28 entrées du réseau, tracées en direct&nbsp;: 20 distances LiDAR, 3 coordonnées de position, 3 composantes du vecteur vers la piste, 2 valeurs de cap"></div>
-<div class="couche" style="--n:256"><span></span><p>256 neurones</p></div>
-<div class="couche" style="--n:256"><span></span><p>256 neurones</p></div>
-<div class="couche" style="--n:128"><span></span><p>128 neurones</p></div>
-<ul class="sorties" data-sorties aria-label="Les 9 actions possibles"></ul>
+<div class="entrees" data-entrees role="img" aria-label="Les 28 entrées du réseau, tracées en direct&nbsp;: 20 distances LiDAR, 3 coordonnées de position, 3 composantes de la direction de la piste, 2 valeurs de cap"></div>
+<div class="couche"><div class="neurones" data-couche aria-hidden="true"></div><p>64 neurones</p></div>
+<div class="couche"><div class="neurones" data-couche aria-hidden="true"></div><p>64 neurones</p></div>
+<ul class="sorties" data-sorties aria-label="Les 9 actions possibles et leur note"></ul>
 </div>
-<p class="legende">Les entrées et l’action choisie suivent le vol de la scène du haut, une barre vers le bas est une valeur négative. Comme dans l’article, les distances sont divisées par 20, la position et le vecteur par 50.</p>
+<p class="legende">Le calcul se fait dans cette page, avec les 6&nbsp;601&nbsp;poids du réseau enregistré le 11&nbsp;juin après 160&nbsp;000&nbsp;décisions. Il reçoit les états du vol rejoué plus haut et donne son avis, sans le piloter. Les neuf notes restent proches, car une seule décision change peu la suite du vol&nbsp;: c’est leur ordre qui compte. Chaque entrée est ramenée à la même échelle, zéro est la moyenne vue pendant l’entraînement.</p>
 </section>
 
 <section class="bloc cadre">
 <div class="captures">
-<figure class="photo"><img src="img/drone-piliers.jpg" width="1112" height="466" loading="lazy" alt="Capture d’Unreal Engine&nbsp;: le drone passe devant un pilier gris à bandes, un chemin est tracé en violet"><figcaption>Le terrain d’entraînement dans Unreal Engine. Un chemin y est tracé en violet.</figcaption></figure>
+<figure class="photo"><img src="img/drone-piliers.jpg" width="1112" height="466" loading="lazy" alt="Capture d’Unreal Engine&nbsp;: le drone passe devant un pilier gris à bandes, un trajet est tracé en violet"><figcaption>Le terrain d’entraînement dans Unreal Engine. Le trait violet est tracé par AirSim.</figcaption></figure>
 <div class="pile">
 <h2>Le terrain d’origine</h2>
 <p>AirSim, un simulateur libre de Microsoft, calcule le vol d’un drone de 1&nbsp;kg en tenant compte de la gravité, de la traînée et de l’inertie. Il simule aussi le LiDAR, d’une portée de 20&nbsp;m. Unreal Engine fournit le décor. Les 213&nbsp;piliers sont fixes et la piste ne bouge jamais.</p>
-<p>Chaque tentative s’appelle un épisode. Elle s’arrête quand le drone touche un pilier, arrive à moins de 5&nbsp;m de la piste ou a pris 1&nbsp;000&nbsp;décisions. Une décision compte pour un pas.</p>
+<p>Chaque tentative s’appelle un épisode. Le drone part en vol stationnaire. L’épisode s’arrête quand il touche un obstacle, arrive à moins de 5&nbsp;m de la piste ou a pris 1&nbsp;000&nbsp;décisions. Un déplacement dure une demi-seconde, un pivot une seconde.</p>
 </div>
 <figure class="photo"><img src="img/drone-vue-de-dessus.jpg" width="1600" height="870" loading="lazy" alt="Vue de dessus du terrain&nbsp;: départ en rouge à gauche, chemin violet entre les piliers, piste entourée de jaune à droite"><figcaption>Figure 3 de l’article, vue de dessus&nbsp;: départ en rouge, chemin tracé en violet, piste entourée de jaune. Elle a servi à replacer les piliers de la scène 3D.</figcaption></figure>
-<figure class="photo"><img src="img/drone-lidar.jpg" width="1040" height="910" loading="lazy" alt="Le drone vu de dessus, entouré d’anneaux verts qui sont les impacts du LiDAR sur le sol"><figcaption>Figure 8&nbsp;: le drone d’AirSim et les impacts de son LiDAR au sol.</figcaption></figure>
+<figure class="photo"><img src="img/drone-lidar.jpg" width="1040" height="910" loading="lazy" alt="Le drone vu de dessus, entouré de seize anneaux verts qui sont les impacts du LiDAR sur le sol"><figcaption>Figure 8&nbsp;: le drone d’AirSim et les impacts de son LiDAR au sol. Seize lasers visent entre 15 et 45° vers le bas, un anneau par laser.</figcaption></figure>
 </div>
 </section>
 
 <section class="bloc cadre">
 <div class="deux">
-<h2>Des points à chaque pas</h2>
+<h2>Des points à chaque décision</h2>
 <div class="texte">
 <p>Le drone n’a aucun exemple de vol à imiter. Après chaque action, il reçoit des points, la récompense, et il apprend à en gagner le plus possible. C’est donc la façon de compter les points qui décide de son comportement.</p>
-<p>Notre récompense additionne sept termes. Se rapprocher de la piste rapporte, perdre du temps ou rester immobile coûte. Les plus grosses valeurs vont à la collision et à l’arrivée.</p>
+<p>La récompense du code additionne cinq termes. Chaque mètre gagné vers la piste rapporte 10&nbsp;points. Chaque décision coûte un peu, et voler à plus de 4&nbsp;m au-dessus du départ coûte davantage. La collision et l’arrivée terminent le vol.</p>
 </div>
 </div>
 </section>
@@ -538,24 +696,21 @@
 <div class="calcul">
 <div class="scene" data-scene="drone-actions" role="img" aria-label="Le drone au centre de huit flèches et d’un anneau, un repère par action. L’action choisie est en noir. Au sol, l’angle entre le nez du drone et la direction de la piste."></div>
 <table class="termes">
-<caption class="invisible">Les sept termes de la récompense pour l’état choisi</caption>
+<caption class="invisible">Les cinq termes de la récompense pour l’état choisi</caption>
 <tbody>
-<tr data-terme><th scope="row">Progression<small>d(t−1) − d(t)</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
-<tr data-terme><th scope="row">Vitesse vers la piste<small>2 × max(0, v·d)</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
-<tr data-terme><th scope="row">Orientation<small>−10 × θ/π si θ &gt; 45°</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
-<tr data-terme><th scope="row">Temps<small>−0,005 × t, t = <span data-pas>100</span></small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
-<tr data-terme><th scope="row">Immobilité<small>−5 sous 0,5&nbsp;m/s</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
-<tr data-terme><th scope="row">Collision<small>−130</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
-<tr data-terme><th scope="row">Arrivée<small>+130 à moins de 5&nbsp;m</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Progrès<small>10 × (d(t−1) − d(t))</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Temps<small>−0,01 par décision</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Hauteur<small>−1,1 × (h − 4) dès 4&nbsp;m</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Collision<small>−100</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Arrivée<small>+100 à moins de 5&nbsp;m</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
 </tbody>
 <tfoot>
-<tr><th scope="row" colspan="2">Somme</th><td class="n" data-somme></td></tr>
-<tr><th scope="row" colspan="2">Récompense reçue<small>bornée entre −100 et +100</small></th><td class="n" data-bornee></td></tr>
+<tr><th scope="row" colspan="2">Récompense reçue</th><td class="n" data-somme></td></tr>
 </tfoot>
 </table>
 </div>
 <div class="reglages" data-reglages="drone-actions"></div>
-<figcaption class="legende">Les formules sont celles de l’article, appliquées ici à une demi-seconde de vol à vitesse constante. Une barre coupée dépasse 12&nbsp;points.</figcaption>
+<figcaption class="legende">Les formules sont celles du code de juin&nbsp;2025, appliquées à une décision&nbsp;: une demi-seconde à 5&nbsp;m/s, ou à 1,5&nbsp;m/s pour monter et descendre. Un pivot ne rapproche pas de la piste. Une barre coupée dépasse 30&nbsp;points.</figcaption>
 </div>
 </figure>
 
@@ -568,15 +723,16 @@
 </div>
 <div class="pile">
 <p>Le taux d’apprentissage dit de combien le réseau se corrige à chaque erreur. Trop bas, il apprend lentement. Trop haut, il peut osciller et ne plus apprendre.</p>
-<p>Optuna, un outil qui cherche les meilleurs réglages, a lancé 20&nbsp;entraînements courts de 50&nbsp;000&nbsp;pas. Les deux meilleures récompenses se trouvent autour de 0,0003. L’essai&nbsp;17 a fourni les réglages de l’entraînement final.</p>
+<p>Optuna, un outil qui cherche les meilleurs réglages, a lancé 20&nbsp;entraînements courts de 50&nbsp;000&nbsp;décisions. L’essai&nbsp;17 a donné les réglages du code. La récompense a été réécrite ensuite&nbsp;: ils ont donc été choisis pour une autre façon de compter les points.</p>
+<p>Pour se corriger, le réseau tire au hasard des lots de décisions passées dans sa mémoire de rejeu. Une copie figée de lui-même, le réseau cible, lui sert de référence.</p>
 <table>
 <tbody>
 <tr><th scope="row">Taux d’apprentissage</th><td class="n">0,000312</td></tr>
-<tr><th scope="row">Mémoire de rejeu</th><td class="n">111&nbsp;629 expériences</td></tr>
-<tr><th scope="row">Taille de lot</th><td class="n">1&nbsp;024 expériences</td></tr>
+<tr><th scope="row">Mémoire de rejeu</th><td class="n">111&nbsp;629 décisions</td></tr>
+<tr><th scope="row">Taille de lot</th><td class="n">1&nbsp;024 décisions</td></tr>
 <tr><th scope="row">Exploration finale</th><td class="n">13,7&nbsp;% au hasard</td></tr>
-<tr><th scope="row">Copie du réseau cible</th><td class="n">tous les 421&nbsp;pas</td></tr>
-<tr><th scope="row">Apprentissage</th><td class="n">tous les 6&nbsp;pas</td></tr>
+<tr><th scope="row">Copie du réseau cible</th><td class="n">toutes les 421&nbsp;décisions</td></tr>
+<tr><th scope="row">Apprentissage</th><td class="n">toutes les 48&nbsp;décisions</td></tr>
 <tr><th scope="row">Corrections</th><td class="n">10 à chaque fois</td></tr>
 </tbody>
 </table>
@@ -585,15 +741,37 @@
 </section>
 
 <section class="bloc cadre">
+<div class="deux">
+<h2>53 entraînements en un mois</h2>
+<div class="texte">
+<p>Du 16&nbsp;mai au 17&nbsp;juin 2025, les journaux gardent 53&nbsp;entraînements, soit près de 3&nbsp;millions de décisions et 120&nbsp;heures de calcul. De l’un à l’autre, la récompense, la position de la piste et les nombres donnés au réseau changent. Dans la version de juin, huit copies de l’environnement remplissent la même mémoire.</p>
+</div>
+</div>
+<div class="graphe" id="drone-frise" data-texte="Frise des 53 entraînements du 16 mai au 17 juin 2025. Un rectangle par entraînement, sa largeur est sa durée, sa hauteur le nombre de décisions. Les plus longs atteignent 297 000 décisions fin mai, puis 200 000 en juin."></div>
+<p class="legende">Un rectangle par entraînement&nbsp;: sa largeur est sa durée, sa hauteur le nombre de décisions.</p>
+<ol class="jalons">
+<li><span>1</span><b>19&nbsp;mai</b>100&nbsp;000&nbsp;décisions, mais environ 4 par vol. Chaque vol finit presque aussitôt par une collision.</li>
+<li><span>2</span><b>28&nbsp;mai</b>La position de la piste, relevée en centimètres dans Unreal, est lue en mètres. Le drone la cherche à près de 18&nbsp;km.</li>
+<li><span>3</span><b>9&nbsp;juin</b>La piste est au bon endroit. Un vol arrive à 4,8&nbsp;m d’elle, c’est celui de la scène du haut.</li>
+<li><span>4</span><b>11&nbsp;juin</b>200&nbsp;000&nbsp;décisions avec le code décrit sur cette page.</li>
+</ol>
+<div class="cartes">
+<figure><div data-carte="mai" data-texte="Carte des positions du drone le 28 mai&nbsp;: il quitte le départ dans une direction qui n’est pas celle de la piste."></div><figcaption class="legende">28&nbsp;mai, 240&nbsp;000 positions. Une case fait un mètre, plus elle est foncée, plus le drone y est passé. La piste est en jaune, mais ce jour-là le code la plaçait très loin en bas à droite.</figcaption></figure>
+<figure><div data-carte="juin" data-texte="Carte des positions du drone le 9 juin&nbsp;: elles s’étalent du départ vers la piste, un trajet violet la rejoint."></div><figcaption class="legende">9&nbsp;juin, 160&nbsp;000 positions. En violet, le vol arrivé. En noir, les piliers replacés.</figcaption></figure>
+</div>
+</section>
+
+<section class="bloc cadre">
 <div class="suivi">
 <div class="pile">
-<h2>500&nbsp;000 pas d’entraînement</h2>
-<p>Huit environnements tournent en parallèle et remplissent la même mémoire. La récompense s’effondre d’abord, puis remonte nettement après 400&nbsp;000 pas et finit près de zéro.</p>
-<p>Les épisodes raccourcissent au même moment, de 490 à 375&nbsp;pas. C’est ambigu&nbsp;: un épisode court peut finir sur la piste ou contre un pilier. La courbe seule ne le dit pas, il faut compter les arrivées.</p>
+<h2>L’entraînement du 11&nbsp;juin, vol par vol</h2>
+<p>C’est le dernier grand entraînement dont les journaux sont gardés. Toutes les 40&nbsp;000&nbsp;décisions, l’apprentissage est mis en pause et le réseau vole dix fois, sans action au hasard. Chaque point est un de ces 50&nbsp;vols.</p>
+<p>La meilleure série vient après 120&nbsp;000&nbsp;décisions&nbsp;: environ 575&nbsp;points en 50&nbsp;décisions, en moyenne. Avec cette récompense, cela veut dire au moins 67&nbsp;m gagnés sur 118, puis une collision. Aucun des 50&nbsp;vols ne montre une arrivée.</p>
+<p>Le résultat n’est pas stable. Dans 13&nbsp;vols, le drone ne touche rien et n’arrive pas. Il monte trop haut ou s’éloigne, et perd des milliers de points.</p>
 </div>
 <div>
-<div class="graphe" id="drone-courbes" data-texte="Deux courbes entre 200&nbsp;000 et 500&nbsp;000 pas. La récompense moyenne passe sous −3&nbsp;000 vers 255&nbsp;000 pas, puis remonte jusqu’à −132. La longueur moyenne des épisodes passe de 550 à 375 pas."></div>
-<p class="legende">Courbes lissées de TensorBoard, relevées sur deux figures de l’article. Elles commencent à 200&nbsp;000 pas et sont faites de deux enregistrements, en gris puis en orange.</p>
+<div class="graphe" id="drone-evaluations" data-texte="Récompense des 50 vols d’évaluation du 11 juin 2025, en cinq séries de dix. Moyennes&nbsp;: 419 après 40 000 décisions, −7 662 après 80 000, 575 après 120 000, 277 après 160 000, −5 536 après 200 000. Une arrivée directe donnerait environ 1 230."></div>
+<p class="legende">Bande du bas&nbsp;: les vols arrêtés à 1&nbsp;000&nbsp;décisions, dont la récompense va de −2&nbsp;168 à −21&nbsp;972. Valeurs lues dans le journal d’évaluation.</p>
 </div>
 </div>
 </section>
@@ -601,10 +779,17 @@
 <section class="sombre">
 <div class="cadre bloc">
 <div class="film">
+<figure><video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/drone-terrain.jpg" data-src="video/drone-terrain.mp4" aria-label="Le drone d’AirSim vole entre les piliers gris, passe près d’un cône et d’un disque de couleur, puis fait des allers-retours à côté"></video></figure>
+<div class="pile">
+<h2>Sur le terrain, dans le simulateur</h2>
+<p class="legende">Filmé le 12&nbsp;juin 2025, simulateur accéléré 1,5&nbsp;fois. Le drone passe entre les piliers et atteint les abords de la piste, marquée par un cône et un disque de couleur. Il y fait ensuite des allers-retours sans se poser. Les traits violets sont ses trajets.</p>
+</div>
+</div>
+<div class="film">
 <figure><video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/drone-parc.jpg" data-src="video/drone-parc.mp4" aria-label="Le drone d’AirSim en vol au-dessus d’un parc, entre des parasols, des bancs et des arbres"></video></figure>
 <div class="pile">
 <h2>Le même drone dans un parc</h2>
-<p class="legende">Extrait de ma vidéo, sans le son&nbsp;: le drone d’AirSim dans CityParkEnvironment, un décor plus réaliste que les piliers. Il illustre le simulateur, les résultats de l’entraînement sont plus bas.</p>
+<p class="legende">Extrait de ma vidéo, sans le son&nbsp;: le drone d’AirSim dans CityParkEnvironment, un décor plus réaliste que les piliers. Il illustre le simulateur, sans lien avec les résultats de l’entraînement.</p>
 </div>
 </div>
 </div>
@@ -612,22 +797,20 @@
 
 <section class="bloc cadre">
 <div class="deux">
-<div class="cote">
 <h2>Résultats</h2>
-<div class="dix" role="img" aria-label="5 évaluations réussies sur 10" data-dix></div>
-</div>
 <div class="texte">
-<p>Après l’entraînement, la piste est atteinte dans 5&nbsp;évaluations sur&nbsp;10. La distance moyenne à la piste se stabilise entre 50 et 100&nbsp;m&nbsp;: le drone s’en approche, mais n’y arrive pas encore à coup sûr.</p>
-<p>Une cause probable vient de nous. La récompense a été réécrite entre la recherche Optuna et l’entraînement final. Les réglages avaient donc été choisis pour une autre récompense que celle qui a servi ensuite.</p>
+<p>L’article annonce 5&nbsp;évaluations réussies sur&nbsp;10 après 500&nbsp;000&nbsp;décisions. Cet entraînement prolonge celui du 11&nbsp;juin. Ses journaux ne sont pas dans le dossier du projet, le compte ne peut donc pas être refait ici.</p>
+<p>Les enregistrements gardés montrent une arrivée pendant l’entraînement du 9&nbsp;juin, puis des vols d’évaluation qui font plus de la moitié du chemin le 11&nbsp;juin. Le drone a appris à avancer vers la piste. Il n’a pas encore appris à y arriver à coup sûr.</p>
+<p>Le code et les journaux montrent aussi trois points à corriger en premier.</p>
 </div>
 </div>
 <div class="tiers" style="margin-top:56px">
-<div class="point"><h3>Une seule scène</h3><p>Les piliers ne bougent pas et la piste reste au même endroit. Rien ne prouve que le réseau s’en sortirait ailleurs. Il faudrait varier les terrains et ajouter des obstacles mobiles.</p></div>
-<div class="point"><h3>Deux décisions par seconde</h3><p>Entre deux choix, le drone continue sur sa lancée. L’article propose de passer à 10&nbsp;Hz, ou à une fréquence qui s’adapte.</p></div>
-<div class="point"><h3>Un algorithme simple</h3><p>Le DQN a tendance à surestimer ses notes. Deux variantes, Double&nbsp;DQN et D3QN, corrigent en partie ce défaut. L’article propose aussi un entraînement plus long, de 700&nbsp;000 à 1&nbsp;000&nbsp;000 de pas.</p></div>
+<div class="point"><h3>Mesurer depuis le drone</h3><p>AirSim donne les points du LiDAR dans le repère du départ. Il faut leur soustraire la position du drone avant de calculer les distances, et relever le LiDAR vers l’horizon. Le réseau saura alors quand un pilier approche.</p></div>
+<div class="point"><h3>Un drone par copie</h3><p>Les huit copies de l’environnement commandent le même drone simulé. Leurs ordres se mélangent, et quand l’une le ramène au départ, elle coupe le vol des autres. Il faut un drone, ou un simulateur, pour chacune.</p></div>
+<div class="point"><h3>Changer de terrain</h3><p>Les piliers et la piste ne bougent jamais. Rien ne prouve que le réseau s’en sortirait ailleurs. L’article propose aussi 10&nbsp;décisions par seconde, un entraînement plus long et deux variantes du DQN, Double&nbsp;DQN et D3QN, qui surestiment moins leurs notes.</p></div>
 </div>
 <p style="margin-top:48px"><a class="bouton" href="https://github.com/vickydemes21/Reinforcement-Learning-for-Autonomous-Drone-in-Airsim">Voir le code sur GitHub</a></p>
-<p class="legende">Le dépôt contient l’environnement et le script d’entraînement. Sa récompense est une version plus simple que celle de l’article.</p>
+<p class="legende">Le dépôt contient l’environnement et le script d’entraînement décrits ici, dans leur version de juin&nbsp;2025.</p>
 </section>
 
 <a class="cadre suite" href="#lecteur-de-panneaux"><span>Projet suivant</span><strong>Véhicule lecteur de panneaux</strong></a>
@@ -975,100 +1158,174 @@
 
 <article class="vue" data-vue="automate-ascenseur" data-titre="Ascenseur sur automate">
 <style>
-[data-vue="automate-ascenseur"] .plateau{--plateau:#dccfb4;--p-encre:#1c1a14;--p-encre2:#4c4534;--p-filet:rgba(28,26,20,.24);--p-touche:rgba(255,255,255,.5);--p-vif:#a53c08}
-[data-vue="automate-ascenseur"] .banc{display:grid;grid-template-columns:minmax(0,1fr) minmax(440px,40%);padding-right:max(var(--marge),calc((100% - var(--large))/2 + var(--marge)))}
-[data-vue="automate-ascenseur"] .banc .scene{height:auto;min-height:clamp(620px,84vh,820px)}
-[data-vue="automate-ascenseur"] .programme{border-left:1px solid var(--p-filet);padding:28px 0 20px 32px;display:flex;flex-direction:column;gap:20px;justify-content:center}
-[data-vue="automate-ascenseur"] .programme h2{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.4}
-[data-vue="automate-ascenseur"] .programme h2+p{font-size:15px;color:var(--p-encre2);line-height:1.45;margin-top:4px}
-[data-vue="automate-ascenseur"] .programme svg{display:block;width:100%;height:auto;max-width:600px;overflow:visible;font-family:var(--texte)}
-[data-vue="automate-ascenseur"] .reseaux{border-top:1px solid var(--p-filet);padding-top:20px}
-[data-vue="automate-ascenseur"] #ascenseur-ladder{margin-top:8px}
-[data-vue="automate-ascenseur"] .programme text{fill:var(--p-encre);font-size:15px;stroke:none}
-[data-vue="automate-ascenseur"] .programme .note{fill:var(--p-encre2);font-size:14px}
-[data-vue="automate-ascenseur"] .programme .mnemo,[data-vue="automate-ascenseur"] .programme .numero{font:500 15px var(--mono)}
-[data-vue="automate-ascenseur"] .programme path,[data-vue="automate-ascenseur"] .programme rect{fill:none;stroke:var(--p-encre2);stroke-width:1.3}
-[data-vue="automate-ascenseur"] .programme .rail{stroke:var(--p-encre);stroke-width:2.4}
-[data-vue="automate-ascenseur"] .programme .contact path,[data-vue="automate-ascenseur"] .programme .bobine path{stroke-width:1.8}
-[data-vue="automate-ascenseur"] .programme path.actif,[data-vue="automate-ascenseur"] .programme .contact.actif path,[data-vue="automate-ascenseur"] .programme .bobine.actif path,[data-vue="automate-ascenseur"] .programme .bobine.actif .cadre-t{stroke:var(--p-vif);stroke-width:3}
-[data-vue="automate-ascenseur"] .programme .contact.actif .mnemo,[data-vue="automate-ascenseur"] .programme .bobine.actif .mnemo{fill:var(--p-vif)}
-[data-vue="automate-ascenseur"] .programme .jauge{fill:var(--p-vif);stroke:none}
-[data-vue="automate-ascenseur"] .etape.actif rect:not(.initiale){fill:var(--p-vif);stroke:var(--p-vif)}
-[data-vue="automate-ascenseur"] .etape.actif .initiale{stroke:#fff}
-[data-vue="automate-ascenseur"] .etape.actif text{fill:#fff}
-[data-vue="automate-ascenseur"] .transition path{stroke-width:2.4;stroke:var(--p-encre)}
-[data-vue="automate-ascenseur"] .transition text{fill:var(--p-encre2);font-size:14px}
-[data-vue="automate-ascenseur"] .temps{border-top:1px solid var(--p-filet);padding-block:20px 8px}
-[data-vue="automate-ascenseur"] .temps h2{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.4;margin-bottom:8px}
-[data-vue="automate-ascenseur"] .temps text{font-family:var(--texte);font-size:14px;fill:var(--p-encre2)}
-[data-vue="automate-ascenseur"] .temps .trace,[data-vue="automate-ascenseur"] .temps .creneau{fill:none;stroke:var(--p-encre);stroke-width:1.6;stroke-linejoin:round}
-[data-vue="automate-ascenseur"] .temps .trace{stroke:var(--p-vif);stroke-width:2.4}
-[data-vue="automate-ascenseur"] .temps .grille-c{stroke:var(--p-filet);fill:none}
-[data-vue="automate-ascenseur"] .plateau .legende{padding-top:12px}
-[data-vue="automate-ascenseur"] .taches{border-top:1px solid var(--encre)}
-[data-vue="automate-ascenseur"] .taches li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:4px 32px;align-items:baseline;padding-block:18px;border-bottom:1px solid var(--filet)}
-[data-vue="automate-ascenseur"] .taches li:last-child{border-bottom:0;padding-bottom:0}
-[data-vue="automate-ascenseur"] .taches b{font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.2;letter-spacing:-.015em}
-[data-vue="automate-ascenseur"] .taches p{color:var(--encre2)}
-[data-vue="automate-ascenseur"] .taches span{font-size:15px;color:var(--encre2);text-align:right}
-[data-vue="automate-ascenseur"] .sigles td:first-child{font-family:var(--mono);font-size:15px;white-space:nowrap}
+[data-vue="automate-ascenseur"] .plateau{--plateau:#cfd8d6;--p-encre:#151a19;--p-encre2:#3d4745;--p-filet:rgba(21,26,25,.2);--p-touche:rgba(255,255,255,.62);--p-vif:#a53c08}
+[data-vue="automate-ascenseur"] .banc{display:grid;grid-template-columns:minmax(0,1fr) 372px;max-width:var(--large);margin-inline:auto}
+[data-vue="automate-ascenseur"] .banc .scene{height:clamp(600px,84vh,820px)}
+[data-vue="automate-ascenseur"] .pupitre{padding:32px var(--marge) 24px 32px;display:flex;flex-direction:column;justify-content:center;gap:28px;border-left:1px solid var(--p-filet)}
+[data-vue="automate-ascenseur"] .plateau h2{font-size:20px;font-weight:600;letter-spacing:0;line-height:1.3}
+[data-vue="automate-ascenseur"] .pad{display:grid;grid-template-columns:auto 1fr auto;gap:8px 20px;align-items:center;margin-top:12px}
+[data-vue="automate-ascenseur"] .pad .col{font-size:15px;color:var(--p-encre2)}
+[data-vue="automate-ascenseur"] .pad .niveau{font-size:16px;white-space:nowrap}
+[data-vue="automate-ascenseur"] .paire{display:flex;gap:8px}
+[data-vue="automate-ascenseur"] .pad .touche{width:48px;min-height:44px;padding:0;display:grid;place-items:center;font-size:17px}
+[data-vue="automate-ascenseur"] .pad svg{width:18px;height:18px;fill:currentColor}
+[data-vue="automate-ascenseur"] .pad .presse{background:var(--p-vif);border-color:var(--p-vif);color:#fff}
+[data-vue="automate-ascenseur"] .encours{border-top:1px solid var(--p-filet);padding-top:20px;min-height:182px}
+[data-vue="automate-ascenseur"] .encours h2{display:flex;gap:12px;align-items:baseline}
+[data-vue="automate-ascenseur"] .encours h2 .mono{color:var(--p-vif);font-size:20px;font-weight:500;min-width:3ch}
+[data-vue="automate-ascenseur"] .encours p{font-size:16px;line-height:1.45;color:var(--p-encre2);margin-top:8px}
+[data-vue="automate-ascenseur"] .leds{border-top:1px solid var(--p-filet);padding-top:20px}
+[data-vue="automate-ascenseur"] .leds h2{margin-bottom:12px}
+[data-vue="automate-ascenseur"] .rangee{display:grid;grid-template-columns:44px repeat(16,1fr);gap:3px;align-items:center;margin-top:8px}
+[data-vue="automate-ascenseur"] .rangee span{font:400 14px/1 var(--mono)}
+[data-vue="automate-ascenseur"] .rangee i{height:14px;border-radius:2px;background:rgba(21,26,25,.2)}
+[data-vue="automate-ascenseur"] .rangee i.libre{background:none;box-shadow:inset 0 0 0 1px var(--p-filet)}
+[data-vue="automate-ascenseur"] .rangee i.actif{background:#12823f}
+[data-vue="automate-ascenseur"] .rangee i.sortie.actif{background:#c8420a}
+[data-vue="automate-ascenseur"] .leds p{font-size:15px;line-height:1.4;color:var(--p-encre2);margin-top:12px}
+[data-vue="automate-ascenseur"] .grafcet{border-top:1px solid var(--p-filet);padding-block:28px 12px}
+[data-vue="automate-ascenseur"] .grafcet .tete-g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 64px;margin-bottom:24px}
+[data-vue="automate-ascenseur"] .grafcet .tete-g p{color:var(--p-encre2);max-width:44rem}
+[data-vue="automate-ascenseur"] .grafcet .defile{overscroll-behavior-x:contain;margin-inline:calc(-1*var(--marge));padding-inline:var(--marge)}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet svg{display:block;width:100%;min-width:1330px;height:auto;font-family:var(--mono);font-variant-ligatures:none}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet text{font-size:13px;fill:var(--p-encre);paint-order:stroke;stroke:var(--plateau);stroke-width:5px;stroke-linejoin:round}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .numero{font-weight:500;font-size:14px;stroke:none}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .action{fill:var(--p-encre2)}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .renvoi{font:400 13px var(--texte);fill:var(--p-encre2)}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .bloc-nom{font:600 16px var(--texte)}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .bloc-note{font:400 14px var(--texte);fill:var(--p-encre2)}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet :is(path,rect){fill:none;stroke:#66716f;stroke-width:1.2}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .etape rect{fill:#e6ebea;stroke:var(--p-encre)}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .transition path{stroke:var(--p-encre);stroke-width:2.4}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .lien.passe path{stroke:var(--p-vif);stroke-width:2.6}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .etape.passe rect{stroke:var(--p-vif);stroke-width:2.2}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .etape.actif rect:first-child{fill:var(--p-vif);stroke:var(--p-vif)}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .etape.actif .initiale{fill:none;stroke:#fff}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .etape.actif .numero{fill:#fff}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .transition:is(.passe,.attendue) path{stroke:var(--p-vif)}
+[data-vue="automate-ascenseur"] #ascenseur-grafcet .transition.attendue text{fill:var(--p-vif);font-weight:500}
+[data-vue="automate-ascenseur"] .plateau .legende{padding-top:16px;border-top:1px solid var(--p-filet);max-width:none}
+[data-vue="automate-ascenseur"] .materiel{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);gap:32px 48px;align-items:start}
+[data-vue="automate-ascenseur"] .materiel h2{margin-bottom:16px}
+[data-vue="automate-ascenseur"] .materiel .texte p{color:var(--encre2)}
+[data-vue="automate-ascenseur"] .materiel table{margin-top:24px}
+[data-vue="automate-ascenseur"] .materiel :is(td,th){padding-block:9px}
+[data-vue="automate-ascenseur"] thead .n{font-family:var(--texte)}
+[data-vue="automate-ascenseur"] .materiel tbody tr.total :is(td,th){border-bottom-color:var(--encre)}
+[data-vue="automate-ascenseur"] .cablage table{margin-top:0}
+[data-vue="automate-ascenseur"] .cablage .photo{margin-bottom:0}
+[data-vue="automate-ascenseur"] .seances td:nth-child(2){color:var(--encre2)}
+[data-vue="automate-ascenseur"] .rung{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:32px 64px;align-items:center}
+[data-vue="automate-ascenseur"] .rung h2{margin-bottom:16px}
+[data-vue="automate-ascenseur"] .rung .texte p{color:var(--encre2)}
+[data-vue="automate-ascenseur"] #ascenseur-reseau{max-width:480px;justify-self:end;width:100%}
+[data-vue="automate-ascenseur"] #ascenseur-reseau svg{display:block;width:100%;height:auto;font-family:var(--mono)}
+[data-vue="automate-ascenseur"] #ascenseur-reseau text{font-size:14px;fill:var(--encre)}
+[data-vue="automate-ascenseur"] #ascenseur-reseau .note{font:400 15px var(--texte);fill:var(--encre2)}
+[data-vue="automate-ascenseur"] #ascenseur-reseau path{fill:none;stroke:var(--encre3);stroke-width:1.3}
+[data-vue="automate-ascenseur"] #ascenseur-reseau .rail{stroke:var(--encre);stroke-width:2.4}
+[data-vue="automate-ascenseur"] #ascenseur-reseau .lames{stroke:var(--encre);stroke-width:2}
+[data-vue="automate-ascenseur"] #ascenseur-reseau .actif path{stroke:var(--accent);stroke-width:2.6}
+[data-vue="automate-ascenseur"] #ascenseur-reseau .actif text:not(.note){fill:var(--accent)}
+[data-vue="automate-ascenseur"] .reste li{border-top:1px solid var(--filet);padding-block:12px;max-width:46rem;color:var(--encre2)}
+[data-vue="automate-ascenseur"] .reste li:first-child{border-top:0;padding-top:0}
+[data-vue="automate-ascenseur"] .reste b{font-weight:600;color:var(--encre)}
+.sans-webgl [data-vue="automate-ascenseur"] .banc{grid-template-columns:minmax(0,1fr)}
+.sans-webgl [data-vue="automate-ascenseur"] .pupitre{display:none}
 @media (max-width:1100px){
-  [data-vue="automate-ascenseur"] .banc{grid-template-columns:minmax(0,1fr);padding-right:0}
-  [data-vue="automate-ascenseur"] .banc .scene{min-height:0;height:clamp(500px,74vh,720px)}
-  [data-vue="automate-ascenseur"] .programme{border-left:0;border-top:1px solid var(--p-filet);padding:24px var(--marge)}
+  [data-vue="automate-ascenseur"] .banc{grid-template-columns:minmax(0,1fr)}
+  [data-vue="automate-ascenseur"] .pupitre{border-left:0;border-top:1px solid var(--p-filet);padding:24px var(--marge);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px}
+  [data-vue="automate-ascenseur"] .encours{border-top:0;padding-top:0}
+  [data-vue="automate-ascenseur"] .leds{grid-column:1/-1}
+  [data-vue="automate-ascenseur"] .materiel{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+  [data-vue="automate-ascenseur"] .materiel .cablage{grid-column:1/-1}
+}
+@media (max-width:900px){
+  [data-vue="automate-ascenseur"] :is(.grafcet .tete-g,.rung){grid-template-columns:minmax(0,1fr)}
+  [data-vue="automate-ascenseur"] #ascenseur-reseau{justify-self:start}
 }
 @media (max-width:600px){
   [data-vue="automate-ascenseur"] .banc .scene{height:520px}
-  [data-vue="automate-ascenseur"] .taches li{grid-template-columns:minmax(0,1fr)}
-  [data-vue="automate-ascenseur"] .taches span{text-align:left}
-  [data-vue="automate-ascenseur"] .programme text,[data-vue="automate-ascenseur"] .programme .note,[data-vue="automate-ascenseur"] .programme .mnemo,[data-vue="automate-ascenseur"] .transition text{font-size:18px}
-  [data-vue="automate-ascenseur"] .touche{flex:1 1 auto;padding-inline:12px}
-  [data-vue="automate-ascenseur"] .reglages{gap:8px}
+  [data-vue="automate-ascenseur"] .pupitre{grid-template-columns:minmax(0,1fr)}
+  [data-vue="automate-ascenseur"] .encours{border-top:1px solid var(--p-filet);padding-top:20px;min-height:190px}
+  [data-vue="automate-ascenseur"] .rangee{grid-template-columns:40px repeat(16,1fr);gap:2px}
+  [data-vue="automate-ascenseur"] .materiel{grid-template-columns:minmax(0,1fr)}
+  [data-vue="automate-ascenseur"] .materiel .modele{max-width:300px}
+  [data-vue="automate-ascenseur"] .seances :is(td,th):not(.n){padding-right:12px}
+  [data-vue="automate-ascenseur"] .seances .n{padding-right:0}
 }
 </style>
-<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Un ascenseur commandé par un automate industriel</h1>
-<p class="chapeau">J’ai configuré, câblé et programmé l’automate Schneider Electric d’une maquette d’ascenseur fabriquée par Langlois. Le programme est écrit en Ladder, avec des étapes, des transitions et des temporisations.</p></header>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Un ascenseur à quatre niveaux commandé par un automate</h1>
+<p class="chapeau">En travaux pratiques, à quatre, nous avons câblé et programmé un automate Schneider Electric pour faire fonctionner une maquette d’ascenseur. Le programme final tourne dans cette page&nbsp;: appelez la cabine.</p></header>
 <dl class="cadre fiche">
 <div><dt>Période</dt><dd>Avril à juin 2025</dd></div>
-<div><dt>Cadre</dt><dd>Projet académique, Université Euromed&nbsp;de&nbsp;Fès</dd></div>
-<div><dt>Matériel</dt><dd>Maquette Langlois, automate Schneider Electric</dd></div>
-<div><dt>Logiciel</dt><dd>EcoStruxure Machine Expert, langage Ladder</dd></div>
+<div><dt>Cadre</dt><dd>TP d’automatisme, groupe de quatre, Université Euromed&nbsp;de&nbsp;Fès</dd></div>
+<div><dt>Matériel</dt><dd>Automate Modicon M221, maquette Langlois ASC19</dd></div>
+<div><dt>Logiciel</dt><dd>EcoStruxure Machine Expert – Basic, Grafcet et Ladder</dd></div>
 </dl>
 
 <figure class="plateau">
 <div class="banc">
-<div class="scene" data-scene="automate-ascenseur-principale" data-affiche="img/vignette-automate-ascenseur.jpg" role="img" aria-label="Maquette d’ascenseur à quatre niveaux, en profilés d’aluminium. Une cabine orange suspendue à un câble monte et descend. À droite, une armoire ouverte porte l’automate, deux contacteurs et les borniers. Les voyants suivent l’état du programme."></div>
-<div class="programme">
-<div><h2>Le programme en direct</h2><p>Les cases numérotées sont les étapes. Un trait court est une condition&nbsp;: quand elle est vraie, le programme passe à l’étape suivante.</p></div>
-<div id="ascenseur-grafcet" role="img" aria-label="Grafcet à six étapes : attendre, monter, descendre, ouvrir, laisser la porte ouverte, fermer. L’étape active est en couleur."></div>
-<div class="reseaux"><h2 id="ascenseur-etape">Étape 0</h2><div id="ascenseur-ladder" role="img" aria-label="Réseaux Ladder de l’étape active. Les contacts fermés et les bobines alimentées sont en couleur."></div></div>
+<div class="scene" data-scene="automate-ascenseur-principale" data-affiche="img/vignette-automate-ascenseur.jpg" role="img" aria-label="Maquette d’ascenseur à quatre niveaux, façade orange et gaine vitrée. La cabine en bois monte et descend, les portes numérotées de 0 à 3 coulissent. À droite, un pupitre blanc porte l’automate M221 et ses deux modules, reliés à la maquette par des cordons rouges et verts."></div>
+<div class="pupitre">
+<div><h2>Appeler la cabine</h2><div class="pad" id="ascenseur-pad"></div></div>
+<div class="encours"><h2><span class="mono" id="ascenseur-num"></span><span id="ascenseur-dit"></span></h2><p id="ascenseur-attente"></p><p id="ascenseur-sorties"></p></div>
+<div class="leds"><h2>Entrées et sorties</h2><div id="ascenseur-leds"></div><p>Une case par adresse, de 0 à 15. En vert les entrées à 1, en orange les sorties à 1.</p></div>
 </div></div>
 <div class="cadre">
 <div class="reglages" data-reglages="automate-ascenseur-principale"></div>
-<div class="temps"><h2>Chronogramme des 30&nbsp;dernières secondes</h2><div id="ascenseur-chrono" role="img" aria-label="Position de la cabine et état des sorties de l’automate au cours des trente dernières secondes."></div></div>
-<figcaption class="legende">Appelez un niveau avec les boutons ci-dessus ou ceux de la maquette. Le modèle 3D, les quatre niveaux, le câblage et le programme affiché sont reconstruits pour ce site&nbsp;: ce ne sont ni les plans de Langlois ni mon fichier d’origine.</figcaption>
+<div class="grafcet">
+<div class="tete-g"><h2>Le Grafcet du programme final</h2><p>Chaque case est une étape, avec les sorties qu’elle commande. Chaque trait court est une condition à remplir pour passer à la suivante. Le chemin du dernier trajet reste en couleur.</p></div>
+<div class="defile" tabindex="0" role="region" aria-label="Grafcet, à faire défiler sur petit écran"><div id="ascenseur-grafcet" role="img" aria-label="Grafcet de 47 étapes et 72 transitions. En haut, l’étape 1 attend un des dix boutons. Le bloc du haut traite les appels faits depuis les paliers, celui du bas les boutons de la cabine. L’étape active est en couleur."></div></div>
+</div>
+<figcaption class="legende">Les étapes, les conditions, les adresses et les réseaux sont ceux de notre fichier. La maquette est remodelée d’après photo&nbsp;; le pupitre et la vitesse de la cabine sont approchés. Un cordon s’éclaire quand son signal est à 1, pour qu’on puisse le suivre.</figcaption>
 </div>
 </figure>
 
-<section class="cadre bloc"><h2 style="margin-bottom:32px">Ce que j’ai fait</h2>
-<ol class="taches">
-<li><b>Configurer</b><p>Déclarer l’automate et son contrôleur dans le logiciel, puis associer chaque entrée et chaque sortie à un élément de l’ascenseur.</p><span>EcoStruxure Machine Expert</span></li>
-<li><b>Brancher</b><p>Relier l’automate et son contrôleur à la maquette.</p><span>Schneider Electric</span></li>
-<li><b>Programmer</b><p>Traduire le fonctionnement de l’ascenseur en étapes et en transitions, puis les écrire en réseaux Ladder, avec leurs temporisations.</p><span>Ladder</span></li>
-</ol></section>
+<section class="cadre bloc materiel">
+<div class="texte"><h2>Le banc</h2>
+<p>La maquette reproduit un ascenseur à quatre niveaux, avec ses boutons, ses capteurs, ses moteurs et ses voyants. Chacun arrive sur une douille.</p>
+<p>Un cordon relie cette douille à une adresse de l’automate. Une erreur de cordon, et le programme lit le mauvais capteur.</p></div>
+<figure class="photo modele"><img src="img/automate-ascenseur-maquette.jpg" width="802" height="1204" loading="lazy" alt="Façade de la maquette Langlois ASC19 : quatre étages orange, flèches et boutons d’appel à gauche, gaine vitrée numérotée de 0 à 3 au centre, panneau jaune de la cabine."><figcaption>La maquette utilisée en TP. La cabine est au niveau&nbsp;1, porte ouverte.</figcaption></figure>
+<div class="cablage pile">
+<figure class="photo"><img src="img/automate-ascenseur-cablage.jpg" width="1368" height="822" loading="lazy" alt="Boîtier blanc de l’automate, couvert de douilles rouges et noires. Des cordons verts, rouges et noirs le relient au coffret gris de la maquette."><figcaption>Le câblage du TP3, entre le coffret de la maquette et le boîtier de l’automate.</figcaption></figure>
+<table><thead><tr><th>Relié à l’automate</th><th class="n">Nombre</th></tr></thead><tbody>
+<tr><th>Boutons de la cabine et des paliers</th><td class="n">10</td></tr>
+<tr><th>Capteurs de position de la cabine</th><td class="n">4</td></tr>
+<tr><th>Capteurs de porte ouverte ou fermée</th><td class="n">8</td></tr>
+<tr class="total"><th>Total des entrées</th><td class="n">22</td></tr>
+<tr><th>Moteur de cabine, montée et descente</th><td class="n">2</td></tr>
+<tr><th>Moteurs de porte, ouverture et fermeture</th><td class="n">8</td></tr>
+<tr><th>Voyants d’appel et de présence</th><td class="n">10</td></tr>
+<tr class="total"><th>Total des sorties</th><td class="n">20</td></tr>
+</tbody></table>
+<p class="legende" style="padding-top:0">L’automate TM221CE24R n’a pas assez de voies seul. Un module TM3DI16 lui ajoute 16&nbsp;entrées et un module TM3DQ16R, 16&nbsp;sorties.</p>
+</div>
+</section>
 
-<section class="cadre bloc deux"><h2>Pourquoi des étapes</h2>
-<div class="texte"><p>Un automate relit tout son programme en boucle&nbsp;: il lit les capteurs, évalue chaque réseau de haut en bas, puis commande les moteurs. Sans mémoire, il oublierait à chaque tour ce qu’il était en train de faire.</p>
-<p>L’étape active est cette mémoire. Une seule est vraie à la fois, et la cabine ne peut donc pas monter pendant que la porte s’ouvre. Dans le programme affiché ici, deux sécurités s’y ajoutent&nbsp;: la porte doit être fermée pour alimenter le moteur, et chaque sens de marche bloque l’autre.</p>
-<div class="defile" style="margin-top:32px"><table class="sigles"><thead><tr><th>Repère</th><th>Rôle dans le schéma</th></tr></thead><tbody>
-<tr><td>X0 à X5</td><td>Les six étapes</td></tr>
-<tr><td>S0 à S3</td><td>Capteurs de niveau, un par palier</td></tr>
-<tr><td>B0 à B3</td><td>Boutons d’appel, dont le voyant L reste allumé tant que la demande attend</td></tr>
-<tr><td>PO, PF, OB</td><td>Porte ouverte, porte fermée, passage occupé</td></tr>
-<tr><td>KM, KD</td><td>Contacteurs du treuil, montée et descente</td></tr>
-<tr><td>MO, MF</td><td>Moteur de porte, ouverture et fermeture</td></tr>
-<tr><td>T1</td><td>Temporisation de trois secondes, porte ouverte</td></tr>
-</tbody></table></div></div></section>
+<section class="cadre bloc deux"><h2>De 4 à 47&nbsp;étapes</h2>
+<div><p style="max-width:40rem;margin-bottom:24px;color:var(--encre2)">Nous avons construit le programme séance après séance. Chacune ajoutait une fonction à vérifier sur la maquette.</p>
+<table class="seances"><thead><tr><th>Séance</th><th>Ce que fait la maquette</th><th class="n">Étapes</th></tr></thead><tbody>
+<tr><th>TP1</th><td>La cabine monte au niveau&nbsp;3, puis redescend au niveau&nbsp;0.</td><td class="n">4</td></tr>
+<tr><th>TP2</th><td>Elle s’arrête cinq secondes à chaque niveau et allume le voyant de l’étage.</td><td class="n">9</td></tr>
+<tr><th>TP3</th><td>Entre les niveaux 0 et 1, la porte s’ouvre dix secondes à l’arrivée, puis se referme.</td><td class="n">13</td></tr>
+<tr><th>Final</th><td>Elle répond aux dix boutons, depuis n’importe quel niveau, et les voyants d’appel suivent.</td><td class="n">47</td></tr>
+</tbody></table></div></section>
+
+<section class="cadre bloc rung">
+<div class="texte"><h2>Huit étapes, un seul réseau pour monter</h2>
+<p>Le Grafcet décide de l’étape active. Vingt réseaux Ladder en tirent ensuite les sorties, un par sortie.</p>
+<p>La cabine peut monter dans huit situations&nbsp;: vers le niveau 1, 2 ou 3, à la demande d’un palier ou de la cabine. Ces huit étapes sont donc placées en parallèle devant la bobine <span class="mono">%Q0.4</span>. Le moteur de montée n’est écrit qu’à cet endroit du programme, ce qui évite que deux réseaux se contredisent.</p>
+<p>Le schéma suit la simulation du haut de page&nbsp;: le contact de l’étape active passe en couleur.</p></div>
+<div id="ascenseur-reseau" role="img" aria-label="Réseau Ladder de la sortie Q0.4 : les étapes 9, 14, 17, 43, 45, 31, 33 et 40 en parallèle, puis la bobine du moteur en montée."></div>
+</section>
+
+<section class="cadre bloc deux"><h2>Ce que j’améliorerais</h2>
+<ul class="reste">
+<li><b>Une adresse à corriger.</b> Dans notre fichier, une condition lit le capteur du niveau&nbsp;2 au lieu de celui du niveau&nbsp;0. En simulation, le trajet de 0 à 2 demandé depuis la cabine reste alors bloqué. Cette page utilise la bonne adresse.</li>
+<li><b>Garder les appels en mémoire.</b> Un bouton pressé pendant un trajet est ignoré, car le programme n’écoute les boutons qu’à l’étape&nbsp;1. Il faudrait une file d’attente.</li>
+<li><b>Lire toutes les sécurités.</b> La maquette a un bouton STOP et un détecteur d’obstacle que le programme final n’utilise pas. La temporisation porte ouverte du TP3 serait aussi à reprendre.</li>
+</ul></section>
 <a class="cadre suite" href="#suiveur-de-mur"><span>Projet suivant</span><strong>Robot suiveur de mur</strong></a>
 </article>
 
@@ -1214,6 +1471,145 @@
 <tr><th scope="row">Environ 2&nbsp;V perdus en chaleur</th><td data-l="Cause :">Transistors bipolaires du L298N</td><td data-l="Correction :">Pont MOSFET adapté à 14,8&nbsp;V</td></tr>
 </tbody></table></div></div>
 <figure class="photo"><img src="img/suiveur-de-mur-gazebo.jpg" width="880" height="587" loading="lazy" alt="Fenêtre de Gazebo Sim : une caisse rouge et deux roues jaunes sur un sol quadrillé."><figcaption>Le robot réduit à une caisse et deux roues, dans le simulateur Gazebo Sim.</figcaption></figure>
+</section>
+<a class="cadre suite" href="#robot-telecommande"><span>Projet suivant</span><strong>Robot télécommandé depuis Android</strong></a>
+</article>
+
+<article class="vue" data-vue="robot-telecommande" data-titre="Robot télécommandé depuis Android">
+<style>
+[data-vue="robot-telecommande"] .plateau--bleu{--plateau:#8fb4d3;--p-encre2:#22384a;--p-filet:rgba(23,27,24,.26)}
+[data-vue="robot-telecommande"] .plateau--brume{--plateau:#c9d6df;--p-encre2:#34444f}
+[data-vue="robot-telecommande"] .scene{height:clamp(540px,72vh,760px)}
+[data-vue="robot-telecommande"] .zone{position:absolute;touch-action:none;pointer-events:auto}
+[data-vue="robot-telecommande"] .plateau--bleu .reglages{align-items:center}
+[data-vue="robot-telecommande"] .croix{display:grid;grid-template-columns:repeat(3,48px);grid-template-rows:repeat(2,48px);gap:4px;order:-1}
+[data-vue="robot-telecommande"] .croix .touche{padding:0;display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+[data-vue="robot-telecommande"] .croix svg{width:20px;height:20px;fill:currentColor}
+[data-vue="robot-telecommande"] .croix .forward{grid-area:1/2}
+[data-vue="robot-telecommande"] .croix .left{grid-area:2/1}
+[data-vue="robot-telecommande"] .croix .backward{grid-area:2/2}
+[data-vue="robot-telecommande"] .croix .right{grid-area:2/3}
+[data-vue="robot-telecommande"] .croix .tenue{background:var(--p-actif);color:var(--p-actif-texte);border-color:var(--p-actif)}
+[data-vue="robot-telecommande"] .stop{min-width:96px;min-height:48px;background:#a3241b;border-color:#a3241b;color:#fff;font-weight:600}
+[data-vue="robot-telecommande"] .stop:hover{background:#861a13;border-color:#861a13}
+[data-vue="robot-telecommande"] .donnee.message{flex-basis:100%}
+[data-vue="robot-telecommande"] .donnee.message code{display:block;color:var(--p-encre);font-size:14px;line-height:1.5;min-height:21px;overflow-wrap:anywhere}
+
+/* Les quatre écrans */
+[data-vue="robot-telecommande"] .intro{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 64px;align-items:end;margin-bottom:40px}
+[data-vue="robot-telecommande"] .intro p{max-width:44rem;color:var(--encre2)}
+[data-vue="robot-telecommande"] .ecrans{display:grid;grid-template-columns:repeat(3,minmax(0,16fr)) minmax(0,54fr);gap:40px 36px;align-items:start}
+[data-vue="robot-telecommande"] .ecrans img{width:100%;height:auto;border-radius:16px;background:var(--fond2);outline:1px solid var(--filet);outline-offset:-1px}
+[data-vue="robot-telecommande"] .ecrans p{padding-top:14px;font-size:16px;line-height:1.45;color:var(--encre2)}
+[data-vue="robot-telecommande"] .ecrans b{display:block;color:var(--encre);font-weight:600;font-size:18px}
+
+/* Les trois échanges entre le téléphone et le robot */
+[data-vue="robot-telecommande"] .flux{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr)}
+[data-vue="robot-telecommande"] .bout{border:1px solid var(--encre);border-radius:4px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+[data-vue="robot-telecommande"] .bout h3{font-size:22px}
+[data-vue="robot-telecommande"] .bout svg{display:block;width:100%;height:auto;max-height:190px;fill:none;stroke:var(--encre);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+[data-vue="robot-telecommande"] .bout .plein{fill:var(--encre);stroke:none}
+[data-vue="robot-telecommande"] .bout .vif{stroke:var(--accent)}
+[data-vue="robot-telecommande"] .bout .fond{fill:var(--fond)}
+[data-vue="robot-telecommande"] .bout p{color:var(--encre2);font-size:16px;line-height:1.45}
+[data-vue="robot-telecommande"] .liens-flux{display:grid;grid-template-rows:repeat(3,1fr)}
+[data-vue="robot-telecommande"] .lien{padding:20px 0 24px;display:flex;flex-direction:column;justify-content:flex-end}
+[data-vue="robot-telecommande"] .lien>div{padding-inline:28px}
+[data-vue="robot-telecommande"] .lien b{font-weight:600;font-size:18px}
+[data-vue="robot-telecommande"] .lien p{color:var(--encre2);font-size:16px;line-height:1.45}
+[data-vue="robot-telecommande"] .lien code{color:var(--encre);font-size:14px;overflow-wrap:anywhere}
+[data-vue="robot-telecommande"] .fleche{position:relative;height:12px;margin-top:10px}
+[data-vue="robot-telecommande"] .fleche::before{content:"";position:absolute;left:0;right:0;top:5px;border-top:2px solid var(--accent)}
+[data-vue="robot-telecommande"] .fleche::after{content:"";position:absolute;top:0;border:6px solid transparent}
+[data-vue="robot-telecommande"] .aller .fleche::before{right:8px}
+[data-vue="robot-telecommande"] .aller .fleche::after{right:0;border-right-width:0;border-left:11px solid var(--accent)}
+[data-vue="robot-telecommande"] .retour-flux .fleche::before{left:8px}
+[data-vue="robot-telecommande"] .retour-flux .fleche::after{left:0;border-left-width:0;border-right:11px solid var(--accent)}
+
+[data-vue="robot-telecommande"] .limites h2{margin-bottom:16px}
+[data-vue="robot-telecommande"] .limites .avant{max-width:44rem;color:var(--encre2);margin-bottom:24px;text-wrap:pretty}
+@media (max-width:1100px){
+  [data-vue="robot-telecommande"] .ecrans{grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-vue="robot-telecommande"] .ecrans .couche{grid-column:1/-1}
+}
+@media (max-width:900px){
+  [data-vue="robot-telecommande"] .intro{grid-template-columns:minmax(0,1fr)}
+  [data-vue="robot-telecommande"] .flux{grid-template-columns:minmax(0,1fr)}
+  [data-vue="robot-telecommande"] .liens-flux{grid-template-rows:none}
+  [data-vue="robot-telecommande"] .lien>div{padding-inline:0}
+}
+@media (max-width:639px){
+  [data-vue="robot-telecommande"] .scene{height:660px}
+  [data-vue="robot-telecommande"] .plateau--bleu .reglages{gap:16px 20px}
+  [data-vue="robot-telecommande"] .croix{grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,56px)}
+  [data-vue="robot-telecommande"] .stop{flex:1 1 96px;min-height:116px;font-size:20px}
+  [data-vue="robot-telecommande"] .donnee b{font-size:16px;min-width:0!important}
+  [data-vue="robot-telecommande"] .donnee{flex:1 1 auto}
+  [data-vue="robot-telecommande"] .ecrans{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+  [data-vue="robot-telecommande"] .ecrans img{border-radius:12px}
+  [data-vue="robot-telecommande"] .ecrans .seul{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:end}
+}
+</style>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Conduire un robot en voyant par sa caméra</h1>
+<p class="chapeau">J’ai développé une application Android qui pilote à distance un robot à trois roues. Le téléphone affiche en direct l’image de la caméra montée sur le robot, comme pour un drone, et reproduit son inclinaison sur un modèle&nbsp;3D.</p></header>
+<dl class="cadre fiche">
+<div><dt>Période</dt><dd>Janvier 2026, 5<sup>e</sup>&nbsp;année</dd></div>
+<div><dt>Application</dt><dd>Java, Android&nbsp;10 et versions suivantes</dd></div>
+<div><dt>Robot</dt><dd>Raspberry&nbsp;Pi, caméra et centrale inertielle</dd></div>
+<div><dt>Liaison</dt><dd>Wi-Fi, sur le réseau créé par le robot</dd></div>
+</dl>
+
+<figure class="plateau plateau--bleu">
+<div class="scene" data-scene="robot-telecommande-principale" data-affiche="img/vignette-robot-telecommande.jpg" role="img" aria-label="Un robot à trois roues circule dans une pièce, entre des cônes, un carton et les pieds d’une table. À côté, un téléphone affiche ce que filme sa caméra, avec une croix directionnelle et un curseur de vitesse."></div>
+<div class="cadre">
+<div class="reglages" data-reglages="robot-telecommande-principale"></div>
+<figcaption class="legende">Maintenez une flèche, ici, sur le téléphone ou au clavier. L’image du téléphone est calculée depuis la caméra du robot. L’interface est redessinée d’après les fichiers de l’application, et le robot repose sur le châssis de mon suiveur de mur. La pièce, les vitesses, le trajet du mode autonome et la place exacte de la caméra sont choisis pour cette simulation.</figcaption>
+</div></figure>
+
+<section class="cadre bloc">
+<div class="intro"><h2>De la connexion à la conduite</h2>
+<p>Le robot crée son propre réseau Wi-Fi. Tant que l’application ne l’a pas joint, le voyant reste rouge et les deux modes sont bloqués. Les écrans ci-dessous sont redessinés d’après les fichiers de l’application.</p></div>
+<div class="ecrans">
+<div><img src="img/robot-telecommande-connexion.jpg" width="616" height="1370" loading="lazy" alt="Écran d’accueil : voyant vert en haut à gauche, bouton Connect à droite, puis deux cartes, Automatic Maneuver et Manual Operation."><p><b>Connexion</b>Le bouton ouvre les réglages Wi-Fi du téléphone. Le voyant passe au vert quand le robot répond.</p></div>
+<div><img src="img/robot-telecommande-manuel.jpg" width="616" height="1370" loading="lazy" alt="Écran manuel : bandeau bleu avec l’interrupteur Manu Auto, croix directionnelle, curseur de vitesse et bouton Launch Video Explorer."><p><b>Commande manuelle</b>Le robot bouge tant qu’une flèche est tenue. Dès qu’on la relâche, l’ordre d’arrêt part.</p></div>
+<div class="seul"><img src="img/robot-telecommande-video.jpg" width="616" height="1370" loading="lazy" alt="Écran vidéo : l’image de la caméra du robot occupe la moitié haute, la croix et le curseur vertical la moitié basse."><p><b>Conduite à la caméra</b>L’image occupe le haut de l’écran, les commandes restent sous les pouces.</p></div>
+<div class="couche"><img src="img/robot-telecommande-auto.jpg" width="1371" height="617" loading="lazy" alt="Écran du mode autonome, tenu à l’horizontale : image de la caméra, viseur au centre, modèle 3D du robot en haut à droite, signal, accélération et état aux trois autres coins."><p><b>Mode autonome</b>L’application passe la main au robot et devient un écran de contrôle&nbsp;: image de la caméra, signal, accélération, état et modèle 3D incliné comme le robot. Changer de mode demande une confirmation, et un bouton d’arrêt reste dans le bandeau.</p></div>
+</div>
+</section>
+
+<section class="cadre bloc">
+<div class="intro"><h2>Trois échanges en parallèle</h2>
+<p>Les ordres, l’image et les mesures passent par des connexions séparées. Une image en retard ne bloque donc pas l’envoi des ordres.</p></div>
+<div class="flux">
+<div class="bout"><h3>Téléphone</h3><svg viewBox="0 0 240 190" aria-hidden="true"><rect x="76" y="4" width="88" height="182" rx="13"/><rect x="83" y="22" width="74" height="55"/><path d="M83 66l26-20 16 12 12-9 20 16"/><circle cx="142" cy="36" r="5"/><circle cx="106" cy="138" r="21"/><path class="plein" d="M106 121l5 8h-10zM106 155l5-8h-10zM89 138l8-5v10zM123 138l-8-5v10z"/><path d="M146 114v48"/><circle class="fond" cx="146" cy="136" r="5"/><path d="M110 178h20"/></svg><p>Lit les gestes, envoie les ordres et dessine l’image, les mesures et le modèle 3D.</p></div>
+<div class="liens-flux">
+<div class="lien aller"><div><b>Ordres</b><p>Une direction et une vitesse de 0 à 100, en JSON sur TCP. Un message part toutes les 50&nbsp;ms en commande manuelle, toutes les 25&nbsp;ms avec la caméra.</p><code>{"cmd":"Move",<wbr>"Direction":"forward",<wbr>"speed":50}</code></div><span class="fleche" aria-label="du téléphone vers le robot" role="img"></span></div>
+<div class="lien retour-flux"><div><b>Image de la caméra</b><p>Un flux MJPEG&nbsp;: des images JPEG envoyées l’une après l’autre par HTTP.</p></div><span class="fleche" aria-label="du robot vers le téléphone" role="img"></span></div>
+<div class="lien retour-flux"><div><b>Mesures</b><p>Une ligne JSON par envoi, sur TCP&nbsp;: tangage, roulis, accélération, état et signal.</p></div><span class="fleche" aria-label="du robot vers le téléphone" role="img"></span></div>
+</div>
+<div class="bout"><h3>Raspberry&nbsp;Pi du robot</h3><svg viewBox="0 0 240 190" aria-hidden="true"><path d="M8 168h224"/><path d="M36 116h170"/><rect x="44" y="98" width="64" height="18" rx="4"/><path d="M50 98v-6M102 98v-6M46 92h60"/><rect x="50" y="78" width="16" height="14"/><rect x="72" y="84" width="12" height="8"/><path d="M90 92V80M94 92V80M98 92V80"/><rect x="118" y="98" width="24" height="18"/><rect x="150" y="96" width="38" height="20"/><path d="M198 116V74h5v42"/><rect x="203" y="80" width="7" height="22"/><rect class="plein" x="210" y="86" width="7" height="10"/><path d="M98 82C110 56 176 58 198 82"/><circle class="fond" cx="72" cy="138" r="30"/><circle cx="72" cy="138" r="19"/><circle class="plein" cx="72" cy="138" r="4"/><path d="M168 116v18l-8 22"/><circle class="fond" cx="160" cy="156" r="12"/><path class="vif" d="M64 58a18 18 0 0 1 28 0M54 48a32 32 0 0 1 48 0M44 38a46 46 0 0 1 68 0"/></svg><p>Crée le réseau Wi-Fi, reçoit les ordres et envoie l’image et les mesures.</p></div>
+</div>
+</section>
+
+<figure class="plateau plateau--brume">
+<div class="scene" data-scene="robot-telecommande-attitude" role="img" aria-label="Le robot monte une rampe, la redescend, puis passe une cale sous chaque roue. Le téléphone, tenu à l’horizontale, montre l’image de sa caméra et un modèle 3D qui prend la même inclinaison."></div>
+<div class="cadre">
+<div class="reglages" data-reglages="robot-telecommande-attitude"></div>
+<figcaption class="legende">Le modèle 3D suit le tangage et le roulis mesurés par la centrale inertielle, avec un léger lissage pour éviter les à-coups. Ici, les angles sont calculés d’après la hauteur des trois roues. La rampe et les cales sont ajoutées pour la démonstration.</figcaption>
+</div></figure>
+
+<section class="cadre bloc limites">
+<h2>Ce qui reste à corriger</h2>
+<p class="avant">L’application couvre la connexion, la conduite, la vidéo et le retour des mesures. Son code garde cinq points à reprendre.</p>
+<div class="defile"><table class="empile">
+<thead><tr><th>Constat</th><th>Cause</th><th>Correction envisagée</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pas de bouton d’arrêt pendant la conduite à la caméra</th><td data-l="Cause :">Le bandeau est masqué pour agrandir l’image</td><td data-l="Correction :">Garder l’arrêt visible sur tous les écrans</td></tr>
+<tr><th scope="row">Des ordres d’arrêt se mêlent aux ordres de conduite</th><td data-l="Cause :">L’écran manuel continue d’émettre derrière l’écran vidéo</td><td data-l="Correction :">Couper son envoi quand il passe à l’arrière-plan</td></tr>
+<tr><th scope="row">Une connexion ouverte à chaque ordre</th><td data-l="Cause :">Chaque message ouvre puis referme sa liaison TCP</td><td data-l="Correction :">Garder une seule liaison ouverte</td></tr>
+<tr><th scope="row">Un modèle 3D à quatre roues</th><td data-l="Cause :">Voiture générique, pas le robot réel</td><td data-l="Correction :">Modéliser le châssis à trois roues</td></tr>
+<tr><th scope="row">Un bouton de réglages sans effet</th><td data-l="Cause :">L’écran n’est pas encore écrit</td><td data-l="Correction :">Y placer l’adresse du robot, aujourd’hui fixée dans le code</td></tr>
+</tbody></table></div>
 </section>
 <a class="cadre suite" href="#coffre-fort"><span>Projet suivant</span><strong>Coffre-fort RFID</strong></a>
 </article>
@@ -1592,6 +1988,370 @@
 <section class="cadre bloc"><div class="deux"><h2>Plus d’un million d’entrées à nettoyer</h2>
 <div class="texte"><p>L’autre partie du stage portait sur l’analyse de données. J’ai nettoyé et réduit un jeu de plus d’un million d’entrées en Python, dans Google Colab. Il en reste environ 283&nbsp;000, soit 73&nbsp;% de moins, pour des analyses ciblées.</p></div></div>
 <figure class="photo"><div id="mrz-donnees" role="img" aria-label="Environ 1 049 carrés, dont 283 en couleur : la part des entrées conservées."></div><figcaption>Un carré représente environ mille entrées. Celles qui ont été conservées sont en orange.</figcaption></figure></section>
+<a class="cadre suite" href="#pub-jus"><span>Projet suivant</span><strong>Publicité pour un jus de mangue</strong></a>
+</article>
+
+<article class="vue" data-vue="pub-jus" data-titre="Publicité pour un jus de mangue">
+<style>
+[data-vue="pub-jus"] .plateau{--plateau:#d0bd79;--p-encre:#1f1b0c;--p-encre2:#433a16;--p-filet:rgba(31,27,12,.3);--p-touche:rgba(255,251,232,.5);--p-actif:#1f1b0c;--p-actif-texte:#fffbe8}
+[data-vue="pub-jus"] .plateau :focus-visible{outline-color:#1f1b0c}
+[data-vue="pub-jus"] .film{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 64px;padding-block:clamp(40px,4.4vw,64px)}
+[data-vue="pub-jus"] .film figure video{display:block;height:clamp(560px,84vh,860px);width:auto;aspect-ratio:9/16;background:#c9b66f}
+[data-vue="pub-jus"] .film figcaption{max-width:calc(clamp(560px,84vh,860px)*9/16)}
+[data-vue="pub-jus"] .sommaire{display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+[data-vue="pub-jus"] .plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-bottom:36px}
+[data-vue="pub-jus"] .plans button{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+[data-vue="pub-jus"] .plans img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+[data-vue="pub-jus"] .plans .mots{display:block;padding-top:10px;margin-top:10px;border-top:2px solid var(--filet);font-size:15px;line-height:1.4;color:var(--encre2)}
+[data-vue="pub-jus"] .plans [aria-current] .mots{border-color:var(--accent)}
+[data-vue="pub-jus"] .plans b{display:block;font-weight:600;font-size:17px;color:var(--encre)}
+[data-vue="pub-jus"] .plans button:hover b{text-decoration:underline;text-underline-offset:4px}
+[data-vue="pub-jus"] .plans time{font:400 14px var(--mono);color:var(--encre3)}
+
+[data-vue="pub-jus"] .avant{padding-block:clamp(48px,5.6vw,80px) 32px}
+[data-vue="pub-jus"] .studio{--bord:max(var(--marge),calc((100% - var(--large))/2 + var(--marge)));display:grid;grid-template-columns:var(--bord) minmax(0,1fr) auto var(--bord);column-gap:0;position:relative}
+[data-vue="pub-jus"] .studio .scene{grid-column:1/-1;grid-row:1;height:clamp(500px,68vh,720px)}
+[data-vue="pub-jus"] .moniteur{position:absolute;z-index:2;top:20px;right:var(--bord);height:calc(clamp(500px,68vh,720px) - 40px);width:auto;aspect-ratio:9/16;background:#c9b66f;outline:1px solid var(--p-encre)}
+[data-vue="pub-jus"] .viseur{position:absolute;z-index:1;pointer-events:none;outline:1px solid var(--p-encre);box-shadow:0 0 0 2000px rgba(31,27,12,.5);opacity:0;transition:opacity 200ms var(--courbe)}
+[data-vue="pub-jus"] .viseur.actif{opacity:1}
+[data-vue="pub-jus"] .scene .lecture{display:none}
+[data-vue="pub-jus"] .montage{grid-column:2/4;grid-row:2;display:flex;gap:16px;align-items:flex-start;border-top:1px solid var(--p-filet);padding-block:16px 12px}
+[data-vue="pub-jus"] .montage:empty{display:none}
+[data-vue="pub-jus"] .jeu{flex:none;width:52px;height:52px;padding:0;display:grid;place-items:center}
+[data-vue="pub-jus"] .jeu svg{width:18px;height:18px;fill:currentColor}
+[data-vue="pub-jus"] .bande{flex:1}
+[data-vue="pub-jus"] .bande input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer;--p:0%}
+[data-vue="pub-jus"] .bande input::-webkit-slider-runnable-track{height:10px;border-radius:2px;background:linear-gradient(90deg,var(--p-encre) var(--p),rgba(31,27,12,.24) var(--p))}
+[data-vue="pub-jus"] .bande input::-moz-range-track{height:10px;border-radius:2px;background:linear-gradient(90deg,var(--p-encre) var(--p),rgba(31,27,12,.24) var(--p))}
+[data-vue="pub-jus"] .bande input::-webkit-slider-thumb{-webkit-appearance:none;width:6px;height:32px;margin-top:-11px;border-radius:2px;background:var(--p-encre);box-shadow:0 0 0 2px var(--plateau)}
+[data-vue="pub-jus"] .bande input::-moz-range-thumb{width:6px;height:32px;border:0;border-radius:2px;background:var(--p-encre);box-shadow:0 0 0 2px var(--plateau)}
+[data-vue="pub-jus"] .coupes{display:grid;grid-template-columns:var(--colonnes)}
+[data-vue="pub-jus"] .coupes button{min-height:44px;padding:8px 4px 8px 8px;border:0;border-left:1px solid var(--p-encre);background:none;color:var(--p-encre2);font:400 15px/1.2 var(--texte);text-align:left;white-space:nowrap;cursor:pointer}
+[data-vue="pub-jus"] .coupes button:not([aria-pressed=true]):hover{background:var(--p-touche)}
+[data-vue="pub-jus"] .coupes .ici{font-weight:600;color:var(--p-encre)}
+[data-vue="pub-jus"] .coupes [aria-pressed=true]{background:var(--p-actif);color:var(--p-actif-texte)}
+[data-vue="pub-jus"] .recits{grid-column:2;grid-row:3;padding-block:8px 24px;max-width:41rem;min-height:140px}
+[data-vue="pub-jus"] .recits p{margin-top:4px;color:var(--p-encre2)}
+[data-vue="pub-jus"] .studio .reglages{grid-column:3;grid-row:3;border-top:0;padding-block:8px 24px;align-content:flex-start;justify-content:flex-end;max-width:620px}
+[data-vue="pub-jus"] .studio .donnees{margin-left:0;width:100%;justify-content:flex-end}
+[data-vue="pub-jus"] .studio .legende{grid-column:2/4;grid-row:4}
+.sans-webgl [data-vue="pub-jus"] .recits li{display:block}
+.sans-webgl [data-vue="pub-jus"] .boucler{display:none}
+.sans-webgl [data-vue="pub-jus"] .recits{grid-column:2/4;max-width:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;padding-block:24px}
+
+[data-vue="pub-jus"] .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+[data-vue="pub-jus"] .trio img{width:100%;height:auto}
+[data-vue="pub-jus"] .trio figcaption{padding-top:12px;font-size:15px;line-height:1.45;color:var(--encre2);max-width:24rem}
+[data-vue="pub-jus"] .rampe{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:40px}
+[data-vue="pub-jus"] .rampe img{width:100%;height:auto}
+[data-vue="pub-jus"] .rampe figcaption{padding:12px 8px 0 0;font-size:15px;line-height:1.4;color:var(--encre2)}
+[data-vue="pub-jus"] .rampe b{display:block;font-weight:600;color:var(--encre)}
+[data-vue="pub-jus"] .fixe img{width:100%;height:auto}
+[data-vue="pub-jus"] .fixe figcaption{padding-block:12px 0}
+@media (max-width:1240px){
+  [data-vue="pub-jus"] .coupes{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+  [data-vue="pub-jus"] .coupes button{padding:6px 4px;border:0;border-radius:2px;background:var(--p-touche);text-align:center;white-space:normal}
+}
+@media (max-width:1180px){
+  [data-vue="pub-jus"] .recits{grid-row:3;grid-column:2/4;max-width:none;min-height:0;padding-bottom:12px}
+  [data-vue="pub-jus"] .studio .reglages{grid-row:4;grid-column:2/4;justify-content:flex-start;max-width:none;padding-top:12px;border-top:1px solid var(--p-filet)}
+  [data-vue="pub-jus"] .studio .donnees{justify-content:flex-start}
+  [data-vue="pub-jus"] .studio .legende{grid-row:5}
+  [data-vue="pub-jus"] .recits li{min-height:112px}
+}
+@media (max-width:900px){
+  [data-vue="pub-jus"] .film{grid-template-columns:minmax(0,1fr)}
+  [data-vue="pub-jus"] .film figure{order:-1}
+  [data-vue="pub-jus"] .film figure video{width:min(100%,460px);height:auto;margin-inline:auto}
+  [data-vue="pub-jus"] .film figcaption{width:min(100%,460px);max-width:none;margin-inline:auto}
+  [data-vue="pub-jus"] .plans{padding-bottom:0}
+  [data-vue="pub-jus"] .studio{grid-template-columns:var(--bord) 148px minmax(0,1fr) var(--bord)}
+  [data-vue="pub-jus"] .studio .scene{height:clamp(300px,42vh,440px)}
+  [data-vue="pub-jus"] .moniteur{position:static;grid-column:2;grid-row:2;width:148px;height:auto;margin-top:4px}
+  [data-vue="pub-jus"] .recits{grid-column:3;grid-row:2;padding:4px 0 0 18px}
+  [data-vue="pub-jus"] .recits p{font-size:15px;line-height:1.45}
+  [data-vue="pub-jus"] .montage{grid-row:3;border-top:0;padding-top:20px}
+  [data-vue="pub-jus"] .coupes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-vue="pub-jus"] .sans3d img{object-position:10% 50%}
+  .sans-webgl [data-vue="pub-jus"] .moniteur{grid-column:2/4;width:min(100%,300px);margin-top:16px}
+  .sans-webgl [data-vue="pub-jus"] .recits{grid-row:3;grid-template-columns:minmax(0,1fr);padding:20px 0 8px}
+  .sans-webgl [data-vue="pub-jus"] .recits li{min-height:0}
+  [data-vue="pub-jus"] .rampe{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:24px}
+}
+@media (max-width:600px){
+  [data-vue="pub-jus"] .plans{grid-template-columns:minmax(0,1fr);gap:16px}
+  [data-vue="pub-jus"] .plans button{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start}
+  [data-vue="pub-jus"] .plans img{aspect-ratio:3/4}
+  [data-vue="pub-jus"] .plans .mots{margin-top:0;padding-top:8px}
+  [data-vue="pub-jus"] .montage{gap:12px}
+  [data-vue="pub-jus"] .trio{gap:6px}
+  [data-vue="pub-jus"] .trio figcaption{font-size:14px}
+  [data-vue="pub-jus"] .rampe{grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-vue="pub-jus"] .rampe figcaption{font-size:14px}
+  [data-vue="pub-jus"] .rampe figure:last-child{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px;align-items:end}
+}
+</style>
+
+<header class="cadre tete">
+<a class="retour" href="#projets">Tous les projets</a>
+<h1>Une publicité en images de synthèse pour un jus de mangue</h1>
+<p class="chapeau">Une bouteille flotte devant un fond jaune. Des glaçons tournent autour d’elle, puis des mangues et des feuilles. Rien n’est filmé&nbsp;: la scène est construite dans Blender, un logiciel de 3D, puis calculée image par image.</p>
+</header>
+
+<dl class="cadre fiche">
+<div><dt>Période</dt><dd>Février et mars 2026</dd></div>
+<div><dt>Produit</dt><dd>Jus Jireh, mangue et mandarine</dd></div>
+<div><dt>Format</dt><dd>Vertical, 1080&nbsp;×&nbsp;1920, 15,7&nbsp;secondes</dd></div>
+<div><dt>Outils</dt><dd>Blender 4.5, moteur de rendu Cycles</dd></div>
+</dl>
+
+<section class="cadre film">
+<div class="sommaire">
+<div class="pile">
+<h2>Quatre étapes, 376&nbsp;images</h2>
+<p>Le film dure 15,7&nbsp;secondes, à 24&nbsp;images par seconde. Choisissez une étape pour y aller directement.</p>
+</div>
+<ol class="plans">
+<li><button type="button" data-plan="0"><img src="img/pub-jus-plan-1.jpg" width="432" height="768" loading="lazy" alt=""><span class="mots"><time>0,0&nbsp;s</time><b>L’étiquette</b>La caméra tourne tout près du verre, couvert de gouttes.</span></button></li>
+<li><button type="button" data-plan="3.3"><img src="img/pub-jus-plan-2.jpg" width="432" height="768" loading="lazy" alt=""><span class="mots"><time>3,3&nbsp;s</time><b>Les glaçons</b>La bouteille flotte et se penche au milieu des glaçons.</span></button></li>
+<li><button type="button" data-plan="8.3"><img src="img/pub-jus-plan-3.jpg" width="432" height="768" loading="lazy" alt=""><span class="mots"><time>8,3&nbsp;s</time><b>Les mangues</b>Les fruits et les feuilles remplacent la glace.</span></button></li>
+<li><button type="button" data-plan="11.63"><img src="img/pub-jus-plan-4.jpg" width="432" height="768" loading="lazy" alt=""><span class="mots"><time>11,6&nbsp;s</time><b>La pose</b>La bouteille, de nouveau seule, se retrouve posée au sol.</span></button></li>
+</ol>
+</div>
+<figure>
+<video data-film controls muted loop playsinline preload="none" width="720" height="1280" poster="img/pub-jus-poster.jpg" data-src="video/pub-jus.mp4" aria-label="Film publicitaire vertical&nbsp;: une bouteille de jus Jireh en gros plan, puis en lévitation parmi des glaçons, des mangues et des feuilles, enfin posée sur un sol jaune"></video>
+<figcaption class="legende">Film sans son. Le numéro de téléphone imprimé sur l’étiquette est effacé.</figcaption>
+</figure>
+</section>
+
+<section class="cadre avant">
+<div class="deux">
+<h2>Le plateau de tournage</h2>
+<div class="texte"><p>Voici la même scène vue de l’extérieur. Les mouvements viennent du fichier Blender, relevés image par image. Le film avance en même temps, à la même image. Faites glisser la vue 3D pour tourner autour du plateau et comprendre chaque effet.</p></div>
+</div>
+</section>
+
+<div class="plateau">
+<div class="studio">
+<div class="scene" data-scene="pub-jus-plateau" data-affiche="img/pub-jus-plateau.jpg" role="img" aria-label="Le plateau de tournage en 3D&nbsp;: la bouteille au centre, une caméra et son cône de vue, un grand fond jaune courbé qui sert de sol et de mur, les glaçons ou les fruits en orbite."></div>
+<video class="moniteur" controls muted loop playsinline preload="none" width="720" height="1280" poster="img/pub-jus-plan-2.jpg" data-src="video/pub-jus.mp4" aria-label="Le film, calé sur la même image que le plateau"></video>
+<ol class="recits" data-recits>
+<li data-de="1"><h3>Gros plan</h3><p>La bouteille est posée au sol. La caméra&nbsp;1 tourne de 163° autour d’elle, à moins de 2&nbsp;m, et vise l’étiquette.</p></li>
+<li data-de="80" hidden><h3>Glaçons</h3><p>On passe à la caméra&nbsp;2. Au même instant, le sol descend de 1,97&nbsp;m d’un coup. La bouteille n’a pas bougé, mais elle semble flotter. Quatorze glaçons font un tour complet.</p></li>
+<li data-de="187" hidden><h3>Échange</h3><p>La bouteille tourne presque d’un tour en une seconde. Ce geste rapide couvre l’échange&nbsp;: les glaçons rétrécissent, puis les fruits grandissent à leur place.</p></li>
+<li data-de="210" hidden><h3>Mangues</h3><p>Les feuilles font presque un tour, les mangues moins d’un demi-tour. Cette différence de vitesse donne de la profondeur. La bouteille reste penchée à&nbsp;38°.</p></li>
+<li data-de="258" hidden><h3>Rideau</h3><p>Une mangue passe à moins d’un mètre de l’objectif et bouche l’image. Derrière elle, les fruits disparaissent et la bouteille se redresse.</p></li>
+<li data-de="280" hidden><h3>Le sol monte</h3><p>La bouteille ne descend que de 0,36&nbsp;m. C’est surtout le sol qui monte vers elle, de 1,97&nbsp;m, jusqu’à la toucher. La caméra s’élève pour finir en plongée.</p></li>
+</ol>
+<div class="montage" data-montage></div>
+<div class="reglages" data-reglages="pub-jus-plateau"></div>
+<p class="legende">Les positions, les caméras et les lampes sont celles du fichier. Les formes et l’éclairage de la vue 3D sont simplifiés et refaits en code. Tout est à l’échelle du fichier, où la bouteille mesure 2,25&nbsp;m. <span class="boucler">Choisissez un moment pour le voir en boucle.</span></p>
+</div>
+</div>
+
+<section class="bloc cadre">
+<div class="deux">
+<h2>De la vraie bouteille à l’image</h2>
+<div class="texte">
+<p>Le verre de la vraie bouteille porte une bande granuleuse sous le col. Le modèle 3D reprend cette bande en relief&nbsp;: un motif irrégulier pousse la surface vers l’extérieur ou vers l’intérieur.</p>
+<p>Les 1&nbsp;456&nbsp;gouttes ne sont pas posées à la main. Un petit programme visuel de Blender, les nœuds de géométrie, les sème au hasard sur le verre et tire leur taille au sort.</p>
+</div>
+</div>
+<div class="trio">
+<figure><img src="img/pub-jus-photo.jpg" width="640" height="1000" loading="lazy" alt="Photo de la vraie bouteille de jus Jireh à la mangue, posée sur une table grise"><figcaption>Une photo de la vraie bouteille, avec l’étiquette de la version mangue.</figcaption></figure>
+<figure><img src="img/pub-jus-argile.jpg" width="640" height="1000" loading="lazy" alt="La bouteille du fichier Blender en gris uni&nbsp;: volumes, bande granuleuse et gouttes en relief"><figcaption>Le modèle 3D à l’image&nbsp;300, sans matières ni lampes.</figcaption></figure>
+<figure><img src="img/pub-jus-rendu.jpg" width="640" height="1000" loading="lazy" alt="La même vue dans le film&nbsp;: verre, jus ambré, étiquette et gouttes brillantes sur fond jaune"><figcaption>La même image dans le film.</figcaption></figure>
+</div>
+</section>
+
+<section class="sombre">
+<div class="cadre bloc">
+<div class="deux">
+<h2>Six lampes, une par une</h2>
+<div class="texte"><p>Le décor n’a pas d’autre lumière que ces six lampes. Pour montrer leur rôle, l’image&nbsp;90 est recalculée ici avec une seule lampe allumée à la fois. Le contour brillant du verre vient de l’arrière. La lueur derrière la bouteille vient d’une lampe placée dans son dos, face à la caméra.</p></div>
+</div>
+<div class="rampe">
+<figure><img src="img/pub-jus-lampe-fond.jpg" width="432" height="768" loading="lazy" alt="Bouteille sombre en silhouette devant un mur jaune très éclairé"><figcaption><b>Fond, 400&nbsp;W</b>Éclaire le mur, derrière la bouteille.</figcaption></figure>
+<figure><img src="img/pub-jus-lampe-plafond.jpg" width="432" height="768" loading="lazy" alt="Éclairage égal et doux venu du haut"><figcaption><b>Plafond, 50&nbsp;W</b>Donne la clarté générale.</figcaption></figure>
+<figure><img src="img/pub-jus-lampe-gauche.jpg" width="432" height="768" loading="lazy" alt="Grand reflet blanc sur le côté gauche de la bouteille"><figcaption><b>Gauche, 50&nbsp;W</b>Pose le grand reflet blanc.</figcaption></figure>
+<figure><img src="img/pub-jus-lampe-droite.jpg" width="432" height="768" loading="lazy" alt="Reflet étroit et faible sur le côté droit"><figcaption><b>Droite, 4&nbsp;W</b>Ajoute un reflet plus fin.</figcaption></figure>
+<figure><img src="img/pub-jus-lampe-arriere.jpg" width="432" height="768" loading="lazy" alt="Contour lumineux de la bouteille et des glaçons sur fond noir"><figcaption><b>Arrière, 15&nbsp;W</b>Dessine le contour et la glace.</figcaption></figure>
+<figure><img src="img/pub-jus-lampe-camera.jpg" width="432" height="768" loading="lazy" alt="Image presque noire, avec quelques points brillants"><figcaption><b>Caméra, 25&nbsp;W</b>Ne pose que quelques points brillants.</figcaption></figure>
+<figure><img src="img/pub-jus-lampe-toutes.jpg" width="432" height="768" loading="lazy" alt="L’image complète, avec les six lampes"><figcaption><b>Les six ensemble</b>L’image complète.</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="bloc cadre">
+<div class="deux">
+<h2>Réglages et emprunts</h2>
+<div class="texte">
+<p>L’indice de réfraction dit à quel point une matière dévie la lumière. Celui du verre est réglé à 2,15 dans le fichier, contre environ 1,5 pour un verre courant. Ses reflets sont donc plus forts qu’en vrai. L’eau et la glace ont leurs vraies valeurs, 1,333 et&nbsp;1,31.</p>
+<p>Tous les objets n’ont pas été modélisés pour ce film. Les glaçons et les mangues viennent de BlenderKit, les feuilles de Fab. Ce sont deux bibliothèques d’objets 3D.</p>
+</div>
+</div>
+</section>
+
+<figure class="cadre fixe">
+<img src="img/pub-jus-image-fixe.jpg" width="1920" height="1080" loading="lazy" alt="Image fixe au format large&nbsp;: la bouteille penchée entre des glaçons, des mangues et des feuilles, sur fond jaune">
+<figcaption class="legende">Image fixe tirée d’une variante de la scène, au format large. Les glaçons et les fruits y sont ensemble.</figcaption>
+</figure>
+
+<a class="cadre suite" href="#mclaren" style="margin-top:clamp(48px,5.6vw,80px)"><span>Projet suivant</span><strong>McLaren en images de synthèse</strong></a>
+</article>
+
+<article class="vue" data-vue="mclaren" data-titre="McLaren sous Blender">
+<style>
+[data-vue="mclaren"] .film video{width:100%;height:auto;aspect-ratio:16/9;background:#141614}
+[data-vue="mclaren"] .film .cadre{padding-block:clamp(20px,3.33vw,48px) 0}
+[data-vue="mclaren"] .film .legende{padding-block:12px 20px}
+[data-vue="mclaren"] .tournage{--plateau:#dad6c9;--p-encre2:#474b44;margin-top:0}
+[data-vue="mclaren"] .duo{display:grid;grid-template:"scene ecran" auto "scene infos" 1fr "barre barre" auto/minmax(0,8fr) minmax(0,5fr);gap:0 40px}
+[data-vue="mclaren"] .duo .ecran{grid-area:ecran;padding-top:clamp(24px,2.8vw,40px)}
+[data-vue="mclaren"] .duo .infos{grid-area:infos}
+[data-vue="mclaren"] .duo .reglages{grid-area:barre}
+[data-vue="mclaren"] .duo .scene{grid-area:scene;height:clamp(440px,64vh,620px);margin-left:calc(-1*var(--marge));width:calc(100% + var(--marge))}
+[data-vue="mclaren"] .ecran video{width:100%;height:auto;aspect-ratio:16/9;background:#141614;cursor:pointer}
+[data-vue="mclaren"] .mesures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;padding-top:16px}
+[data-vue="mclaren"] .mesures dt{font-size:15px;color:var(--p-encre2)}
+[data-vue="mclaren"] .mesures dd{font:500 20px/1.3 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+[data-vue="mclaren"] .cle{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--p-encre2);padding-block:12px 0}
+[data-vue="mclaren"] .cle li{display:flex;align-items:center;gap:8px}
+[data-vue="mclaren"] .cle svg{width:26px;height:14px;flex:none}
+[data-vue="mclaren"] .etiq.cam{color:#8a2c06;font-weight:600}
+[data-vue="mclaren"] .cache{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--plateau) 82%,transparent)}
+[data-vue="mclaren"] .cache:nth-child(1){border-top:1px solid var(--p-encre)}
+[data-vue="mclaren"] .cache:nth-child(2){border-bottom:1px solid var(--p-encre)}
+[data-vue="mclaren"] .tournage .lecture{position:static;flex:none;align-self:flex-start;margin-top:22px}
+[data-vue="mclaren"] .tournage .temps{flex:1 1 calc(100% - 100px);gap:0}
+[data-vue="mclaren"] .tournage .temps>span{line-height:22px}
+[data-vue="mclaren"] .tournage .temps input[type=range]{width:100%}
+[data-vue="mclaren"] .cles{position:relative;height:12px;margin-top:-6px}
+[data-vue="mclaren"] .cles i{position:absolute;top:0;width:2px;height:10px;margin-left:-1px;background:#d9480f}
+[data-vue="mclaren"] .compare .images{position:relative;overflow:hidden;aspect-ratio:16/9;background:var(--fond2);--x:50%}
+[data-vue="mclaren"] .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+[data-vue="mclaren"] .compare [data-avant]{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+[data-vue="mclaren"] .compare .fente{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(23,27,24,.35);pointer-events:none}
+[data-vue="mclaren"] .compare .fente svg{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;background:#fff;border:1px solid rgba(23,27,24,.5);border-radius:4px;stroke:#171b18;fill:none;stroke-width:1.75}
+[data-vue="mclaren"] .compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+[data-vue="mclaren"] .compare .images:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:3px}
+[data-vue="mclaren"] .compare .bas{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 40px;align-items:start;padding-top:16px}
+[data-vue="mclaren"] .compare .segment button{background:none;border-color:var(--encre3);color:var(--encre)}
+[data-vue="mclaren"] .compare .segment button[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:var(--fond)}
+[data-vue="mclaren"] .compare .legende{padding-top:0}
+[data-vue="mclaren"] .origine{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:start}
+[data-vue="mclaren"] .origine td{color:var(--encre2)}
+[data-vue="mclaren"] .origine th{width:248px}
+/* Sans WebGL, l'affiche remplace la scène : les mesures en direct et la phrase sur le curseur n'ont plus d'objet. */
+.sans-webgl [data-vue="mclaren"] :is(.mesures,.direct){display:none}
+@media (max-width:900px){
+  [data-vue="mclaren"] .origine{grid-template-columns:minmax(0,1fr)}
+  [data-vue="mclaren"] .duo{grid-template:"scene" "ecran" "barre" "infos"/minmax(0,1fr)}
+  [data-vue="mclaren"] .duo .ecran{padding-top:0}
+  [data-vue="mclaren"] .duo .reglages{border-top:0;padding-bottom:0}
+  [data-vue="mclaren"] .duo .infos{padding-bottom:16px}
+  [data-vue="mclaren"] .duo .scene{margin-right:calc(-1*var(--marge));width:auto;height:clamp(300px,44vh,460px)}
+  [data-vue="mclaren"] .film .cadre{padding-inline:0;padding-top:0}
+  [data-vue="mclaren"] .film .legende{padding-inline:var(--marge)}
+  [data-vue="mclaren"] .compare .bas{grid-template-columns:minmax(0,1fr)}
+  [data-vue="mclaren"] .mesures{grid-template-columns:repeat(4,auto);gap:8px 16px;justify-content:space-between}
+  [data-vue="mclaren"] .mesures dd{font-size:17px}
+}
+@media (max-width:600px){
+  [data-vue="mclaren"] .mesures{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-vue="mclaren"] .tournage .temps{width:auto}
+  [data-vue="mclaren"] .tournage .segment button{padding-inline:8px;font-size:14px}
+  [data-vue="mclaren"] .origine tr{display:grid;padding-block:10px;border-bottom:1px solid var(--filet)}
+  [data-vue="mclaren"] .origine th,[data-vue="mclaren"] .origine td{border:0;padding:0;width:auto}
+}
+@media (max-width:380px){[data-vue="mclaren"] .tournage .segment button{padding-inline:3px}}
+</style>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Une McLaren de course filmée dans&nbsp;Blender</h1>
+<p class="chapeau">Un film de 15&nbsp;secondes en images de synthèse. La voiture roule sur une route bosselée, traverse un tunnel et en ressort dans une grande boucle. J’ai réglé l’animation, la caméra et la lumière&nbsp;; la voiture vient d’une bibliothèque de modèles.</p></header>
+<dl class="cadre fiche">
+<div><dt>Date</dt><dd>Janvier 2026</dd></div>
+<div><dt>Cadre</dt><dd>Rendu personnel, sans lien avec le constructeur</dd></div>
+<div><dt>Images</dt><dd>900&nbsp;images calculées en 1920&nbsp;×&nbsp;1080, à 60&nbsp;par seconde</dd></div>
+<div><dt>Outils</dt><dd>Blender 4.5, moteur Cycles, extension Rigacar</dd></div>
+</dl>
+
+<figure class="plateau plateau--nuit film"><div class="cadre">
+<video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/mclaren-film.jpg" data-src="video/mclaren-film.mp4" aria-label="Le film&nbsp;: une McLaren de course blanche roule sur une route entre des touffes d’herbe, traverse un tunnel blanc à poutres ouvertes, puis tourne dans une grande boucle"></video>
+<figcaption class="legende">Le film complet, sans son, réduit ici à 1280&nbsp;×&nbsp;720. Après le tunnel, le décor s’arrête au bord de la route et certains plans montrent le vide.</figcaption>
+</div></figure>
+
+<section class="bloc cadre"><div class="deux">
+<h2>Le plateau de tournage</h2>
+<div class="texte"><p>Une scène de synthèse se tourne comme un film&nbsp;: un décor, une voiture, une caméra qui se déplace. Voici le plateau vu de l’extérieur, avec l’image que la caméra enregistre au même instant.</p>
+<p class="direct">Le curseur commande les deux. Faites glisser la scène pour tourner autour. La vue «&nbsp;Par la caméra&nbsp;» montre le plateau avec le cadrage du film.</p></div>
+</div></section>
+
+<figure class="plateau tournage"><div class="cadre">
+<div class="duo">
+<div class="scene" data-scene="mclaren-plateau" data-affiche="img/mclaren-plateau.jpg" role="img" aria-label="Le plateau vu de l’extérieur&nbsp;: une route sinueuse entre des panneaux blancs, un tunnel droit à deux galeries, puis une grande boucle. Une petite voiture blanche suit la route. Une caméra orange se déplace près d’elle et la vise toujours."></div>
+<div class="ecran">
+<video data-film controls muted loop playsinline preload="none" width="1280" height="720" poster="img/mclaren-film.jpg" data-src="video/mclaren-film.mp4" aria-label="L’image du film au même instant"></video>
+</div>
+<div class="reglages" data-reglages="mclaren-plateau"></div>
+<div class="infos">
+<dl class="mesures" aria-label="Mesures à cet instant">
+<div><dt>Temps</dt><dd data-dit="temps">0,00&nbsp;s</dd></div>
+<div><dt>Vitesse de la voiture</dt><dd data-dit="vitesse">0&nbsp;km/h</dd></div>
+<div><dt>Distance de la caméra</dt><dd data-dit="distance">5,6&nbsp;m</dd></div>
+<div><dt>Hauteur de la caméra</dt><dd data-dit="hauteur">1,3&nbsp;m</dd></div>
+</dl>
+<ul class="cle">
+<li><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h26" stroke="#3d4142" stroke-width="10"/><path d="M0 7h26" stroke="#5cb8ee" stroke-width="3"/></svg>trajet de la voiture</li>
+<li><svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7h26" stroke="#d9480f" stroke-width="2.5"/></svg>trajet de la caméra</li>
+<li><svg viewBox="0 0 26 14" aria-hidden="true"><circle cx="13" cy="7" r="5" fill="#d9480f"/></svg>position posée à la main</li>
+</ul>
+</div>
+</div>
+<figcaption class="legende">Les mouvements de la voiture, des roues et de la caméra sont relevés dans mon fichier Blender à chacune des 900&nbsp;images. Le décor et la voiture sont redessinés en formes simples, aux cotes du fichier.<span class="direct"> Le mur placé devant la voiture devient transparent. Sous le curseur, chaque trait orange marque une position de caméra posée à la main.</span></figcaption>
+</div></figure>
+
+<section class="bloc cadre"><div class="tiers">
+<div class="point"><h3>La voiture suit une courbe</h3><p>La trajectoire est une courbe de 280&nbsp;m définie par 14&nbsp;points. Deux réglages suffisent à l’animer&nbsp;: au début du film, la voiture est à 0&nbsp;% du parcours, à la fin, à 100&nbsp;%. Blender accélère et freine entre les deux, avec une pointe à 101&nbsp;km/h.</p></div>
+<div class="point"><h3>Chaque roue cherche le sol</h3><p>L’extension Rigacar ajoute à la voiture un squelette, c’est-à-dire des pièces articulées invisibles. Sous chaque roue, un capteur virtuel relève la hauteur de la route. La carrosserie monte, descend et s’incline avec les bosses, un peu comme sur une suspension.</p></div>
+<div class="point"><h3>La caméra vise toute seule</h3><p>Sa position est posée à la main à 21&nbsp;instants du film. Entre ces instants, Blender calcule le chemin. Une règle l’oblige à toujours viser la carrosserie. Elle passe de 3,4 à 13,8&nbsp;m de la voiture et monte jusqu’à 8&nbsp;m.</p></div>
+</div></section>
+
+<section class="bloc cadre">
+<div class="deux" style="margin-bottom:32px"><h2>La même image, trois fois</h2>
+<div class="texte"><p>L’image&nbsp;391, sous les poutres du tunnel. Faites glisser la séparation pour comparer l’image finale, à droite, avec les volumes seuls ou avec la première version du film.</p></div></div>
+<figure class="compare" data-compare>
+<div class="images">
+<img src="img/mclaren-image-finale.jpg" width="1280" height="720" loading="lazy" alt="Image finale&nbsp;: la voiture blanche dans le tunnel, lumière claire, ombres douces des poutres sur le mur et la route">
+<img data-avant src="img/mclaren-image-volumes.jpg" width="1280" height="720" loading="lazy" alt="La même image sans matières ni éclairage&nbsp;: volumes gris et lignes du maillage">
+<span class="fente"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M17 15l-7 7 7 7M27 15l7 7-7 7"/></svg></span>
+<input type="range" min="0" max="100" value="52" aria-label="Position de la séparation entre les deux images">
+</div>
+<div class="bas">
+<div class="segment" role="group" aria-label="Image de gauche"><button type="button" aria-pressed="true" data-nom="volumes" data-choix="img/mclaren-image-volumes.jpg" data-alt="La même image sans matières ni éclairage&nbsp;: volumes gris et lignes du maillage">Volumes seuls</button><button type="button" aria-pressed="false" data-nom="v1" data-choix="img/mclaren-image-v1.jpg" data-alt="La même image dans la première version&nbsp;: fond gris foncé, ombres noires et nettes">Première version</button></div>
+<div aria-live="polite">
+<p class="legende" data-note="volumes">À gauche, la scène sans matières ni lumière. Les lignes dessinent les facettes de la carrosserie, avant lissage.</p>
+<p class="legende" data-note="v1" hidden>À gauche, la version du 10&nbsp;janvier&nbsp;: fond gris uni, ombres presque noires. Celle du lendemain est éclairée par un ciel calculé, avec un soleil à 15° au-dessus de l’horizon. Les ombres s’éclaircissent et la carrosserie a quelque chose à refléter.</p>
+</div>
+</div>
+</figure>
+</section>
+
+<section class="bloc cadre"><div class="origine">
+<div class="pile"><h2>D’où vient chaque élément</h2>
+<p>Je n’ai pas modélisé la voiture. Elle vient de BlenderKit, une bibliothèque de modèles pour Blender, comme la route et l’herbe. Mon travail porte sur le tunnel, l’assemblage du décor, l’animation, la caméra, la lumière et le rendu.</p>
+<p class="legende" style="padding-top:0">Les modèles de la bibliothèque sont sous licence «&nbsp;royalty free&nbsp;». Cette page n’en redistribue aucun.</p></div>
+<table>
+<caption class="invisible">Origine de chaque élément du film</caption>
+<tbody>
+<tr><th scope="row">Carrosserie et roues</th><td>BlenderKit, modèle publié sous le titre «&nbsp;Mclaren P1&nbsp;-&nbsp;car010&nbsp;»</td></tr>
+<tr><th scope="row">Route, lampadaires, glissières</th><td>BlenderKit, «&nbsp;Flyover Highway&nbsp;», tronçons assemblés et courbés pour le parcours</td></tr>
+<tr><th scope="row">Herbe</th><td>BlenderKit, «&nbsp;Grass Generic Small&nbsp;», semée par son module de dispersion</td></tr>
+<tr><th scope="row">Asphalte, béton, brique</th><td>Matières de BlenderKit</td></tr>
+<tr><th scope="row">Squelette et rotation des roues</th><td>Extension Rigacar</td></tr>
+<tr><th scope="row">Tunnel et panneaux blancs</th><td>Modélisés pour ce film à partir de blocs simples</td></tr>
+<tr><th scope="row">Trajectoire, caméra, lumière, rendu</th><td>Réglés pour ce film. Cycles calcule jusqu’à 256&nbsp;trajets de lumière par pixel, puis un filtre retire le bruit</td></tr>
+</tbody></table>
+</div></section>
 <a class="cadre suite" href="#prevision-lstm"><span>Projet suivant</span><strong>Prévision boursière par LSTM</strong></a>
 </article>
 
@@ -1675,9 +2435,12 @@
 <script src="js/scenes/bras-6-axes.js"></script>
 <script src="js/scenes/automate-ascenseur.js"></script>
 <script src="js/scenes/suiveur-de-mur.js"></script>
+<script src="js/scenes/robot-telecommande.js"></script>
 <script src="js/scenes/coffre-fort.js"></script>
 <script src="js/scenes/application-android.js"></script>
 <script src="js/scenes/codes-mrz.js"></script>
+<script src="js/scenes/pub-jus.js"></script>
+<script src="js/scenes/mclaren.js"></script>
 <script src="js/scenes/prevision-lstm.js"></script>
 <script src="js/site.js"></script>
 </body>

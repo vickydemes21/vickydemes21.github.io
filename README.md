@@ -12,9 +12,12 @@ Ingénierie robotique : bras manipulateurs, apprentissage par renforcement, syst
 - Bras à six axes imprimé en 3D
 - Ascenseur commandé par un automate Schneider Electric, en Ladder
 - Robot suiveur de mur
+- Robot télécommandé depuis Android, avec retour caméra
 - Coffre-fort à badge et mot de passe
 - Application Android
 - Générateur de codes MRZ pour des cartes professionnelles
+- Publicité 3D pour un jus de mangue, sous Blender
+- McLaren en images de synthèse, sous Blender
 - Prévision de cours boursiers par LSTM
 
 ## Technique

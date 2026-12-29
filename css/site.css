@@ -40,7 +40,8 @@ sup,sub{line-height:0}
 .entete{position:sticky;top:0;z-index:10;background:var(--fond);border-bottom:1px solid var(--filet)}
 .entete .cadre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 32px;padding-block:16px}
 .entete a{text-decoration:none}
-.nom{font-weight:600;font-size:18px;padding-block:8px}
+.nom{display:inline-flex;align-items:center;gap:14px;font-weight:600;font-size:18px;padding-block:8px}
+.logo{flex:none;margin-block:-1px}
 .menu{display:flex;gap:28px;margin-inline:-4px}
 .menu a{padding:8px 4px}
 .menu a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--accent)}
@@ -51,7 +52,7 @@ sup,sub{line-height:0}
 .tete{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:end;padding-block:clamp(40px,5vw,72px) clamp(32px,3.4vw,48px)}
 .tete h1{grid-column:1}
 .chapeau{font-size:clamp(18px,1.4vw,20px);line-height:1.5;color:var(--encre2);max-width:36rem}
-.retour{grid-column:1/-1;justify-self:start;font-size:15px;color:var(--encre2);text-decoration:none;padding-block:8px;margin-bottom:-16px}
+.retour{grid-column:1/-1;justify-self:start;font-size:15px;color:var(--encre2);text-decoration:none;padding-block:11px;margin-block:-3px -19px}
 .fiche{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;position:relative;padding-block:16px 40px}
 .fiche dt{font-size:15px;color:var(--encre3)}
 .fiche dd{font-size:17px;font-weight:500;line-height:1.4}

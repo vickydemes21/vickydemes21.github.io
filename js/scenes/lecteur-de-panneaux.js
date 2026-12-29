@@ -290,7 +290,7 @@
       },
       /* Les rendus vers la caméra du véhicule utilisent d'autres shaders : ils se compilent aussi en arrière-plan. */
       precompiler() { const r = a.rendu; r.setRenderTarget(brut); const p = r.compileAsync(a.scene, oeil); r.setRenderTarget(capt); const q = r.compileAsync(sq, camQ); r.setRenderTarget(null); return Promise.all([p, q]); },
-      detruire() { clearTimeout(fin); brut.dispose(); capt.dispose(); cap.dispose(); courbe.detruire && courbe.detruire(); delete plateau.dataset.lumiere; },
+      detruire(attente) { const f = () => { brut.dispose(); capt.dispose(); cap.dispose(); }; attente ? attente.then(f) : f(); clearTimeout(fin); courbe.detruire && courbe.detruire(); delete plateau.dataset.lumiere; },
       e, sLigne, passages, journal, panneaux, eclairer, coup, bilan, banc, L: ch.L
     };
     conduire(0); eclairer('jour'); if (a.hote.clientWidth < 640) allerVue('poursuite', true); return api;

@@ -199,7 +199,7 @@
     });
 
     a.detruire = () => {
-      a.montrer(false); obs.disconnect(); nettoyer.forEach((f) => f()); if (api.detruire) api.detruire();
+      a.montrer(false); obs.disconnect(); nettoyer.forEach((f) => f()); if (api.detruire) api.detruire(compile);
       const liberer = () => {
       scene.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach((m) => { for (const k in m) if (m[k] && m[k].isTexture) m[k].dispose(); m.dispose(); }); });
       textures.forEach((t) => t.dispose()); env.dispose(); rendu.dispose(); rendu.forceContextLoss(); };
