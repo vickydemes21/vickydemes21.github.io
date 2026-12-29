@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vicky Demesnad Babala</title>
+<meta name="description" content="Ingénierie robotique : bras manipulateurs, apprentissage par renforcement, systèmes embarqués. Huit projets expliqués en 3D.">
+<meta name="author" content="Vicky Demesnad Babala">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 27h12M12 27V17l8-9 6 5' fill='none' stroke='%23171b18' stroke-width='3.5'/%3E%3Ccircle cx='12' cy='17' r='3.5' fill='%23b5460b'/%3E%3Ccircle cx='20' cy='8' r='3.5' fill='%23b5460b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="saut" href="#contenu" onclick="event.preventDefault();document.querySelector('.vue:not([hidden]) h1').tabIndex=-1;document.querySelector('.vue:not([hidden]) h1').focus()">Aller au contenu</a>
+<header class="entete"><div class="cadre">
+<a class="nom" href="#accueil">Vicky Demesnad Babala</a>
+<nav class="menu" aria-label="Principal"><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="contenu">
+<div class="vue" data-vue="accueil" id="accueil">
+<style>
+[data-vue="accueil"] .ouverture{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:32px 40px;padding-block:48px 40px;align-items:stretch}
+[data-vue="accueil"] .ouverture .gauche{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+[data-vue="accueil"] .ouverture h1{font-size:clamp(38px,3.9vw,58px);text-wrap:pretty}
+[data-vue="accueil"] .ouverture h1+p{margin-top:20px}
+[data-vue="accueil"] .liste{border-top:1px solid var(--encre)}
+[data-vue="accueil"] .liste a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:11px 8px;border-bottom:1px solid var(--filet);text-decoration:none;transition:background-color 160ms var(--courbe)}
+[data-vue="accueil"] .liste a:hover{background:var(--fond2);color:var(--encre)}
+[data-vue="accueil"] .liste b{font-weight:500;font-size:20px;line-height:1.35}
+[data-vue="accueil"] .liste span{font-size:15px;color:var(--encre3);text-align:right}
+[data-vue="accueil"] .bras{display:flex;flex-direction:column;gap:12px}
+[data-vue="accueil"] .bras .scene{height:auto;aspect-ratio:760/700;overflow:visible;cursor:default}
+[data-vue="accueil"] .bras .reglages{display:none}
+[data-vue="accueil"] .bras .lecture{top:auto;bottom:0;right:0;border-color:transparent;background:none;color:var(--encre3)}
+[data-vue="accueil"] .axes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;border-top:1px solid var(--filet);padding-top:12px;font:14px/1.5 var(--mono);font-variant-numeric:tabular-nums}
+[data-vue="accueil"] .axes dt{color:var(--encre3)}
+[data-vue="accueil"] .projets{padding-block:clamp(48px,5.6vw,80px)}
+[data-vue="accueil"] .projets>h2,[data-vue="accueil"] .parcours h2{margin-bottom:32px}
+[data-vue="accueil"] .projets>h2{margin-bottom:8px}
+[data-vue="accueil"] .note{color:var(--encre2);max-width:44rem;margin-bottom:32px}
+[data-vue="accueil"] .mur{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 32px}
+[data-vue="accueil"] .tuile{grid-column:span 6;display:block;text-decoration:none}
+[data-vue="accueil"] .tuile.pleine{grid-column:1/-1}[data-vue="accueil"] .tuile.g7{grid-column:span 7}[data-vue="accueil"] .tuile.g5{grid-column:span 5}[data-vue="accueil"] .tuile.g4{grid-column:span 4}
+[data-vue="accueil"] .tuile img{width:100%;height:clamp(260px,29vw,420px);object-fit:cover;background:var(--fond2)}
+[data-vue="accueil"] .tuile.pleine img{height:clamp(300px,40vw,580px)}[data-vue="accueil"] .tuile.g4 img{height:clamp(240px,24vw,340px)}
+[data-vue="accueil"] .tuile h3{font-size:clamp(20px,1.7vw,24px);font-weight:500;line-height:1.25;letter-spacing:-.01em;padding-top:14px;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color 160ms var(--courbe)}
+[data-vue="accueil"] .tuile p{color:var(--encre2);font-size:16px;line-height:1.45;max-width:36rem;padding-top:2px}
+[data-vue="accueil"] .tuile:hover{color:var(--encre)}[data-vue="accueil"] .tuile:hover h3{text-decoration-color:var(--accent)}
+[data-vue="accueil"] .dates{border-top:1px solid var(--encre)}
+[data-vue="accueil"] .dates>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding-block:20px;border-bottom:1px solid var(--filet)}
+[data-vue="accueil"] .dates dt{color:var(--encre3)}
+[data-vue="accueil"] .dates h3{font-size:20px}
+[data-vue="accueil"] .dates p{color:var(--encre2);max-width:44rem}
+[data-vue="accueil"] .outils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+[data-vue="accueil"] .outils h3{font-size:17px;border-top:1px solid var(--encre);padding-top:12px;margin-bottom:8px}
+[data-vue="accueil"] .outils li{color:var(--encre2);line-height:1.7}
+@media (max-width:900px){[data-vue="accueil"] .mur{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .tuile,[data-vue="accueil"] .tuile.g7,[data-vue="accueil"] .tuile.g5,[data-vue="accueil"] .tuile.g4{grid-column:1/-1}[data-vue="accueil"] .tuile img,[data-vue="accueil"] .tuile.g4 img{height:clamp(220px,56vw,420px)}[data-vue="accueil"] .outils{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){[data-vue="accueil"] .dates>div{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .mur{gap:36px}}
+@media (max-width:900px){[data-vue="accueil"] .ouverture{grid-template-columns:minmax(0,1fr);padding-top:36px}[data-vue="accueil"] .ouverture .gauche{display:contents}[data-vue="accueil"] .bras{order:1}[data-vue="accueil"] .liste{order:2;margin-top:8px}}
+.sans-webgl [data-vue="accueil"] .axes{visibility:hidden}
+</style>
+<section class="cadre ouverture" data-zone-bras>
+<div class="gauche"><div><h1>Je construis des robots et j’en entraîne en&nbsp;simulation</h1>
+<p class="chapeau">Diplôme d’ingénieur en robotique 2026, Université Euromed de Fès. Bras manipulateurs, apprentissage par renforcement, systèmes embarqués. Disponible en CDI, en CDD ou en mission.</p></div>
+<ul class="liste">
+<li><a href="#nova-05" data-vise><b>NOVA_05, bras sous-marin</b><span>SAC, Isaac Sim</span></a></li>
+<li><a href="#drone" data-vise><b>Navigation de drone</b><span>DQN, AirSim</span></a></li>
+<li><a href="#lecteur-de-panneaux" data-vise><b>Véhicule lecteur de panneaux</b><span>Vision, Raspberry Pi</span></a></li>
+<li><a href="#bras-6-axes" data-vise><b>Bras à six axes</b><span>Cinématique, Arduino</span></a></li>
+<li><a href="#suiveur-de-mur" data-vise><b>Robot suiveur de mur</b><span>C++, Arduino</span></a></li>
+<li><a href="#coffre-fort" data-vise><b>Coffre-fort RFID</b><span>C++, Arduino</span></a></li>
+<li><a href="#application-android" data-vise><b>Application Android</b><span>Kotlin, Google Play</span></a></li>
+<li><a href="#prevision-lstm" data-vise><b>Prévision boursière</b><span>LSTM, Keras</span></a></li>
+</ul></div>
+<div class="bras plateau" style="--plateau:var(--fond);background:none"><div class="scene" data-scene="accueil" data-affiche="img/bras-iiwa.jpg" role="img" aria-label="Bras KUKA iiwa à sept axes, vu de profil et boulonné sur son socle. La pince suit le pointeur."></div>
+<dl class="axes" aria-hidden="true"><div><dt>A1</dt><dd data-axe>0°</dd></div><div><dt>A2</dt><dd data-axe>0°</dd></div><div><dt>A3</dt><dd data-axe>0°</dd></div><div><dt>A4</dt><dd data-axe>0°</dd></div><div><dt>A5</dt><dd data-axe>0°</dd></div><div><dt>A6</dt><dd data-axe>0°</dd></div><div><dt>A7</dt><dd data-axe>0°</dd></div></dl>
+<p class="legende" style="padding:0">KUKA LBR iiwa 7 R800, le bras de NOVA_05. Cotes en mm. Les angles sont calculés en direct par cinématique inverse.</p></div>
+</section>
+<section class="cadre projets bloc" id="projets"><h2>Huit projets, à manipuler en 3D</h2>
+<p class="note">Les scènes sont reconstruites pour ce site d’après mes rapports, mes photos et mes programmes. Chaque légende précise ce qui a été ajouté.</p>
+<div class="mur">
+<a class="tuile pleine" href="#nova-05"><img src="img/vignette-nova-05.jpg" alt="Le bras KUKA iiwa sur son embase au fond de l’eau, face à une bouteille et des obstacles" loading="lazy"><h3>NOVA_05, bras sous-marin</h3><p>Un bras KUKA à sept axes apprend à atteindre un déchet au fond de l’eau en évitant les obstacles. 99&nbsp;% de réussite au pic, en simulation.</p></a>
+<a class="tuile g7" href="#drone"><img src="img/vignette-drone.jpg" alt="Un drone vole entre des piliers gris vers une piste d’atterrissage" loading="lazy"><h3>Navigation autonome d’un drone</h3><p>Un drone simulé apprend à rejoindre sa piste entre 213&nbsp;piliers, sans carte.</p></a>
+<a class="tuile g5" href="#lecteur-de-panneaux"><img src="img/vignette-lecteur-de-panneaux.jpg" alt="Un véhicule miniature à caméra devant un panneau 70, sur une maquette de circuit" loading="lazy"><h3>Véhicule lecteur de panneaux</h3><p>Une voiture miniature lit les panneaux et règle sa vitesse seule.</p></a>
+<a class="tuile g4" href="#bras-6-axes"><img src="img/vignette-bras-6-axes.jpg" alt="Un bras robotique vert et rouge, imprimé en 3D, tient un cube jaune" loading="lazy"><h3>Bras à six axes</h3><p>Imprimé en 3D, piloté par Arduino, mis en équations.</p></a>
+<a class="tuile g4" href="#suiveur-de-mur"><img src="img/vignette-suiveur-de-mur.jpg" alt="Un petit robot à roues jaunes longe un mur" loading="lazy"><h3>Robot suiveur de mur</h3><p>Il longe un mur à l’aide de deux capteurs à ultrasons et esquive les obstacles.</p></a>
+<a class="tuile g4" href="#coffre-fort"><img src="img/vignette-coffre-fort.jpg" alt="Un coffre noir avec écran bleu et clavier" loading="lazy"><h3>Coffre-fort RFID</h3><p>Un badge réveille l’écran, un code ouvre la porte.</p></a>
+<a class="tuile " href="#application-android"><img src="img/vignette-application-android.jpg" alt="Un téléphone dont l’interface se sépare en couches" loading="lazy"><h3>Application Android</h3><p>Conçue en Kotlin, publiée sur Google Play, plusieurs centaines de téléchargements.</p></a>
+<a class="tuile " href="#prevision-lstm"><img src="img/vignette-prevision-lstm.jpg" alt="Une machine imaginaire palpe une courbe de cours boursier découpée en relief" loading="lazy"><h3>Prévision boursière par LSTM</h3><p>Hors robotique&nbsp;: un réseau récurrent face à trois actions plus ou moins agitées.</p></a>
+</div></section>
+<section class="cadre bloc parcours" id="parcours"><h2>Parcours</h2>
+<dl class="dates">
+<div><dt>Février à juin 2026</dt><dd><h3>Novatiel, stage de recherche en apprentissage par renforcement</h3><p>Trajectoires d’un bras robotique pour la collecte de déchets marins. Entraînement massivement parallèle dans NVIDIA Isaac Sim. C’est le projet <a href="#nova-05">NOVA_05</a>.</p></dd></div>
+<div><dt>2021 à 2026</dt><dd><h3>Diplôme d’ingénieur en robotique, Université Euromed de Fès</h3><p>École d’ingénierie digitale et d’intelligence artificielle (EIDIA), classes préparatoires intégrées comprises.</p></dd></div>
+<div><dt>Juillet à septembre 2024</dt><dd><h3>Initial Développement, Gabon, stage en analyse de données</h3><p>Nettoyage d’une base de plus d’un million d’entrées, ramenée à environ 283&nbsp;000 (−73,1&nbsp;%), et générateur de codes MRZ à deux lignes en Python pour des cartes professionnelles d’agents publics.</p></dd></div>
+<div><dt>2025</dt><dd><h3>Certifications</h3><p>MathWorks, Reinforcement Learning Onramp. NASA, Open Science Essentials.</p></dd></div>
+</dl></section>
+<section class="cadre bloc"><h2 style="margin-bottom:32px">Outils que j’utilise</h2>
+<div class="outils">
+<div><h3>Apprentissage</h3><ul><li>Python, PyTorch, Keras</li><li>Stable-Baselines3</li><li>SAC, DQN, LSTM</li><li>Optuna</li></ul></div>
+<div><h3>Simulation</h3><ul><li>NVIDIA Isaac Sim, Isaac Lab</li><li>Gazebo</li><li>AirSim, Unreal Engine</li><li>MATLAB</li></ul></div>
+<div><h3>Robotique</h3><ul><li>ROS 2</li><li>Cinématique directe et inverse</li><li>Navigation et localisation</li><li>Intégration de capteurs</li></ul></div>
+<div><h3>Embarqué et mobile</h3><ul><li>Arduino, C++</li><li>Raspberry Pi</li><li>Vision par ordinateur</li><li>Android, Kotlin, Java</li></ul></div>
+</div></section>
+</div>
+
+<article class="vue" data-vue="nova-05" data-titre="NOVA_05">
+<style>
+[data-vue="nova-05"] p{text-wrap:pretty}
+[data-vue="nova-05"] .fiche{padding-bottom:28px}
+[data-vue="nova-05"] .fond .scene{height:clamp(460px,74vh,820px)}
+[data-vue="nova-05"] .sous{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:0 64px}
+[data-vue="nova-05"] .aide{font-size:15px;line-height:1.5;color:var(--p-encre);padding-bottom:20px}
+[data-vue="nova-05"] .bloc{padding-block:clamp(40px,4.6vw,66px)}
+[data-vue="nova-05"] .etat{padding-block:clamp(28px,3vw,44px) clamp(36px,3.6vw,52px)}
+[data-vue="nova-05"] .etat::before{content:"";position:absolute;inset:0 var(--marge) auto;border-top:1px solid var(--p-filet)}
+[data-vue="nova-05"] .etat-tete{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 64px;align-items:start;margin-bottom:28px}
+[data-vue="nova-05"] .etat-tete p{color:var(--p-encre2);max-width:42rem}
+[data-vue="nova-05"] .vecteur{display:grid;grid-template-columns:3fr 20fr 20fr minmax(114px,1fr) 3fr;gap:0 22px;min-height:206px}
+[data-vue="nova-05"] .gr{display:grid;grid-template-rows:auto 124px auto;align-content:end}
+[data-vue="nova-05"] .gr-nom{font-size:15px;line-height:1.3;padding-bottom:10px;align-self:end}
+[data-vue="nova-05"] .gr-nom span{font-family:var(--mono);font-size:13px;color:var(--p-encre2);margin-left:4px}
+[data-vue="nova-05"] .gr-barres{display:flex;gap:3px;height:124px;border-block:1px solid var(--p-filet);background:linear-gradient(var(--p-filet),var(--p-filet)) 0 50%/100% 1px no-repeat}
+[data-vue="nova-05"] .gr-barres i{flex:1 1 0;max-width:26px;height:50%;background:var(--p-encre2);transform-origin:50% 0;transform:scaleY(0);margin-top:0;position:relative;top:50%;transition:transform 90ms linear}
+[data-vue="nova-05"] .gr-barres{transform:scaleY(-1)}
+[data-vue="nova-05"] :is(.gr--pince,.gr--coude) i{max-width:none}
+[data-vue="nova-05"] .gr--pince i{background:#eaf6f4}
+[data-vue="nova-05"] .gr--coude i{background:#f0a25c}
+[data-vue="nova-05"] .gr-barres i.dir{opacity:.42}
+[data-vue="nova-05"] .gr-barres i:nth-child(4n+5){margin-left:5px}
+[data-vue="nova-05"] .gr-lus{display:flex;gap:3px;padding-top:8px;font:400 13px/1.3 var(--mono);color:var(--p-encre2);font-variant-numeric:tabular-nums}
+[data-vue="nova-05"] .gr-lus span{flex:1 1 0;max-width:26px;text-align:center;white-space:nowrap}
+[data-vue="nova-05"] .gr--pince .gr-lus span,[data-vue="nova-05"] .gr--coude .gr-lus span{max-width:none;text-align:left}
+[data-vue="nova-05"] .gr--manip .gr-lus span{max-width:none;text-align:left}
+
+[data-vue="nova-05"] .sonars{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:24px 56px;align-items:start}
+[data-vue="nova-05"] .sonars p+p{margin-top:16px}
+[data-vue="nova-05"] .sonars .portee{border-top:1px solid var(--encre);padding-top:12px;font-size:16px;color:var(--encre2)}
+[data-vue="nova-05"] .paire{display:grid;grid-template-columns:854fr 981.5fr;gap:0 4px;margin-top:32px}
+[data-vue="nova-05"] .paire img{width:100%;height:auto}
+[data-vue="nova-05"] .paire figcaption{grid-column:1/-1}
+
+[data-vue="nova-05"] .strate{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 64px;align-items:end;padding-block:20px 0}
+[data-vue="nova-05"] .strate h3{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+[data-vue="nova-05"] .strate h3 .mono{font-weight:500;font-size:17px;white-space:nowrap}
+[data-vue="nova-05"] .strate p{color:var(--encre2);max-width:36rem;padding-bottom:4px}
+[data-vue="nova-05"] :is(.strates,.resultats) .tete-s{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 64px;align-items:end}
+[data-vue="nova-05"] .tete-s p{max-width:44rem}
+[data-vue="nova-05"] .strates .tete-s{margin-bottom:12px}
+[data-vue="nova-05"] .strates .legende{margin-left:calc(5/12*(100% - 64px) + 64px)}
+[data-vue="nova-05"] .graphe .axe{stroke:var(--encre)}
+[data-vue="nova-05"] .graphe .pic{stroke:var(--encre3);stroke-dasharray:5 4}
+[data-vue="nova-05"] .graphe .viseur{stroke:var(--encre)}
+[data-vue="nova-05"] .graphe text.fort{fill:var(--encre);font-weight:500}
+[data-vue="nova-05"] .graphe{position:relative}
+[data-vue="nova-05"] .bulle{position:absolute;pointer-events:none;background:var(--encre);color:#fff;font-size:14px;line-height:1.45;padding:8px 12px;border-radius:3px;white-space:nowrap}
+[data-vue="nova-05"] .bulle[hidden]{display:none}
+[data-vue="nova-05"] .bulle span{display:block}
+[data-vue="nova-05"] .bulle b{font-family:var(--mono);font-weight:500}
+[data-vue="nova-05"] .loi{margin-top:32px;padding-top:18px;border-top:1px solid var(--encre);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 64px;align-items:start}
+[data-vue="nova-05"] .loi p{color:var(--encre2);max-width:36rem}
+[data-vue="nova-05"] .loi .equation{color:var(--encre);max-width:none;font:400 clamp(15px,1.45vw,20px)/1.8 var(--mono)}
+[data-vue="nova-05"] .equation span{white-space:nowrap}
+[data-vue="nova-05"] .equation small{display:block;font:400 15px/1.5 var(--texte);color:var(--encre2);margin-top:8px}
+
+[data-vue="nova-05"] .nul .cadre{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 48px}
+[data-vue="nova-05"] .nul .cote-texte{padding-block:clamp(36px,4vw,56px) 28px;align-self:center}
+[data-vue="nova-05"] .nul .cote-texte p{margin-top:16px;color:var(--p-encre2)}
+[data-vue="nova-05"] .nul .scene{height:clamp(480px,68vh,680px);margin-right:calc(-1*var(--marge));width:calc(100% + var(--marge))}
+[data-vue="nova-05"] .nul .bas{grid-column:1/-1}
+[data-vue="nova-05"] .nul-axes{margin-top:28px;display:grid;gap:2px;max-width:26rem}
+[data-vue="nova-05"] .nul-axes li{display:grid;grid-template-columns:2rem 1fr 4rem;gap:10px;align-items:center;font:400 14px/22px var(--mono);font-variant-numeric:tabular-nums}
+[data-vue="nova-05"] .nul-axes b{font-weight:500;text-align:right}
+[data-vue="nova-05"] .nul-axes .piste{position:relative;height:1px;background:var(--p-encre2)}
+[data-vue="nova-05"] .nul-axes .piste::before{content:"";position:absolute;left:50%;top:-3px;height:7px;border-left:1px solid var(--p-encre2)}
+[data-vue="nova-05"] .nul-axes i{position:absolute;top:-6px;width:4px;height:13px;margin-left:-2px;background:var(--p-encre)}
+
+[data-vue="nova-05"] .regle{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 64px;align-items:start}
+[data-vue="nova-05"] .regle h2{margin-bottom:16px}
+[data-vue="nova-05"] .regle .intro{max-width:40rem;margin-bottom:16px}
+[data-vue="nova-05"] :is(.regle,.ferme) :is(td,th){padding-block:9px}
+[data-vue="nova-05"] .regle td:nth-child(2){color:var(--encre2)}
+[data-vue="nova-05"] .regle h3{margin-bottom:4px}
+[data-vue="nova-05"] .regle aside p{color:var(--encre2);margin-bottom:16px}
+
+[data-vue="nova-05"] .ferme{padding-top:0}
+[data-vue="nova-05"] .ferme>img{width:100%;height:clamp(300px,42vw,630px);object-fit:cover;object-position:40% 32%}
+[data-vue="nova-05"] .ferme .cadre{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 64px;padding-top:12px;align-items:start}
+[data-vue="nova-05"] .ferme h2{margin-bottom:16px}
+[data-vue="nova-05"] .ferme p+p{margin-top:16px}
+[data-vue="nova-05"] .ferme .legende{grid-column:1/-1;padding-top:0}
+[data-vue="nova-05"] .debit{display:grid;gap:10px;margin-bottom:24px}
+[data-vue="nova-05"] .debit li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;font-size:16px}
+[data-vue="nova-05"] .debit .mono{font-size:16px;font-weight:500}
+[data-vue="nova-05"] .debit i{grid-column:1/-1;height:12px;background:var(--encre3);width:var(--v);min-width:2px}
+[data-vue="nova-05"] .debit li:last-child i{background:var(--accent)}
+
+[data-vue="nova-05"] .resultats .grille-r{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px 56px;align-items:start;margin-top:28px}
+[data-vue="nova-05"] .resultats h3{margin:20px 0 8px}
+[data-vue="nova-05"] .resultats td,[data-vue="nova-05"] .resultats th{padding-block:9px}
+[data-vue="nova-05"] .choix{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr);gap:32px 24px;align-items:start}
+[data-vue="nova-05"] .choix .pile{align-self:center;padding-right:40px}
+[data-vue="nova-05"] .choix img{aspect-ratio:4/5;object-fit:cover;object-position:50% 42%}
+[data-vue="nova-05"] .reste li{border-top:1px solid var(--filet);padding-block:12px;max-width:46rem;color:var(--encre2)}
+[data-vue="nova-05"] .reste li:first-child{border-top:0;padding-top:0}
+[data-vue="nova-05"] .reste b{font-weight:600;color:var(--encre)}
+
+@media (max-width:1100px){
+  [data-vue="nova-05"] .vecteur{grid-template-columns:3fr minmax(114px,1fr) 3fr;gap:24px 22px}
+  [data-vue="nova-05"] .gr--pince,[data-vue="nova-05"] .gr--coude{grid-column:1/-1;order:2}
+  [data-vue="nova-05"] .gr{grid-template-rows:auto 92px auto}
+  [data-vue="nova-05"] .gr-barres{height:92px}
+}
+@media (max-width:900px){
+  [data-vue="nova-05"] :is(.sous,.etat-tete,.sonars,.strate,.strates .tete-s,.resultats .tete-s,.loi,.nul .cadre,.regle,.ferme .cadre,.resultats .grille-r){grid-template-columns:minmax(0,1fr)}
+  [data-vue="nova-05"] .strates .legende{margin-left:0}
+  [data-vue="nova-05"] .strate{align-items:start}
+  [data-vue="nova-05"] .nul .scene{margin-left:calc(-1*var(--marge));width:calc(100% + 2*var(--marge));height:clamp(380px,60vh,520px)}
+  [data-vue="nova-05"] .nul .cote-texte{padding-bottom:16px}
+  [data-vue="nova-05"] .choix{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px;align-items:start}
+  [data-vue="nova-05"] .choix .pile{grid-column:1/-1;padding-right:0}
+}
+@media (max-width:600px){
+  [data-vue="nova-05"] .regle .empile :is(td,th){padding:0}
+  [data-vue="nova-05"] .reglages{column-gap:10px}
+  [data-vue="nova-05"] .regle .empile tr{grid-template-columns:minmax(0,1fr) auto;gap:2px 16px}
+  [data-vue="nova-05"] .regle .empile td.n{grid-area:1/2}
+  [data-vue="nova-05"] .regle .empile td:nth-child(2){grid-column:1/-1}
+  [data-vue="nova-05"] .fond .scene{height:clamp(400px,62vh,520px)}
+  [data-vue="nova-05"] .paire{grid-template-columns:minmax(0,1fr);gap:4px}
+  [data-vue="nova-05"] .gr-barres{gap:2px}
+  [data-vue="nova-05"] .gr-barres i:nth-child(4n+5){margin-left:4px}
+}
+.sans-webgl [data-vue="nova-05"] .vecteur{display:none}
+</style>
+
+<header class="cadre tete">
+<a class="retour" href="#projets">Tous les projets</a>
+<h1>Guider un bras <span style="white-space:nowrap">sous-marin</span> entre les obstacles</h1>
+<p class="chapeau">Au fond de la mer, la caméra voit mal et le courant pousse. Avec NOVA_05, j’ai conçu et entraîné en simulation la commande d’un bras à sept axes&nbsp;: il se guide au sonar pour rejoindre un déchet en évitant les obstacles.</p>
+</header>
+<dl class="cadre fiche">
+<div><dt>Période</dt><dd>Février à juin 2026</dd></div>
+<div><dt>Cadre</dt><dd>Projet de fin d’études chez Novatiel</dd></div>
+<div><dt>Outils</dt><dd>Isaac Sim, PyTorch, Stable-Baselines3</dd></div>
+<div><dt>Résultat</dt><dd>99&nbsp;% de cibles atteintes au pic, en simulation</dd></div>
+</dl>
+
+<figure class="plateau plateau--eau fond">
+<div class="scene" data-scene="nova-05-principale" data-affiche="img/vignette-nova-05.jpg" role="img" aria-label="Bras robotique blanc à sept axes boulonné sur un bloc de béton au fond de la mer. Sa pince rejoint tour à tour des bouteilles et une canette en contournant des roches et des flotteurs. Des traits fins montrent les échos de ses deux sonars."></div>
+<div class="cadre"><div class="reglages" data-reglages="nova-05-principale"></div>
+<div class="sous"><figcaption class="legende">Le bras est le modèle 3D du KUKA iiwa 7, commandé avec les équations de mon rapport. Le décor, la pince et les sonars sont reconstitués, et une règle d’évitement simple remplace le réseau entraîné.</figcaption>
+<p class="aide">Cliquez sur un déchet pour en faire la cible. Coupez «&nbsp;Espace nul&nbsp;»&nbsp;: le coude ne s’écarte plus du flotteur.</p></div></div>
+</figure>
+
+<section class="plateau plateau--eau etat"><div class="cadre">
+<div class="etat-tete">
+<h2>Ce que voit l’agent</h2>
+<p>Dix fois par seconde, la scène est résumée par ces barres. Pour la pince et pour le coude, l’agent reçoit les cinq échos les plus proches&nbsp;: une distance (barre vive), puis une direction (trois barres ternes). Il ne connaît pas les angles du bras. La manipulabilité lui signale seulement qu’une posture bloquée approche.</p>
+</div>
+<div class="vecteur" id="nova-etat" role="img" aria-label="Vecteur d’état en direct : 3 valeurs d’écart à la cible, 20 valeurs d’échos vus de la pince, 20 valeurs d’échos vus du coude, 1 manipulabilité et 3 valeurs de l’action précédente."></div>
+</div></section>
+
+<section class="cadre bloc">
+<div class="sonars">
+<h2>Un sonar pour remplacer la caméra</h2>
+<div>
+<p>L’eau trouble absorbe et disperse la lumière. J’ai donc écarté les capteurs optiques&nbsp;: le bras repère les obstacles avec des sonars simulés, sur le modèle de l’Oculus M1200d.</p>
+<p>Un sonar est bruité et le courant dévie le bras&nbsp;: une trajectoire calculée d’avance ne suffit pas. Un réseau de neurones seul ne garantit pas non plus la précision du geste. J’ai donc séparé les deux rôles&nbsp;: un agent apprend à choisir le chemin, un calcul géométrique l’exécute.</p>
+</div>
+<p class="portee">NOVA_05 est le module de planification et de commande de NAUTILUS, un projet de collecte autonome de déchets sous-marins. La navigation du véhicule, la localisation des déchets et la prise n’en font pas partie. Le KUKA iiwa n’est pas un bras étanche&nbsp;: il sert ici de modèle à sept axes pour mettre au point la commande en simulation.</p>
+</div>
+<figure class="photo paire">
+<img src="img/nova-05-sonar.jpg" width="854" height="470" loading="lazy" alt="Vue d’Isaac Sim : le bras au centre d’un sol quadrillé, un panneau et deux blocs, balayés par les lignes du sonar simulé.">
+<img src="img/nova-05-points.jpg" width="898" height="430" loading="lazy" alt="Les mêmes échos affichés dans RViz sous forme de nuage de points blancs sur fond gris.">
+<figcaption>Captures du projet. Sur fond bleu, le sonar simulé balaie un panneau et deux blocs dans Isaac Sim&nbsp;; sur fond gris, ses échos arrivent en temps réel dans RViz.</figcaption></figure>
+</section>
+
+<section class="cadre bloc strates">
+<div class="tete-s"><h2>Trois niveaux de commande, de 10 à 40&nbsp;Hz</h2>
+<p>Pendant que l’agent prend une décision, le mouvement du bras est corrigé quatre fois.</p></div>
+<div class="strate"><div><h3>L’agent choisit un détour <span class="mono">10&nbsp;Hz</span></h3><p>Un réseau de neurones lit les 47&nbsp;nombres et déplace le point visé, de 10&nbsp;cm au plus en x, en y et en z. Il ne commande jamais les moteurs.</p></div><div class="graphe" id="nova-s1"></div></div>
+<div class="strate"><div><h3>La cinématique inverse suit <span class="mono">40&nbsp;Hz</span></h3><p>Elle convertit ce point en vitesses pour les sept axes. Un amortissement fixe (λ&nbsp;=&nbsp;0,05) évite les emballements près des postures bloquées.</p></div><div class="graphe" id="nova-s2"></div></div>
+<div class="strate"><div><h3>L’espace nul écarte le coude <span class="mono">40&nbsp;Hz</span></h3><p>Il ajoute un mouvement invisible pour la pince, qui éloigne le coude des obstacles et les axes de leurs butées.</p></div><div class="graphe" id="nova-s3"></div></div>
+<p class="legende">Une demi-seconde enregistrée dans la scène du haut de page&nbsp;: longueur du détour (x, y et z combinés), vitesse totale des axes, puis part due à l’espace nul.</p>
+<div class="loi">
+<p>Les trois niveaux se rejoignent dans une seule équation, qui fixe à chaque instant la vitesse des sept axes.</p>
+<p class="equation"><span>q̇ = J<sup>†</sup>[Ẋ<sub>cible</sub> + ΔẊ<sub>agent</sub> + K<sub>p</sub>(X<sub>réf</sub> − X)]</span> <span>+ α(I − J<sup>†</sup>J)∇H</span><small>J, la jacobienne, relie la vitesse des axes à celle de la pince&nbsp;; J<sup>†</sup> est son inverse amortie. H mesure ce que l’espace nul améliore&nbsp;: la marge avant les butées et la distance du coude aux obstacles.</small></p>
+</div>
+</section>
+
+<figure class="plateau plateau--ciel nul"><div class="cadre">
+<div class="cote-texte">
+<h2>Bouger le coude sans bouger la pince</h2>
+<p>Gardez le doigt posé sur une table&nbsp;: votre coude peut encore monter et descendre. Placer la pince et l’orienter demande six degrés de liberté, et ce bras en a&nbsp;sept.</p>
+<p>Celui qui reste laisse le coude parcourir un arc sans déranger la pince&nbsp;: plusieurs axes tournent ensemble et se compensent. Ce mouvement, l’espace nul, sert à écarter le coude d’un rocher sans lâcher la cible.</p>
+<ul class="nul-axes" id="nova-axes" aria-label="Angles des sept axes, en direct"></ul>
+</div>
+<div class="scene" data-scene="nova-05-espace-nul" role="img" aria-label="Bras à sept axes boulonné sur un banc de métal percé. Sa pointe reste au contact d’une pointe fixe pendant que son coude parcourt un arc de cercle tracé en orange."></div>
+<div class="bas"><div class="reglages" data-reglages="nova-05-espace-nul"></div>
+<figcaption class="legende">Démonstration avec la géométrie réelle de l’iiwa&nbsp;7, la cadence de 40&nbsp;Hz et l’amortissement du projet. L’écart de la pointe est mesuré en direct&nbsp;; le banc et la pointe fixe sont ajoutés.</figcaption></div>
+</div></figure>
+
+<section class="cadre bloc"><div class="regle">
+<div>
+<h2>Ce que l’agent gagne et ce qu’il perd</h2>
+<p class="intro">C’est le principe de l’apprentissage par renforcement&nbsp;: chaque action de l’agent reçoit une note, et il cherche seul à obtenir la meilleure.</p>
+<table class="empile">
+<thead><tr><th>Terme</th><th>Effet</th><th class="n">Poids</th></tr></thead>
+<tbody>
+<tr><th>Progrès vers la cible</th><td>Proportionnel au chemin gagné vers la cible, retiré en cas de recul</td><td class="n">+15&nbsp;par&nbsp;mètre</td></tr>
+<tr><th>Temps</th><td>Coût fixe par action, pour que l’agent n’attende pas</td><td class="n">−0,1</td></tr>
+<tr><th>Obstacle proche</th><td>Pénalité qui monte quand la distance diminue</td><td class="n">−0,5</td></tr>
+<tr><th>Taille du détour</th><td>Évite les grands écarts inutiles</td><td class="n">−0,1</td></tr>
+<tr><th>À-coups des moteurs</th><td>Évite les secousses entre deux corrections</td><td class="n">−0,01</td></tr>
+<tr><th>Cible atteinte</th><td>Fin de l’essai</td><td class="n">+200</td></tr>
+<tr><th>Collision</th><td>Fin de l’essai</td><td class="n">−200</td></tr>
+</tbody></table>
+</div>
+<aside>
+<h3>La pénalité d’obstacle</h3>
+<p>Nulle de loin, elle grimpe vite à l’approche d’un obstacle. L’agent apprend ainsi à garder ses distances.</p>
+<div class="graphe" id="nova-barriere"></div>
+<p class="legende">Formule du rapport, plafonnée à 10&nbsp;: <span style="white-space:nowrap">1 / (d + 0,05) − 2</span>. Le résultat est ensuite multiplié par le poids de 0,5.</p>
+</aside>
+</div></section>
+
+<section class="ferme">
+<img src="img/nova-05-isaac.jpg" width="1600" height="857" loading="lazy" alt="Capture d’Isaac Sim : vingt bras KUKA identiques, chacun dans une posture différente, alignés sur un sol clair quadrillé.">
+<div class="cadre">
+<p class="legende">Capture du projet dans Isaac Sim, avec 20&nbsp;bras entraînés en parallèle.</p>
+<div>
+<h2>128&nbsp;bras s’entraînent en même temps</h2>
+<p>Un seul bras mettrait trop de temps à accumuler assez d’essais. Pour comparer les algorithmes, j’ai fait tourner 128&nbsp;copies sur une seule carte graphique, une RTX&nbsp;4060. SAC et TD3 y relisent une mémoire d’un million de situations, par paquets de 1&nbsp;024.</p>
+<p>Simuler chaque onde du sonar aurait été trop lent&nbsp;: pendant cet entraînement, la distance aux obstacles est calculée sur des volumes simplifiés, puis bruitée.</p>
+</div>
+<div>
+<ul class="debit">
+<li><span>Méthode classique, un calcul après l’autre sur le processeur</span><span class="mono">≈&nbsp;20&nbsp;images/s</span><i style="--v:1.05%"></i></li>
+<li><span>NOVA_05, 128&nbsp;bras calculés d’un bloc sur la carte graphique</span><span class="mono">≈&nbsp;1&nbsp;900&nbsp;images/s</span><i style="--v:100%"></i></li>
+</ul>
+<h3>Des conditions tirées au hasard à chaque essai</h3>
+<table class="tirages"><tbody>
+<tr><th>Masse des segments</th><td class="n">±&nbsp;15&nbsp;%</td></tr>
+<tr><th>Inertie des segments</th><td class="n">±&nbsp;20&nbsp;%</td></tr>
+<tr><th>Courant marin</th><td class="n">0 à 0,5&nbsp;m/s</td></tr>
+<tr><th>Bruit du sonar</th><td class="n">gaussien, 0,02&nbsp;m</td></tr>
+</tbody></table>
+</div>
+</div>
+</section>
+
+<section class="cadre bloc resultats">
+<div class="tete-s"><h2>En simulation, 99&nbsp;% au pic et environ 88&nbsp;% en moyenne</h2>
+<p>J’ai comparé trois algorithmes d’apprentissage, SAC, TD3 et PPO, dans les mêmes conditions et sur 3&nbsp;millions de pas. 99&nbsp;% est la meilleure mesure isolée. La courbe lissée fait la moyenne des mesures voisines et finit autour de 88&nbsp;%.</p></div>
+<div class="grille-r">
+<div class="graphe" id="nova-reussite"></div>
+<div>
+<div class="defile"><table>
+<thead><tr><th>En simulation</th><th class="n">SAC</th><th class="n">TD3</th><th class="n">PPO</th></tr></thead>
+<tbody>
+<tr><th>Réussite à 500&nbsp;000 pas</th><td class="n">77,4&nbsp;%</td><td class="n">81,6&nbsp;%</td><td class="n">38,0&nbsp;%</td></tr>
+<tr><th>Réussite au pic</th><td class="n">99,0&nbsp;%</td><td class="n">99,0&nbsp;%</td><td class="n">60,0&nbsp;%</td></tr>
+<tr><th>Actions par essai, à la fin (0,1&nbsp;s chacune)</th><td class="n">7,34</td><td class="n">4,16</td><td class="n">33,43</td></tr>
+</tbody></table></div>
+<p class="legende">Tableau 4.2 et figures 4.2 et 4.3 du rapport. Pour PPO, seules les valeurs du tableau sont disponibles.</p>
+<h3>Des essais de plus en plus courts</h3>
+<div class="graphe" id="nova-duree"></div>
+</div>
+</div>
+</section>
+
+<section class="cadre bloc"><div class="choix">
+<div class="pile">
+<h2>Pourquoi SAC, si TD3 fait aussi bien</h2>
+<p>Au pic, rien ne les départage, et TD3 finit même ses essais en moins d’actions. Mais TD3 apprend une seule réponse par situation, alors que SAC garde une part de hasard que l’entraînement règle lui-même.</p>
+<p>Entre 500&nbsp;000 pas et la fin, le coefficient qui dose ce hasard est monté de 0,534 à 0,719. J’y vois un agent qui garde plusieurs réponses possibles face au courant et au bruit du sonar.</p>
+<p>Je n’ai pas encore mesuré cet avantage&nbsp;: il faudra le vérifier dans une physique que l’agent n’a jamais vue.</p>
+</div>
+<figure class="photo"><img src="img/nova-05-agent-1.jpg" width="557" height="875" loading="lazy" alt="Capture d’Isaac Sim : le bras se tient à gauche d’un pilier sombre qui lui barre l’accès à une sphère rouge."><figcaption>Agent SAC entraîné, dans Isaac Sim&nbsp;: le bras s’écarte d’un obstacle mobile.</figcaption></figure>
+<figure class="photo"><img src="img/nova-05-agent-2.jpg" width="628" height="1004" loading="lazy" alt="Capture d’Isaac Sim : le pilier est à droite, loin du bras, dont l’extrémité touche la sphère rouge."><figcaption>Une fois la voie libre, il rejoint vite la cible.</figcaption></figure>
+</div></section>
+
+<section class="cadre bloc deux">
+<h2>Ce qui reste à faire</h2>
+<ul class="reste">
+<li><b>Changer de simulateur.</b> La validation dans Gazebo Harmonic avec ROS&nbsp;2 est conçue et reste à faire. L’agent, déjà exporté au format ONNX, y affrontera une hydrodynamique plus complète qu’à l’entraînement.</li>
+<li><b>Rendre l’amortissement variable.</b> Avec λ fixe, le bras prend un léger retard près des postures bloquées. Le relier à la manipulabilité corrigerait ce défaut.</li>
+<li><b>Passer au vrai bras.</b> Tous les résultats de cette page viennent de la simulation, rien n’a encore été essayé sur du matériel.</li>
+</ul>
+</section>
+
+<a class="cadre suite" href="#drone"><span>Projet suivant</span><strong>Navigation autonome d’un drone</strong></a>
+</article>
+
+<article class="vue" data-vue="drone" data-titre="Drone autonome">
+<style>
+[data-vue="drone"] .etiq--action{font-weight:600}
+[data-vue="drone"] .etiq--action small{font-weight:400}
+[data-vue="drone"] .etiq--action small[hidden]{display:none}
+[data-vue="drone"] .flux{display:grid;gap:14px;margin-top:40px}
+[data-vue="drone"] .entrees{display:flex;gap:20px}
+[data-vue="drone"] .entrees>div{flex:1 1 0}
+[data-vue="drone"] .rang{display:flex;gap:clamp(4px,.9vw,14px);height:104px;background:linear-gradient(var(--filet),var(--filet)) 0 50%/100% 1px no-repeat}
+[data-vue="drone"] .rang i{flex:1;position:relative;background:var(--encre);transition:height 220ms var(--courbe),top 220ms var(--courbe)}
+[data-vue="drone"] .entrees p,[data-vue="drone"] .couche p{font-size:15px;line-height:1.35;color:var(--encre2)}
+[data-vue="drone"] .entrees p{padding-top:8px;white-space:nowrap}
+[data-vue="drone"] .couche{display:flex;gap:20px;align-items:center;--p:4px}
+[data-vue="drone"] .couche span{flex:none;height:22px;background:repeating-linear-gradient(90deg,var(--encre3) 0 1px,transparent 1px var(--p));width:calc(var(--p)*var(--n))}
+[data-vue="drone"] .sorties{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0;margin-top:6px;border:1px solid var(--encre)}
+[data-vue="drone"] .sorties li{padding:12px 10px 14px;font-size:15px;line-height:1.3;color:var(--encre2);border-left:1px solid var(--filet)}
+[data-vue="drone"] .sorties li:first-child{border-left:0}
+[data-vue="drone"] .sorties li.choisie{background:var(--encre);color:#fff}
+[data-vue="drone"] .captures{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 48px;align-items:start}
+[data-vue="drone"] .captures .pile{padding-top:4px}
+[data-vue="drone"] .calcul{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 40px;align-items:center;padding-block:20px 24px}
+[data-vue="drone"] .calcul .scene{height:clamp(480px,62vh,640px);margin-block:-20px -24px;margin-left:calc(-1*var(--marge));width:calc(100% + var(--marge))}
+[data-vue="drone"] .termes td,[data-vue="drone"] .termes th{border-color:var(--p-filet);padding-block:9px;vertical-align:middle;color:var(--p-encre)}
+[data-vue="drone"] .termes tbody th{font-size:16px;line-height:1.25}
+[data-vue="drone"] .termes small{display:block;font:400 13px/1.35 var(--mono);color:var(--p-encre2);margin-top:2px}
+[data-vue="drone"] .termes td.n{width:5.6rem;font-size:16px}
+[data-vue="drone"] .termes .barre{width:30%}
+[data-vue="drone"] .barre span{display:block;position:relative;height:16px;background:linear-gradient(var(--p-encre2),var(--p-encre2)) 50% 0/1px 100% no-repeat}
+[data-vue="drone"] .barre i{position:absolute;top:3px;bottom:3px;background:var(--p-encre)}
+[data-vue="drone"] .barre i.moins{background:#a3260a}
+[data-vue="drone"] .barre i.coupe{-webkit-mask:linear-gradient(90deg,#000 0 6px,transparent 6px 9px,#000 9px calc(100% - 9px),transparent calc(100% - 9px) calc(100% - 6px),#000 calc(100% - 6px));mask:linear-gradient(90deg,#000 0 6px,transparent 6px 9px,#000 9px calc(100% - 9px),transparent calc(100% - 9px) calc(100% - 6px),#000 calc(100% - 6px))}
+[data-vue="drone"] .termes tfoot th{font-weight:600;font-size:16px}
+[data-vue="drone"] .termes tfoot td.n{font-weight:500;font-size:20px}
+[data-vue="drone"] .termes tfoot tr:last-child>*{border-bottom:0}
+[data-vue="drone"] .essais{display:grid;grid-template-columns:minmax(0,8fr) minmax(302px,4fr);gap:40px 64px;align-items:start}
+[data-vue="drone"] .essais h2{margin-bottom:20px}
+[data-vue="drone"] .texte i{white-space:nowrap}
+[data-vue="drone"] .suivi{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px 64px;align-items:start}
+[data-vue="drone"] .film{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:32px 48px;align-items:end}
+[data-vue="drone"] .film video{width:100%;height:auto;background:#141614}
+[data-vue="drone"] .dix{display:flex;gap:12px;margin-top:28px}
+[data-vue="drone"] .dix svg{width:44px;height:44px;flex:0 1 44px}
+@media (max-width:1280px){[data-vue="drone"] .couche{--p:3px}}
+@media (max-width:900px){
+  [data-vue="drone"] .couche{--p:2px}
+  [data-vue="drone"] .captures,[data-vue="drone"] .calcul,[data-vue="drone"] .essais,[data-vue="drone"] .suivi,[data-vue="drone"] .film{grid-template-columns:minmax(0,1fr)}
+  [data-vue="drone"] .calcul .scene{margin-right:calc(-1*var(--marge));margin-bottom:0;width:auto;height:clamp(340px,52vh,440px)}
+  [data-vue="drone"] .calcul .termes{margin-bottom:24px}
+  [data-vue="drone"] .sorties{grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-vue="drone"] .sorties li:nth-child(3n+1){border-left:0}
+  [data-vue="drone"] .sorties li:nth-child(n+4){border-top:1px solid var(--filet)}
+}
+@media (max-width:600px){
+  [data-vue="drone"] .entrees{flex-wrap:wrap;gap:20px 16px}
+  [data-vue="drone"] .entrees>div:first-child{flex:1 0 100%}
+  [data-vue="drone"] .rang{height:88px}
+  [data-vue="drone"] .couche{flex-wrap:wrap;row-gap:4px}
+  /* Petit écran : un trait par neurone, sur des rangées de 128. */
+  [data-vue="drone"] .couche span{width:256px;height:calc(18px*var(--n)/128 - 4px);background:linear-gradient(var(--fond),var(--fond)) 0 14px/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--encre3) 0 1px,transparent 1px 2px)}
+  [data-vue="drone"] .couche p{flex-basis:100%}
+  [data-vue="drone"] .termes .barre{width:24%}
+  [data-vue="drone"] .dix{gap:6px}
+}
+</style>
+
+<header class="cadre tete">
+<a class="retour" href="#projets">Tous les projets</a>
+<h1>Un drone qui apprend à éviter 213&nbsp;piliers</h1>
+<p class="chapeau">Dans un simulateur, un réseau de neurones apprend par essais et erreurs à rejoindre une piste d’atterrissage, sans carte. Après 500&nbsp;000 pas d’entraînement, il y arrive dans 5&nbsp;évaluations sur&nbsp;10.</p>
+</header>
+
+<dl class="cadre fiche">
+<div><dt>Période</dt><dd>Mars à juin 2025</dd></div>
+<div><dt>Cadre</dt><dd>Article écrit à l’Université Euromed&nbsp;de&nbsp;Fès</dd></div>
+<div><dt>Écrit avec</dt><dd>Jean-Michel Corneille Fofana</dd></div>
+<div><dt>Outils</dt><dd>Python, Stable-Baselines3, Optuna, AirSim, Unreal Engine 4.27.2</dd></div>
+</dl>
+
+<figure class="plateau plateau--ciel">
+<div class="scene" data-scene="drone-principale" data-affiche="img/vignette-drone.jpg" role="img" aria-label="Un drone noir à quatre hélices vole entre de hauts piliers gris rayés. Des traits verts montrent les distances mesurées par son LiDAR, un trait violet son trajet, et une étiquette la piste d’atterrissage au loin."></div>
+<div class="cadre">
+<div class="reglages" data-reglages="drone-principale"></div>
+<figcaption class="legende">Le départ, la piste et les piliers proches du trajet sont placés d’après l’article, les autres sont répartis à la même densité. Une règle simple pilote à la place du réseau entraîné&nbsp;: elle arrive toujours à la piste, le réseau y arrivait une fois sur deux.</figcaption>
+</div>
+</figure>
+
+<section class="bloc cadre">
+<div class="deux">
+<h2>28 nombres entrent, une action sort</h2>
+<div class="texte">
+<p>Le drone ne reçoit ni image ni carte. À chaque décision, il lit 28&nbsp;nombres. Son LiDAR, un télémètre laser qui balaie tout autour, en donne 20&nbsp;: les distances des points les plus proches, en vert dans la scène. Les 8&nbsp;autres sont sa position, le vecteur vers la piste et son cap.</p>
+<p>Ces nombres traversent un perceptron, un réseau de neurones à trois couches cachées avec activation ReLU. Il donne une note à chacune des 9&nbsp;actions et le drone exécute la mieux notée. C’est le principe du DQN, <i lang="en">Deep Q-Network</i>&nbsp;: apprendre à prévoir ce que chaque action rapportera par la suite.</p>
+</div>
+</div>
+<div class="flux">
+<div class="entrees" data-entrees role="img" aria-label="Les 28 entrées du réseau, tracées en direct&nbsp;: 20 distances LiDAR, 3 coordonnées de position, 3 composantes du vecteur vers la piste, 2 valeurs de cap"></div>
+<div class="couche" style="--n:256"><span></span><p>256 neurones</p></div>
+<div class="couche" style="--n:256"><span></span><p>256 neurones</p></div>
+<div class="couche" style="--n:128"><span></span><p>128 neurones</p></div>
+<ul class="sorties" data-sorties aria-label="Les 9 actions possibles"></ul>
+</div>
+<p class="legende">Les entrées et l’action choisie suivent le vol de la scène du haut, une barre vers le bas est une valeur négative. Comme dans l’article, les distances sont divisées par 20, la position et le vecteur par 50.</p>
+</section>
+
+<section class="bloc cadre">
+<div class="captures">
+<figure class="photo"><img src="img/drone-piliers.jpg" width="1112" height="466" loading="lazy" alt="Capture d’Unreal Engine&nbsp;: le drone passe devant un pilier gris à bandes, un chemin est tracé en violet"><figcaption>Le terrain d’entraînement dans Unreal Engine. Un chemin y est tracé en violet.</figcaption></figure>
+<div class="pile">
+<h2>Le terrain d’origine</h2>
+<p>AirSim, un simulateur libre de Microsoft, calcule le vol d’un drone de 1&nbsp;kg en tenant compte de la gravité, de la traînée et de l’inertie. Il simule aussi le LiDAR, d’une portée de 20&nbsp;m. Unreal Engine fournit le décor. Les 213&nbsp;piliers sont fixes et la piste ne bouge jamais.</p>
+<p>Chaque tentative s’appelle un épisode. Elle s’arrête quand le drone touche un pilier, arrive à moins de 5&nbsp;m de la piste ou a pris 1&nbsp;000&nbsp;décisions. Une décision compte pour un pas.</p>
+</div>
+<figure class="photo"><img src="img/drone-vue-de-dessus.jpg" width="1600" height="870" loading="lazy" alt="Vue de dessus du terrain&nbsp;: départ en rouge à gauche, chemin violet entre les piliers, piste entourée de jaune à droite"><figcaption>Figure 3 de l’article, vue de dessus&nbsp;: départ en rouge, chemin tracé en violet, piste entourée de jaune. Elle a servi à replacer les piliers de la scène 3D.</figcaption></figure>
+<figure class="photo"><img src="img/drone-lidar.jpg" width="1040" height="910" loading="lazy" alt="Le drone vu de dessus, entouré d’anneaux verts qui sont les impacts du LiDAR sur le sol"><figcaption>Figure 8&nbsp;: le drone d’AirSim et les impacts de son LiDAR au sol.</figcaption></figure>
+</div>
+</section>
+
+<section class="bloc cadre">
+<div class="deux">
+<h2>Des points à chaque pas</h2>
+<div class="texte">
+<p>Le drone n’a aucun exemple de vol à imiter. Après chaque action, il reçoit des points, la récompense, et il apprend à en gagner le plus possible. C’est donc la façon de compter les points qui décide de son comportement.</p>
+<p>Notre récompense additionne sept termes. Se rapprocher de la piste rapporte, perdre du temps ou rester immobile coûte. Les plus grosses valeurs vont à la collision et à l’arrivée.</p>
+</div>
+</div>
+</section>
+
+<figure class="plateau plateau--jaune">
+<div class="cadre">
+<div class="calcul">
+<div class="scene" data-scene="drone-actions" role="img" aria-label="Le drone au centre de huit flèches et d’un anneau, un repère par action. L’action choisie est en noir. Au sol, l’angle entre le nez du drone et la direction de la piste."></div>
+<table class="termes">
+<caption class="invisible">Les sept termes de la récompense pour l’état choisi</caption>
+<tbody>
+<tr data-terme><th scope="row">Progression<small>d(t−1) − d(t)</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Vitesse vers la piste<small>2 × max(0, v·d)</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Orientation<small>−10 × θ/π si θ &gt; 45°</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Temps<small>−0,005 × t, t = <span data-pas>100</span></small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Immobilité<small>−5 sous 0,5&nbsp;m/s</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Collision<small>−130</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+<tr data-terme><th scope="row">Arrivée<small>+130 à moins de 5&nbsp;m</small></th><td class="barre"><span><i></i></span></td><td class="n"></td></tr>
+</tbody>
+<tfoot>
+<tr><th scope="row" colspan="2">Somme</th><td class="n" data-somme></td></tr>
+<tr><th scope="row" colspan="2">Récompense reçue<small>bornée entre −100 et +100</small></th><td class="n" data-bornee></td></tr>
+</tfoot>
+</table>
+</div>
+<div class="reglages" data-reglages="drone-actions"></div>
+<figcaption class="legende">Les formules sont celles de l’article, appliquées ici à une demi-seconde de vol à vitesse constante. Une barre coupée dépasse 12&nbsp;points.</figcaption>
+</div>
+</figure>
+
+<section class="bloc cadre">
+<div class="essais">
+<div>
+<h2>20 essais pour choisir les réglages</h2>
+<div class="graphe" id="drone-optuna" data-texte="Nuage de 20 points&nbsp;: récompense moyenne de chaque essai Optuna selon son taux d’apprentissage. Les deux meilleures récompenses sont près de 0,0003."></div>
+<p class="legende">Un point par essai, relevé sur la figure 10 de l’article. En orange, les deux meilleures récompenses.</p>
+</div>
+<div class="pile">
+<p>Le taux d’apprentissage dit de combien le réseau se corrige à chaque erreur. Trop bas, il apprend lentement. Trop haut, il peut osciller et ne plus apprendre.</p>
+<p>Optuna, un outil qui cherche les meilleurs réglages, a lancé 20&nbsp;entraînements courts de 50&nbsp;000&nbsp;pas. Les deux meilleures récompenses se trouvent autour de 0,0003. L’essai&nbsp;17 a fourni les réglages de l’entraînement final.</p>
+<table>
+<tbody>
+<tr><th scope="row">Taux d’apprentissage</th><td class="n">0,000312</td></tr>
+<tr><th scope="row">Mémoire de rejeu</th><td class="n">111&nbsp;629 expériences</td></tr>
+<tr><th scope="row">Taille de lot</th><td class="n">1&nbsp;024 expériences</td></tr>
+<tr><th scope="row">Exploration finale</th><td class="n">13,7&nbsp;% au hasard</td></tr>
+<tr><th scope="row">Copie du réseau cible</th><td class="n">tous les 421&nbsp;pas</td></tr>
+<tr><th scope="row">Apprentissage</th><td class="n">tous les 6&nbsp;pas</td></tr>
+<tr><th scope="row">Corrections</th><td class="n">10 à chaque fois</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="bloc cadre">
+<div class="suivi">
+<div class="pile">
+<h2>500&nbsp;000 pas d’entraînement</h2>
+<p>Huit environnements tournent en parallèle et remplissent la même mémoire. La récompense s’effondre d’abord, puis remonte nettement après 400&nbsp;000 pas et finit près de zéro.</p>
+<p>Les épisodes raccourcissent au même moment, de 490 à 375&nbsp;pas. C’est ambigu&nbsp;: un épisode court peut finir sur la piste ou contre un pilier. La courbe seule ne le dit pas, il faut compter les arrivées.</p>
+</div>
+<div>
+<div class="graphe" id="drone-courbes" data-texte="Deux courbes entre 200&nbsp;000 et 500&nbsp;000 pas. La récompense moyenne passe sous −3&nbsp;000 vers 255&nbsp;000 pas, puis remonte jusqu’à −132. La longueur moyenne des épisodes passe de 550 à 375 pas."></div>
+<p class="legende">Courbes lissées de TensorBoard, relevées sur deux figures de l’article. Elles commencent à 200&nbsp;000 pas et sont faites de deux enregistrements, en gris puis en orange.</p>
+</div>
+</div>
+</section>
+
+<section class="sombre">
+<div class="cadre bloc">
+<div class="film">
+<figure><video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/drone-parc.jpg" data-src="video/drone-parc.mp4" aria-label="Le drone d’AirSim en vol au-dessus d’un parc, entre des parasols, des bancs et des arbres"></video></figure>
+<div class="pile">
+<h2>Le même drone dans un parc</h2>
+<p class="legende">Extrait de ma vidéo, sans le son&nbsp;: le drone d’AirSim dans CityParkEnvironment, un décor plus réaliste que les piliers. Il illustre le simulateur, les résultats de l’entraînement sont plus bas.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="bloc cadre">
+<div class="deux">
+<div class="cote">
+<h2>Résultats</h2>
+<div class="dix" role="img" aria-label="5 évaluations réussies sur 10" data-dix></div>
+</div>
+<div class="texte">
+<p>Après l’entraînement, la piste est atteinte dans 5&nbsp;évaluations sur&nbsp;10. La distance moyenne à la piste se stabilise entre 50 et 100&nbsp;m&nbsp;: le drone s’en approche, mais n’y arrive pas encore à coup sûr.</p>
+<p>Une cause probable vient de nous. La récompense a été réécrite entre la recherche Optuna et l’entraînement final. Les réglages avaient donc été choisis pour une autre récompense que celle qui a servi ensuite.</p>
+</div>
+</div>
+<div class="tiers" style="margin-top:56px">
+<div class="point"><h3>Une seule scène</h3><p>Les piliers ne bougent pas et la piste reste au même endroit. Rien ne prouve que le réseau s’en sortirait ailleurs. Il faudrait varier les terrains et ajouter des obstacles mobiles.</p></div>
+<div class="point"><h3>Deux décisions par seconde</h3><p>Entre deux choix, le drone continue sur sa lancée. L’article propose de passer à 10&nbsp;Hz, ou à une fréquence qui s’adapte.</p></div>
+<div class="point"><h3>Un algorithme simple</h3><p>Le DQN a tendance à surestimer ses notes. Deux variantes, Double&nbsp;DQN et D3QN, corrigent en partie ce défaut. L’article propose aussi un entraînement plus long, de 700&nbsp;000 à 1&nbsp;000&nbsp;000 de pas.</p></div>
+</div>
+<p style="margin-top:48px"><a class="bouton" href="https://github.com/vickydemes21/Reinforcement-Learning-for-Autonomous-Drone-in-Airsim">Voir le code sur GitHub</a></p>
+<p class="legende">Le dépôt contient l’environnement et le script d’entraînement. Sa récompense est une version plus simple que celle de l’article.</p>
+</section>
+
+<a class="cadre suite" href="#lecteur-de-panneaux"><span>Projet suivant</span><strong>Véhicule lecteur de panneaux</strong></a>
+</article>
+
+<article class="vue" data-vue="lecteur-de-panneaux" data-titre="Lecteur de panneaux">
+<style>
+[data-vue="lecteur-de-panneaux"] .route{--plateau:#f0c33c;--p-encre:#171b18;--p-encre2:#4b3d0c;--p-filet:rgba(23,27,24,.28);--p-touche:rgba(255,255,255,.46);--lp-vit:#171b18;transition:background-color .5s var(--courbe)}
+[data-vue="lecteur-de-panneaux"] .route[data-lumiere="contre"]{--plateau:#dba04a}
+[data-vue="lecteur-de-panneaux"] .route[data-lumiere="penombre"]{--plateau:#22282b;--p-encre:#edf0ea;--p-encre2:#b4bcb4;--p-filet:rgba(237,240,234,.24);--p-touche:rgba(237,240,234,.1);--p-actif:#edf0ea;--p-actif-texte:#22282b}
+[data-vue="lecteur-de-panneaux"] .banc{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:0 24px;padding-right:max(var(--marge),calc((100vw - var(--large))/2 + var(--marge)))}
+[data-vue="lecteur-de-panneaux"] .banc .scene{height:656px}
+[data-vue="lecteur-de-panneaux"] .vision{padding-block:16px 12px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0 6px;align-content:start;font-size:15px;line-height:1.35}
+[data-vue="lecteur-de-panneaux"] .vision figure{position:relative}
+[data-vue="lecteur-de-panneaux"] .vision .cadran{background:#141817;aspect-ratio:var(--r,1);overflow:hidden}
+[data-vue="lecteur-de-panneaux"] .vision .pleine{grid-column:1/-1}
+[data-vue="lecteur-de-panneaux"] .vision canvas{width:100%;height:auto;image-rendering:pixelated;background:#141817}
+[data-vue="lecteur-de-panneaux"] .vision .dessus{position:absolute;inset:0;background:none;image-rendering:auto;height:auto}
+[data-vue="lecteur-de-panneaux"] .vision figcaption,[data-vue="lecteur-de-panneaux"] .vision .titre{color:var(--p-encre2);padding-block:5px 9px}
+[data-vue="lecteur-de-panneaux"] .v4{grid-column:span 4}
+[data-vue="lecteur-de-panneaux"] .v3{grid-column:span 3}
+[data-vue="lecteur-de-panneaux"] .v5{grid-column:span 5}
+[data-vue="lecteur-de-panneaux"] .v6{grid-column:span 6}
+[data-vue="lecteur-de-panneaux"] .phrase{display:flex;justify-content:space-between;gap:12px}
+[data-vue="lecteur-de-panneaux"] .phrase b{font-weight:500;color:var(--p-encre);text-align:right}
+[data-vue="lecteur-de-panneaux"] .barres{display:grid;gap:3px;color:var(--p-encre2);padding-right:14px}
+[data-vue="lecteur-de-panneaux"] .barres li{display:grid;grid-template-columns:62px 1fr 36px;gap:8px;align-items:center;font-size:14px;line-height:20px}
+[data-vue="lecteur-de-panneaux"] .barres i{position:relative;height:8px;background:var(--p-filet)}
+[data-vue="lecteur-de-panneaux"] .barres i::after{content:"";position:absolute;left:62%;top:-3px;bottom:-3px;border-left:1px solid var(--p-encre)}
+[data-vue="lecteur-de-panneaux"] .barres u{position:absolute;inset:0;background:var(--p-encre2);transform-origin:0 0;transform:scaleX(0)}
+[data-vue="lecteur-de-panneaux"] .barres b{font:400 13px/20px var(--mono);text-align:right}
+[data-vue="lecteur-de-panneaux"] .barres .choisi{color:var(--p-encre);font-weight:600}
+[data-vue="lecteur-de-panneaux"] .barres .choisi u{background:var(--p-encre)}
+[data-vue="lecteur-de-panneaux"] .ordre{display:flex;align-items:center;gap:12px;align-self:center}
+[data-vue="lecteur-de-panneaux"] .ordre canvas{width:56px;background:none;image-rendering:auto;flex:none}
+[data-vue="lecteur-de-panneaux"] .ordre p{color:var(--p-encre2)}
+[data-vue="lecteur-de-panneaux"] .ordre b{display:block;font:500 18px/1.3 var(--mono);color:var(--p-encre);white-space:nowrap}
+[data-vue="lecteur-de-panneaux"] .vitesse{height:156px;border-top:1px solid var(--p-filet);padding-block:12px 8px}
+[data-vue="lecteur-de-panneaux"] .vitesse .graphe{height:100%}
+[data-vue="lecteur-de-panneaux"] .vitesse svg{height:100%}
+[data-vue="lecteur-de-panneaux"] .vitesse text{fill:var(--p-encre2)}
+[data-vue="lecteur-de-panneaux"] .vitesse .fort{fill:var(--p-encre)}
+[data-vue="lecteur-de-panneaux"] .vitesse .bout{font-family:var(--texte);font-size:15px}
+[data-vue="lecteur-de-panneaux"] .vitesse .fil{stroke:var(--p-filet)}
+[data-vue="lecteur-de-panneaux"] .vitesse .lu{stroke:var(--p-encre);stroke-dasharray:2 3}
+[data-vue="lecteur-de-panneaux"] .vitesse .cons{stroke:var(--p-encre2);stroke-width:1.25}
+[data-vue="lecteur-de-panneaux"] .vitesse .vit{stroke:var(--p-encre);stroke-width:2.75;stroke-linejoin:round;stroke-linecap:round}
+[data-vue="lecteur-de-panneaux"] .tr{fill:none;stroke:var(--encre2);stroke-width:1.75;stroke-linejoin:round}
+[data-vue="lecteur-de-panneaux"] .tr.vif{stroke:var(--accent);stroke-width:2.5}
+[data-vue="lecteur-de-panneaux"] .tr.pale{stroke:var(--encre3);stroke-dasharray:5 4}
+[data-vue="lecteur-de-panneaux"] .bloc .fil{stroke:var(--filet)}
+[data-vue="lecteur-de-panneaux"] .bloc .nom{fill:var(--encre);font-family:var(--texte);font-size:15px;font-weight:600}
+[data-vue="lecteur-de-panneaux"] .etapes{grid-template-columns:repeat(5,minmax(0,1fr));gap:32px 24px;margin-top:40px}
+[data-vue="lecteur-de-panneaux"] .intro{max-width:40rem}
+[data-vue="lecteur-de-panneaux"] .cas{margin-top:48px;color:var(--encre2)}
+[data-vue="lecteur-de-panneaux"] .cas p{max-width:36rem}
+[data-vue="lecteur-de-panneaux"] .mesures{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px 80px}
+[data-vue="lecteur-de-panneaux"] .mesures .legende{padding-top:16px}
+[data-vue="lecteur-de-panneaux"] .constat{margin-top:20px;padding-top:16px;border-top:1px solid var(--filet);max-width:40rem}
+[data-vue="lecteur-de-panneaux"] .mesures h2{font-size:clamp(24px,2.2vw,32px);margin-bottom:28px;max-width:26rem}
+[data-vue="lecteur-de-panneaux"] .demonte{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,392px);background:var(--plateau);--plateau:#cbd6d9}
+[data-vue="lecteur-de-panneaux"] .demonte{padding-right:max(var(--marge),calc((100vw - var(--large))/2 + var(--marge)))}
+[data-vue="lecteur-de-panneaux"] .demonte .scene{height:auto;min-height:600px}
+[data-vue="lecteur-de-panneaux"] .route[data-lumiere="penombre"] :focus-visible{outline-color:#f0854a}
+.sans-webgl [data-vue="lecteur-de-panneaux"] .vision{visibility:hidden}
+[data-vue="lecteur-de-panneaux"] .demonte output{display:none}
+[data-vue="lecteur-de-panneaux"] .demonte .notice{padding:48px 0 32px;display:flex;flex-direction:column;gap:20px}
+[data-vue="lecteur-de-panneaux"] .demonte .reglages{border-top:0;padding-block:0}
+[data-vue="lecteur-de-panneaux"] .roles{border-top:1px solid var(--p-encre)}
+[data-vue="lecteur-de-panneaux"] .roles div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding-block:9px;border-bottom:1px solid var(--p-filet);font-size:16px;line-height:1.4}
+[data-vue="lecteur-de-panneaux"] .roles dt{font-weight:600}
+[data-vue="lecteur-de-panneaux"] .roles dd{color:var(--p-encre2)}
+[data-vue="lecteur-de-panneaux"] .demonte .legende{padding:0;margin-top:auto}
+@media (min-width:700px) and (max-width:1100px){
+[data-vue="lecteur-de-panneaux"] .vision.vision{max-width:none;grid-template-columns:repeat(20,minmax(0,1fr))}
+[data-vue="lecteur-de-panneaux"] .vision figure.pleine{grid-area:1/1/3/11}
+[data-vue="lecteur-de-panneaux"] .vision .phrase{grid-area:3/1/4/11}
+[data-vue="lecteur-de-panneaux"] .ordre{align-self:start;gap:8px}
+[data-vue="lecteur-de-panneaux"] .ordre canvas{width:44px}
+[data-vue="lecteur-de-panneaux"] .ordre b{font-size:17px}
+}
+@media (max-width:1100px){
+[data-vue="lecteur-de-panneaux"] .etapes{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}
+[data-vue="lecteur-de-panneaux"] .mesures,[data-vue="lecteur-de-panneaux"] .demonte{grid-template-columns:minmax(0,1fr)}
+[data-vue="lecteur-de-panneaux"] .demonte .scene{min-height:0;height:clamp(360px,58vh,520px)}
+[data-vue="lecteur-de-panneaux"] .demonte .notice{padding:24px var(--marge) 28px}
+[data-vue="lecteur-de-panneaux"] .banc{grid-template-columns:minmax(0,1fr);padding-right:0}
+[data-vue="lecteur-de-panneaux"] .banc .scene{height:clamp(360px,58vh,560px)}
+[data-vue="lecteur-de-panneaux"] .vision{padding-inline:var(--marge)}
+}
+@media (max-width:480px){
+[data-vue="lecteur-de-panneaux"] .phrase,[data-vue="lecteur-de-panneaux"] .phrase b{display:block;text-align:left}
+[data-vue="lecteur-de-panneaux"] .ordre{gap:8px}
+[data-vue="lecteur-de-panneaux"] .ordre canvas{width:42px}
+[data-vue="lecteur-de-panneaux"] .ordre b{font-size:16px}
+[data-vue="lecteur-de-panneaux"] .route .donnees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-vue="lecteur-de-panneaux"] .route .touche{width:100%}
+}
+</style>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Lecture de panneaux pour une voiture miniature</h1><p class="chapeau">J’ai développé un véhicule autonome miniature sur Raspberry&nbsp;Pi. Il repère les panneaux de circulation, les reconnaît et adapte sa vitesse automatiquement.</p></header>
+<dl class="cadre fiche">
+<div><dt>Période</dt><dd>Mai à juin 2025</dd></div>
+<div><dt>Cadre</dt><dd>Projet académique, Université Euromed&nbsp;de&nbsp;Fès</dd></div>
+<div><dt>Carte</dt><dd>Raspberry Pi</dd></div>
+<div><dt>Domaines</dt><dd>Vision par ordinateur, traitement d’images, commande des moteurs</dd></div>
+</dl>
+<figure class="plateau route">
+<div class="banc">
+<div class="scene" data-scene="lecteur-de-panneaux-principale" data-affiche="img/vignette-lecteur-de-panneaux.jpg" role="img" aria-label="Maquette de circuit routier posée sur une table. Un véhicule miniature à quatre roues, avec sa carte Raspberry Pi et sa caméra, suit la chaussée, lit cinq panneaux, change de vitesse et s’arrête au stop."></div>
+<div class="vision">
+<figure class="pleine"><canvas data-lp="image" width="160" height="120"></canvas><canvas class="dessus" data-lp="boite" width="640" height="480"></canvas></figure>
+<p class="pleine titre phrase"><span>Image de la caméra</span><b data-lp="phrase">–</b></p>
+<figure class="v4"><div class="cadran" style="--r:1.352"><canvas data-lp="masque" width="160" height="120"></canvas></div><figcaption>Masque du rouge</figcaption></figure>
+<figure class="v3"><div class="cadran"><canvas data-lp="region" width="128" height="128"></canvas></div><figcaption>Région</figcaption></figure>
+<figure class="v3"><div class="cadran"><canvas data-lp="gabarit" width="128" height="128"></canvas></div><figcaption>Gabarit</figcaption></figure>
+<ul class="barres v6" data-lp="barres"></ul>
+<div class="ordre v4"><canvas data-lp="panneau" width="144" height="144"></canvas><p>Consigne<b data-lp="demande">–</b></p></div>
+</div>
+</div>
+<div class="cadre"><div class="vitesse"><div class="graphe" data-lp="courbe" role="img" aria-label="Courbe en direct de la vitesse demandée et de la vitesse du véhicule"></div></div>
+<div class="reglages" data-reglages="lecteur-de-panneaux-principale"></div><figcaption class="legende">Le véhicule règle sa vitesse d’après la seule image de sa caméra&nbsp;: changez un panneau, la vitesse suit. La maquette, le tracé et cette lecture sont une démonstration, pas le code du projet.</figcaption></div></figure>
+
+<section class="cadre bloc">
+<div class="deux"><h2>Ce que j’ai construit</h2><div class="moitie">
+<div class="point"><h3>Un module qui lit les panneaux</h3><p>Il détecte le panneau dans l’image, puis reconnaît lequel c’est. Son résultat guide le véhicule.</p></div>
+<div class="point"><h3>Une vitesse qui s’adapte seule</h3><p>Le Raspberry&nbsp;Pi commande les moteurs et ajuste leur vitesse automatiquement, d’après le panneau lu.</p></div>
+</div></div>
+</section>
+
+<section class="cadre bloc">
+<div class="deux"><h2>Comment la scène lit un panneau</h2><p class="intro">Dans la démonstration ci-dessus, la caméra 3D du véhicule donne une image de 160&nbsp;×&nbsp;120&nbsp;pixels, dix fois par seconde. Chaque image passe par cinq questions, toujours dans le même ordre.</p></div>
+<ol class="etapes">
+<li><b>Est-ce rouge&nbsp;?</b>Un pixel est gardé si sa couleur est vive et proche du rouge pur. Le reste est écarté&nbsp;: c’est le masque.</li>
+<li><b>Est-ce un panneau&nbsp;?</b>Les pixels voisins forment des régions. Un rond ou un octogone passe, un toit est refusé.</li>
+<li><b>Lequel&nbsp;?</b>La région est ramenée à 32&nbsp;×&nbsp;32&nbsp;pixels et comparée à des panneaux modèles, les gabarits. Il faut une ressemblance d’au moins 0,62 sur 1.</li>
+<li><b>Est-ce sûr&nbsp;?</b>Il faut trois images de suite avec la même réponse, soit trois dixièmes de seconde.</li>
+<li><b>Quelle vitesse&nbsp;?</b>La limite donne la consigne&nbsp;: la vitesse que les moteurs doivent tenir. Ici, un panneau 50 demande 20&nbsp;cm/s.</li>
+</ol>
+<div class="moitie cas"><p>Le panneau de fin de limitation n’a pas de rouge. S’il ne trouve ni rond ni octogone rouge, le programme cherche donc un disque blanc barré. Ses candidats sont en gris sur le masque.</p><p>La taille du panneau dans l’image donne sa distance. Vers 30&nbsp;cm, le stop sort du champ&nbsp;: le véhicule finit son freinage en comptant le chemin parcouru.</p></div>
+</section>
+
+<section class="cadre bloc mesures">
+<div><h2>Reconnaître une forme à son contour</h2><div class="graphe" id="lp-contours" role="img" aria-label="Rayon du contour selon l’angle. Le panneau 50 donne une ligne presque plate, le stop huit bosses, le toit rouge quatre grandes pointes."></div><p class="legende">Distance du centre au bord, relevée tous les 7,5° sur trois formes rouges vues par la caméra de la démonstration. Au-delà de 6&nbsp;% d’écart avec un rond ou un octogone, la forme est refusée.</p></div>
+<div><h2>Test de la démonstration sous trois lumières</h2><div class="graphe" id="lp-portee" role="img" aria-label="Part des images bien lues selon la distance. De jour, toutes jusqu’à 70 centimètres, la moitié vers 88, aucune à 115. En pénombre, la courbe est proche. À contre-jour, la moitié vers 56 centimètres et presque aucune au-delà de 70."></div><p class="legende">Part des images bien lues, mesurée dans la démonstration de cette page&nbsp;: panneaux 30, 50, 70 et stop vus de face, 80&nbsp;images par point. À contre-jour, la fenêtre entre dans l’image, la caméra réduit l’exposition et le rouge du panneau tire vers le gris.</p></div>
+</section>
+
+<figure class="plateau demonte">
+<div class="scene" data-scene="lecteur-de-panneaux-vehicule" role="img" aria-label="Le véhicule en gros plan : deux platines, quatre roues, carte Raspberry Pi, caméra et sa nappe, pont en H, accus et batterie."></div>
+<div class="notice"><h2>Le véhicule, pièce par pièce</h2>
+<dl class="roles"><div><dt>Caméra</dt><dd>Regarde la route, à hauteur de panneau</dd></div><div><dt>Raspberry&nbsp;Pi</dt><dd>Lit l’image et choisit la vitesse</dd></div><div><dt>Pont en H</dt><dd>Règle la tension moyenne envoyée aux moteurs</dd></div><div><dt>Moteurs</dt><dd>Un par roue. En virage, un côté tourne plus vite que l’autre</dd></div><div><dt>Batteries</dt><dd>Une pour la carte, une pour les moteurs</dd></div></dl>
+<div class="reglages" data-reglages="lecteur-de-panneaux-vehicule"></div><figcaption class="legende">Le Raspberry Pi et la commande des moteurs viennent du projet. Les modèles de carte et de caméra, le châssis, le pont en H et les batteries sont un montage courant.</figcaption></div>
+</figure>
+
+<a class="cadre suite" href="#bras-6-axes"><span>Projet suivant</span><strong>Bras à six axes</strong></a>
+</article>
+
+<article class="vue" data-vue="bras-6-axes" data-titre="Bras à six axes">
+<style>
+[data-vue="bras-6-axes"] .grand .scene{height:clamp(460px,72vh,780px)}
+[data-vue="bras-6-axes"] .vrai{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px 48px;align-items:end}
+[data-vue="bras-6-axes"] .vrai .texte{align-self:start}
+[data-vue="bras-6-axes"] .vrai h2{margin-bottom:20px}
+[data-vue="bras-6-axes"] .doigts{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:center}
+[data-vue="bras-6-axes"] .doigts h2{margin-bottom:20px}
+[data-vue="bras-6-axes"] .ouverture-pince{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin-top:20px;font-size:15px;color:var(--encre2)}
+[data-vue="bras-6-axes"] .ouverture-pince input{width:260px;height:44px;margin:0;accent-color:var(--encre);cursor:pointer}
+[data-vue="bras-6-axes"] .ouverture-pince output{font-family:var(--mono);color:var(--encre)}
+[data-vue="bras-6-axes"] .gestes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px;border-top:1px solid var(--encre)}
+[data-vue="bras-6-axes"] .gestes li{padding:16px 20px 0 0;color:var(--encre2);line-height:1.45}
+[data-vue="bras-6-axes"] .gestes li+li{border-left:1px solid var(--filet);padding-left:20px}
+[data-vue="bras-6-axes"] .gestes b{display:block;font:500 30px/1.2 var(--mono);color:var(--encre);margin-bottom:6px}
+[data-vue="bras-6-axes"] .calcul{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 40px;align-items:center}
+[data-vue="bras-6-axes"] .calcul .scene{height:clamp(480px,70vh,680px);margin-left:calc(-1*var(--marge));width:calc(100% + var(--marge))}
+[data-vue="bras-6-axes"] .calcul .scene canvas{-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
+[data-vue="bras-6-axes"] .nc{white-space:nowrap}
+[data-vue="bras-6-axes"] .panneau{padding-block:24px}
+[data-vue="bras-6-axes"] .dh th,[data-vue="bras-6-axes"] .dh td{padding:0 12px 0 0;height:46px;vertical-align:middle;border-color:var(--p-filet);color:var(--p-encre)}
+[data-vue="bras-6-axes"] .dh thead th{color:var(--p-encre2);border-bottom-color:var(--p-encre);height:36px}
+[data-vue="bras-6-axes"] .dh th:first-child{padding-left:12px;width:3rem;font-family:var(--mono);font-size:15px}
+[data-vue="bras-6-axes"] .dh td:nth-child(2){width:46%}
+[data-vue="bras-6-axes"] .dh label{display:grid;grid-template-columns:minmax(0,1fr) 3.4rem;align-items:center;gap:10px}
+[data-vue="bras-6-axes"] .dh input{width:100%;height:44px;margin:0;accent-color:var(--p-encre);cursor:pointer}
+[data-vue="bras-6-axes"] .dh output{font:400 15px var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+[data-vue="bras-6-axes"] .dh .actif>*{background:rgba(181,70,11,.13)}
+[data-vue="bras-6-axes"] .dh .actif input{accent-color:var(--accent)}
+[data-vue="bras-6-axes"] .dh .actif th{color:var(--accent-fonce);font-weight:600}
+[data-vue="bras-6-axes"] .resultat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 16px;align-items:center;margin-top:28px}
+[data-vue="bras-6-axes"] .resultat>span{font-family:var(--mono)}
+[data-vue="bras-6-axes"] .mat{position:relative;width:auto;font:400 15px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+[data-vue="bras-6-axes"] .mat::before,[data-vue="bras-6-axes"] .mat::after{content:"";position:absolute;top:0;bottom:0;width:7px;border:1.5px solid currentColor;border-right:0;left:0}
+[data-vue="bras-6-axes"] .mat::after{left:auto;right:0;border:1.5px solid currentColor;border-left:0}
+[data-vue="bras-6-axes"] .mat td{border:0;padding:4px 0 4px 14px;text-align:right;white-space:nowrap}
+[data-vue="bras-6-axes"] .mat td:last-child{padding-right:16px;padding-left:22px}
+[data-vue="bras-6-axes"] .mat.vive{width:100%}
+[data-vue="bras-6-axes"] .mat.vive td{width:22%}
+[data-vue="bras-6-axes"] .mat.vive tr:not(:last-child) td:last-child{color:var(--accent-fonce);font-weight:500}
+[data-vue="bras-6-axes"] .position{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:16px;color:var(--p-encre2);font-size:15px}
+[data-vue="bras-6-axes"] .position b{font:500 20px/1.3 var(--mono);font-variant-numeric:tabular-nums;color:var(--p-encre);display:inline-block;min-width:7ch;text-align:right}
+[data-vue="bras-6-axes"] .generale{margin-top:28px;overflow-x:auto;display:flex;align-items:center;gap:16px;font-family:var(--mono);font-size:15px}
+[data-vue="bras-6-axes"] .generale .mat td{text-align:center;padding-block:6px}
+@media (max-width:1100px){
+[data-vue="bras-6-axes"] .calcul{grid-template-columns:minmax(0,1fr)}
+[data-vue="bras-6-axes"] .calcul .scene{margin-right:calc(-1*var(--marge));width:auto;height:clamp(360px,54vh,480px)}
+[data-vue="bras-6-axes"] .calcul .scene canvas{-webkit-mask-image:none;mask-image:none}
+[data-vue="bras-6-axes"] .panneau{padding-top:0}
+}
+@media (max-width:900px){
+  [data-vue="bras-6-axes"] .vrai,[data-vue="bras-6-axes"] .doigts,[data-vue="bras-6-axes"] .calcul{grid-template-columns:minmax(0,1fr)}
+  [data-vue="bras-6-axes"] .calcul .scene{margin-right:calc(-1*var(--marge));width:auto;height:clamp(360px,54vh,480px)}
+  [data-vue="bras-6-axes"] .calcul .scene canvas{-webkit-mask-image:none;mask-image:none}
+  [data-vue="bras-6-axes"] .panneau{padding-top:0}
+  [data-vue="bras-6-axes"] .gestes{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  [data-vue="bras-6-axes"] .gestes li:nth-child(3){border-left:0;padding-left:0}
+  [data-vue="bras-6-axes"] .gestes li:nth-child(n+3){border-top:1px solid var(--filet);margin-top:20px}
+}
+@media (max-width:600px){
+  [data-vue="bras-6-axes"] .grand .scene{height:clamp(360px,62vh,500px)}
+  [data-vue="bras-6-axes"] .dh th:first-child{padding-left:6px;width:1.6rem}
+  [data-vue="bras-6-axes"] .dh th,[data-vue="bras-6-axes"] .dh td{padding-right:6px}
+  [data-vue="bras-6-axes"] .dh td.n,[data-vue="bras-6-axes"] .dh th.n,[data-vue="bras-6-axes"] .dh output{font-size:13px}
+  [data-vue="bras-6-axes"] .dh td:nth-child(2){width:42%}
+  [data-vue="bras-6-axes"] .dh label{grid-template-columns:minmax(0,1fr) 2.7rem;gap:6px}
+  [data-vue="bras-6-axes"] .dh td.n.long{white-space:normal}
+  [data-vue="bras-6-axes"] .resultat{grid-template-columns:minmax(0,1fr)}
+  [data-vue="bras-6-axes"] .mat.vive{font-size:14px}
+  [data-vue="bras-6-axes"] .mat.vive td{padding-left:6px}
+  [data-vue="bras-6-axes"] .mat.vive td:last-child{padding-right:12px}
+  [data-vue="bras-6-axes"] .ouverture-pince input{width:100%}
+  [data-vue="bras-6-axes"] .generale{font-size:13px;gap:10px;flex-direction:column;align-items:flex-start}
+  [data-vue="bras-6-axes"] .generale .mat{font-size:13px;width:100%}
+  [data-vue="bras-6-axes"] .generale .mat td{padding-left:4px;padding-right:4px}
+  [data-vue="bras-6-axes"] .position{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}
+  [data-vue="bras-6-axes"] .position b{font-size:17px;min-width:6ch}
+  [data-vue="bras-6-axes"] .dh th:nth-child(3),[data-vue="bras-6-axes"] .dh td:nth-child(3){padding-right:10px}
+}
+@media (max-width:370px){
+  [data-vue="bras-6-axes"] .nc{white-space:normal}
+  [data-vue="bras-6-axes"] .generale .mat{font-size:11.5px}
+  [data-vue="bras-6-axes"] .generale .mat td{padding-left:2px;padding-right:2px}
+  [data-vue="bras-6-axes"] .generale .mat td:last-child{padding-right:8px}
+}
+</style>
+
+<header class="cadre tete">
+<a class="retour" href="#projets">Tous les projets</a>
+<h1>Bras à six axes, imprimé en 3D et mis en équations</h1>
+<p class="chapeau">Six servomoteurs commandés par une Arduino Mega&nbsp;: cinq pour les articulations, le sixième pour la pince. Un tableau de six lignes sert à calculer la position de la pince.</p>
+</header>
+
+<dl class="cadre fiche">
+<div><dt>Type</dt><dd>Bras articulé, pièces imprimées en 3D</dd></div>
+<div><dt>Les six moteurs</dt><dd>Base, épaule, coude, deux au poignet, un pour la pince</dd></div>
+<div><dt>Commande</dt><dd>Arduino Mega 2560</dd></div>
+<div><dt>Calcul de position</dt><dd>Méthode de <span class="nc">Denavit-Hartenberg</span></dd></div>
+</dl>
+
+<figure class="plateau plateau--nuit grand">
+<div class="scene" data-scene="bras-6-axes-principale" data-affiche="img/vignette-bras-6-axes.jpg" role="img" aria-label="Le bras vert et rouge, boulonné sur une planche, prend un cube jaune à l’emplacement A et le pose à l’emplacement B. À gauche, une carte Arduino Mega et une platine d’essai d’où partent les câbles des servomoteurs."></div>
+<div class="cadre">
+<div class="reglages" data-reglages="bras-6-axes-principale"></div>
+<figcaption class="legende">Pièces modélisées d’après la photo et la vue éclatée de la CAO&nbsp;: les longueurs cotées viennent de la CAO, le reste est relevé sur les images. La planche, le détail du câblage et le cycle du cube sont ajoutés, avec des angles calculés par cinématique inverse.</figcaption>
+</div>
+</figure>
+
+<section class="bloc cadre vrai">
+<figure class="photo"><img src="img/bras-6-axes-photo.jpg" width="1600" height="1012" loading="lazy" alt="Le vrai bras sur une table blanche&nbsp;: embase et avant-bras verts, bras rouge, pince à deux roues dentées tenue par des vis, câbles de servomoteurs"><figcaption>Un servomoteur bleu est logé dans l’avant-bras, un autre pend sous la pince.</figcaption></figure>
+<div class="pile">
+<div class="texte">
+<h2>Le bras monté</h2>
+<p>Les moteurs font partie de la structure. Chacun est vissé dans une pièce imprimée et porte la suivante directement sur son axe.</p>
+<p>En contrepartie, l’épaule et le coude portent aussi le poids des moteurs placés plus loin sur le bras. Le servomoteur du coude est plus gros que les deux bleus, au poignet et sous la pince.</p>
+</div>
+<figure class="photo"><img src="img/bras-6-axes-cablage.jpg" width="1085" height="678" loading="lazy" alt="Carte Arduino Mega 2560 et platine d’essai reliées aux câbles des servomoteurs"><figcaption>L’Arduino Mega 2560 et la platine d’essai.</figcaption></figure>
+</div>
+</section>
+
+<section class="bloc cadre doigts">
+<div class="texte">
+<h2>Un seul moteur ferme les deux doigts</h2>
+<p>Le servomoteur ne fait tourner qu’une roue dentée, ici en orange. Elle entraîne l’autre en sens inverse, du même angle&nbsp;: les deux doigts se referment ensemble, au centre.</p>
+<p>Chaque doigt est tenu par deux barres presque égales, de 30,49 et 31&nbsp;mm. Il se déplace donc presque sans pivoter, et les deux faces qui serrent l’objet restent à peu près parallèles.</p>
+<div class="ouverture-pince"><label for="ouverture-pince">Écartement <output data-ouverture-valeur>24&nbsp;mm</output></label><input id="ouverture-pince" type="range" min="10" max="54" step="1" value="24" data-ouverture></div>
+</div>
+<figure class="photo"><div class="graphe" data-plan-pince></div><figcaption>La pince vue de dessus. Les trois cotes, en millimètres, viennent de la CAO&nbsp;; l’écartement est celui du modèle 3D.</figcaption></figure>
+</section>
+
+<section class="bloc cadre">
+<div class="deux">
+<h2>À quoi sert un tableau DH</h2>
+<div class="texte">
+<p>Un programme connaît l’angle qu’il demande à chaque moteur. Pour prendre un objet, il doit aussi savoir où se trouve la pince. Le tableau de <span class="nc">Denavit-Hartenberg</span>, ou DH, permet de passer des angles à cette position.</p>
+<p>Il découpe le bras en segments. Chaque ligne décrit le trajet d’une articulation à la suivante, toujours avec les quatre mêmes gestes. Quand le moteur tourne, seul θ change. Les trois autres valeurs sont fixes.</p>
+</div>
+</div>
+<ul class="gestes">
+<li><b>θ</b>Tourner autour de l’axe du moteur</li>
+<li><b>d</b>Avancer le long de cet axe</li>
+<li><b>a</b>Se décaler jusqu’à l’axe suivant</li>
+<li><b>α</b>Basculer pour s’aligner sur lui</li>
+</ul>
+</section>
+
+<figure class="plateau plateau--beton">
+<div class="cadre calcul">
+<div class="scene" data-scene="bras-6-axes-reperes" role="img" aria-label="Squelette du bras&nbsp;: six articulations cylindriques reliées par des barres, avec un repère à trois flèches à chacune. L’articulation en mouvement est en orange, comme sa ligne dans le tableau."></div>
+<div class="panneau">
+<table class="dh" data-dh aria-label="Tableau de Denavit-Hartenberg, angles réglables">
+<thead><tr><th scope="col">i</th><th scope="col">θ</th><th scope="col" class="n">d (mm)</th><th scope="col" class="n">a (mm)</th><th scope="col" class="n">α</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td><label><input type="range" min="-180" max="180" step="1" value="-28" aria-label="θ1"><output>−28°</output></label></td><td class="n">94,78</td><td class="n">0</td><td class="n">π/2</td></tr>
+<tr><th scope="row">2</th><td><label><input type="range" min="-180" max="180" step="1" value="78" aria-label="θ2"><output>78°</output></label></td><td class="n">0</td><td class="n">120</td><td class="n">0</td></tr>
+<tr><th scope="row">3</th><td><label><input type="range" min="-180" max="180" step="1" value="-84" aria-label="θ3"><output>−84°</output></label></td><td class="n">0</td><td class="n">115</td><td class="n">π/2</td></tr>
+<tr><th scope="row">4</th><td><label><input type="range" min="0" max="360" step="1" value="180" aria-label="θ4"><output>180°</output></label></td><td class="n">29,5</td><td class="n">0</td><td class="n">π/2</td></tr>
+<tr><th scope="row">5</th><td><label><input type="range" min="0" max="360" step="1" value="180" aria-label="θ5"><output>180°</output></label></td><td class="n">0</td><td class="n">77</td><td class="n">π/2</td></tr>
+<tr><th scope="row">6</th><td><label><input type="range" min="-180" max="180" step="1" value="0" aria-label="θ6"><output>0°</output></label></td><td class="n long">39,49 + 60,31</td><td class="n">0</td><td class="n">π/2</td></tr>
+</tbody>
+</table>
+<div class="resultat">
+<span>T<sub>06</sub> =</span>
+<table class="mat vive" data-t06 aria-label="Matrice T06, de la base à la pince"><tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+</div>
+<p class="position" data-pos><span>x <b></b> mm</span><span>y <b></b> mm</span><span>z <b></b> mm</span></p>
+</div>
+</div>
+<div class="cadre">
+<div class="reglages" data-reglages="bras-6-axes-reperes"></div>
+<figcaption class="legende">Le schéma suit les valeurs du tableau DH du projet et ne reproduit pas la forme extérieure du bras. Axes x en rouge, y en vert, z en bleu&nbsp;: chaque articulation tourne autour d’un axe z.</figcaption>
+</div>
+</figure>
+
+<section class="bloc cadre">
+<div class="deux">
+<h2>Du tableau à la position de la pince</h2>
+<div class="texte">
+<p>Les quatre gestes d’une ligne tiennent dans une matrice de quatre lignes et quatre colonnes. En multipliant les six matrices dans l’ordre, on obtient T<sub>06</sub>, qui va de la base à la pince.</p>
+<p>Ses trois premières colonnes disent comment la pince est orientée. La dernière donne sa position en millimètres&nbsp;: ce sont les x, y et z affichés plus haut.</p>
+<div class="generale"><span>T<sub>i</sub> =</span><table class="mat" aria-label="Matrice générale d’une ligne du tableau"><tbody><tr><td>cos θ</td><td>−sin θ cos α</td><td>sin θ sin α</td><td>a cos θ</td></tr><tr><td>sin θ</td><td>cos θ cos α</td><td>−cos θ sin α</td><td>a sin θ</td></tr><tr><td>0</td><td>sin α</td><td>cos α</td><td>d</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
+</div>
+</div>
+</section>
+
+<a class="cadre suite" href="#suiveur-de-mur"><span>Projet suivant</span><strong>Robot suiveur de mur</strong></a>
+</article>
+
+<article class="vue" data-vue="suiveur-de-mur" data-titre="Robot suiveur de mur">
+<style>
+[data-vue="suiveur-de-mur"] .plateau--jaune{--p-encre2:#41340a}
+[data-vue="suiveur-de-mur"] .instrument{padding-bottom:8px;border-top:1px solid var(--p-filet)}
+[data-vue="suiveur-de-mur"] .instrument>p{font-size:15px;color:var(--p-encre2);padding-block:14px 6px}
+[data-vue="suiveur-de-mur"] .instrument text{fill:var(--p-encre2)}
+[data-vue="suiveur-de-mur"] .plateau--jaune .legende{padding-top:12px}
+[data-vue="suiveur-de-mur"] .donnee b{min-height:26px}
+
+/* Les quatre cas : un seul mur, une seule bande dessinée, coupée en quatre. */
+[data-vue="suiveur-de-mur"] .regle{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 64px;align-items:end;margin-bottom:40px}
+[data-vue="suiveur-de-mur"] .regle p{max-width:44rem;color:var(--encre2)}
+[data-vue="suiveur-de-mur"] .cas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-vue="suiveur-de-mur"] .cas svg{display:block;width:100%;height:auto;overflow:hidden}
+[data-vue="suiveur-de-mur"] .cas p{padding:14px 24px 0 0;color:var(--encre2)}
+[data-vue="suiveur-de-mur"] .cas b{display:block;color:var(--encre);font-weight:600;font-size:18px}
+[data-vue="suiveur-de-mur"] .cas .mur{fill:var(--encre)}
+[data-vue="suiveur-de-mur"] .cas .seuil{stroke:var(--encre3);stroke-width:1.2;stroke-dasharray:6 5}
+[data-vue="suiveur-de-mur"] .cas .mesure{stroke:var(--encre);stroke-width:1.4;fill:none}
+[data-vue="suiveur-de-mur"] .cas .va{stroke:var(--accent);stroke-width:3.5;fill:none}
+[data-vue="suiveur-de-mur"] .cas .pointe{fill:var(--accent)}
+[data-vue="suiveur-de-mur"] .cas .corps{fill:var(--fond);stroke:var(--encre);stroke-width:2}
+[data-vue="suiveur-de-mur"] .cas .plein{fill:var(--encre)}
+[data-vue="suiveur-de-mur"] .cas text{font:400 15px var(--mono);fill:var(--encre2)}
+
+/* Le robot réel */
+[data-vue="suiveur-de-mur"] .reel{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px 48px;align-items:start}
+[data-vue="suiveur-de-mur"] .reel h2{margin-bottom:20px}
+[data-vue="suiveur-de-mur"] .reel .texte{padding-top:36px}
+[data-vue="suiveur-de-mur"] .reel .colonne{display:grid;gap:32px}
+[data-vue="suiveur-de-mur"] .reel .texte p{color:var(--encre2)}
+
+/* Le robot en étages */
+[data-vue="suiveur-de-mur"] .etages{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);gap:0 48px;align-items:stretch;padding-right:max(var(--marge),calc((100% - var(--large))/2 + var(--marge)))}
+[data-vue="suiveur-de-mur"] .etages .scene{height:clamp(560px,86vh,820px)}
+[data-vue="suiveur-de-mur"] .etages .notice{display:flex;flex-direction:column;justify-content:center;gap:20px;padding-block:48px}
+[data-vue="suiveur-de-mur"] .etages .notice p{color:var(--p-encre2)}
+[data-vue="suiveur-de-mur"] .etages .reglages{margin-top:8px;gap:20px 24px}
+[data-vue="suiveur-de-mur"] .etages .reglage,[data-vue="suiveur-de-mur"] .etages .reglage input[type=range]{width:100%}
+[data-vue="suiveur-de-mur"] .etages .legende{padding:0}
+[data-vue="suiveur-de-mur"] .cle{display:none;width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:15px;line-height:1.35}
+[data-vue="suiveur-de-mur"] .cle.montre{display:grid}
+[data-vue="suiveur-de-mur"] .cle li{display:flex;gap:10px;align-items:baseline}
+[data-vue="suiveur-de-mur"] .cle span{flex:none;width:18px;height:4px;transform:translateY(-4px)}
+[data-vue="suiveur-de-mur"] .roles{display:none}
+
+/* Limites */
+[data-vue="suiveur-de-mur"] .limites{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:40px 64px;align-items:start}
+[data-vue="suiveur-de-mur"] .limites h2{margin-bottom:16px}
+[data-vue="suiveur-de-mur"] .limites .avant{max-width:42rem;color:var(--encre2);margin-bottom:24px;text-wrap:pretty}
+@media (max-width:1279px){
+  [data-vue="suiveur-de-mur"] .etages{grid-template-columns:minmax(0,1fr);padding-right:0}
+  [data-vue="suiveur-de-mur"] .etages .notice{padding:32px var(--marge);max-width:56rem}
+  [data-vue="suiveur-de-mur"] .etages .scene{height:clamp(460px,76vh,640px)}
+}
+@media (max-width:1000px){
+  [data-vue="suiveur-de-mur"] .regle,[data-vue="suiveur-de-mur"] .reel,[data-vue="suiveur-de-mur"] .limites{grid-template-columns:minmax(0,1fr)}
+  [data-vue="suiveur-de-mur"] .cas{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
+  [data-vue="suiveur-de-mur"] .reel .texte{padding-top:32px}
+}
+@media (max-width:639px){
+  [data-vue="suiveur-de-mur"] .etages .scene{height:470px}
+  [data-vue="suiveur-de-mur"] .donnees{gap:8px 20px}
+  [data-vue="suiveur-de-mur"] .donnee b{font-size:16px;min-width:0!important}
+  [data-vue="suiveur-de-mur"] .donnee{flex:1 1 auto}
+  [data-vue="suiveur-de-mur"] .cas text{font-size:22px}
+  [data-vue="suiveur-de-mur"] .cas p{padding-right:16px}
+  [data-vue="suiveur-de-mur"] .roles{display:block;border-top:1px solid var(--p-filet)}
+  [data-vue="suiveur-de-mur"] .roles div{padding-block:10px;border-bottom:1px solid var(--p-filet)}
+  [data-vue="suiveur-de-mur"] .roles dt{font-weight:500}
+  [data-vue="suiveur-de-mur"] .roles dd{font-size:15px;color:var(--p-encre2)}
+}
+</style>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Longer un mur et esquiver les obstacles</h1>
+<p class="chapeau">Il mesure la distance au mur avec un capteur à ultrasons placé à droite. Un second capteur surveille la voie devant lui. J’ai construit ce prototype pour valider une navigation réactive simple&nbsp;: le robot décide après chaque mesure.</p></header>
+<dl class="cadre fiche">
+<div><dt>Cadre</dt><dd>Projet académique</dd></div>
+<div><dt>Commande</dt><dd>Arduino Mega 2560, programme en C++</dd></div>
+<div><dt>Perception</dt><dd>2&nbsp;capteurs à ultrasons HC-SR04</dd></div>
+<div><dt>Châssis</dt><dd>2&nbsp;roues motrices, 1&nbsp;roue&nbsp;folle</dd></div>
+</dl>
+
+<figure class="plateau plateau--jaune">
+<div class="scene" data-scene="suiveur-de-mur-principale" data-affiche="img/vignette-suiveur-de-mur.jpg" role="img" aria-label="Le robot roule dans une arène, le long d’un mur blanc en L. Deux cônes montrent ce que mesurent ses capteurs à ultrasons, devant et à droite. Une trace au sol garde son trajet, en zigzag avec les seuils, lisse avec le PID."></div>
+<div class="cadre">
+<div class="reglages" data-reglages="suiveur-de-mur-principale"></div>
+<div class="instrument"><p>Distance mesurée par le capteur de droite</p><div class="graphe" id="suiveur-graphe" role="img" aria-label="Courbe en direct de la distance au mur sur les vingt dernières secondes, avec les deux seuils du programme."></div></div>
+<figcaption class="legende">Le robot est modélisé d’après mes photos et suit la même boucle que mon programme. L’arène, les seuils, les vitesses, les temps d’attente et tout le mode PID sont choisis pour cette simulation.</figcaption>
+</div></figure>
+
+<section class="cadre bloc">
+<div class="regle"><h2>Comment le robot décide</h2>
+<p>Le programme lit les deux capteurs, choisit une réponse, puis recommence. Le test de l’obstacle passe en premier. Si la voie est libre, seule la distance au mur compte. Pour tourner, le robot fait aller une roue plus vite que l’autre.</p></div>
+<div class="cas" id="suiveur-cas">
+<div data-cas="obstacle"><p><b>Obstacle devant</b>Le robot arrête d’avancer et esquive.</p></div>
+<div data-cas="pres"><p><b>Trop près du mur</b>Il s’en écarte.</p></div>
+<div data-cas="droit"><p><b>Entre les deux seuils</b>Il continue tout droit.</p></div>
+<div data-cas="loin"><p><b>Trop loin du mur</b>Il s’en rapproche.</p></div>
+</div>
+</section>
+
+<section class="cadre bloc reel">
+<div><figure class="photo"><img src="img/suiveur-de-mur-profil.jpg" width="860" height="520" loading="lazy" alt="Le robot tenu en main, vu de son côté droit : roue jaune, capteur à ultrasons latéral, support de piles noir et capteur avant sur son servomoteur."><figcaption>Le robot vu de son côté droit. Le capteur qui mesure la distance au mur est juste devant la roue.</figcaption></figure>
+<div class="texte"><h2>Le robot réel</h2>
+<p>Le châssis est une plaque transparente, prolongée à l’avant par une plaque blanche qui porte les piles et le capteur frontal. L’Arduino est à l’arrière, entre les roues. Juste devant se trouve le pont en H, la carte qui pilote les moteurs.</p>
+<p>Le schéma de câblage préliminaire a été fait avec Cirkit Designer.</p></div></div>
+<div class="colonne">
+<figure class="photo"><img src="img/suiveur-de-mur-face.jpg" width="1200" height="1060" loading="lazy" alt="L’avant du robot : un capteur HC-SR04 posé sur un petit servomoteur bleu, devant le support de piles."><figcaption>Le capteur avant est monté sur un petit servomoteur.</figcaption></figure>
+<figure class="photo"><img src="img/suiveur-de-mur-capteur-droit.jpg" width="1280" height="620" loading="lazy" alt="Le capteur HC-SR04 de droite, fixé sur un support blanc à côté de la roue."><figcaption>Le capteur de droite, posé sur un petit support blanc.</figcaption></figure>
+</div>
+</section>
+
+<figure class="plateau plateau--beton">
+<div class="etages">
+<div class="scene" data-scene="suiveur-de-mur-eclate" role="img" aria-label="Le robot s’ouvre en étages : roues et moteurs, plaque transparente, plaque blanche, piles, pont en H, Arduino Mega et capteurs. Les fils restent branchés."></div>
+<div class="notice">
+<h2>Les pièces et l’alimentation</h2>
+<p>Les moteurs demandent beaucoup de courant d’un coup. Pour en protéger l’Arduino, la commande et la puissance ont chacune leur alimentation.</p>
+<p>Côté puissance, quatre cellules de 3,7&nbsp;V en série donnent 14,8&nbsp;V au pont en H.</p>
+<div class="reglages" data-reglages="suiveur-de-mur-eclate"></div>
+<dl class="roles">
+<div><dt>Arduino Mega 2560</dt><dd>Boucle principale et lecture des capteurs</dd></div>
+<div><dt>2 capteurs HC-SR04</dt><dd>Un à l’avant pour les obstacles, un à droite pour la distance au mur</dd></div>
+<div><dt>Pont en H L298N</dt><dd>Pilotage des deux moteurs à courant continu</dd></div>
+<div><dt>2 roues motrices, 1 roue folle</dt><dd>Entraînement différentiel</dd></div>
+<div><dt>4 cellules LiPo de 3,7&nbsp;V en série</dt><dd>14,8&nbsp;V pour le circuit de puissance</dd></div>
+</dl>
+<figcaption class="legende">Les pièces sont celles du robot, placées d’après les photos. Le trajet des fils et le choix des broches sont reconstitués.</figcaption>
+</div></div></figure>
+
+<section class="cadre bloc limites">
+<div><h2>Ce qui reste à corriger</h2>
+<p class="avant">Le prototype a validé le principe, mais il garde quatre défauts. Les trois premiers se voient dans la simulation en haut de la page. Le mode PID y essaie leurs corrections&nbsp;: le virage est dosé selon l’écart au mur, les mesures sont filtrées et les capteurs restent lus pendant l’esquive.</p>
+<div class="defile"><table class="empile">
+<thead><tr><th>Constat</th><th>Cause</th><th>Correction envisagée</th></tr></thead>
+<tbody>
+<tr><th scope="row">Le robot avance en zigzag</th><td data-l="Cause :">Commande tout ou rien, à seuils</td><td data-l="Correction :">Correcteur PID</td></tr>
+<tr><th scope="row">Fausses détections</th><td data-l="Cause :">Échos parasites, aucune mesure filtrée</td><td data-l="Correction :">Filtre médian</td></tr>
+<tr><th scope="row">Capteurs ignorés pendant les manœuvres</th><td data-l="Cause :">Programme bloquant, avec des délais</td><td data-l="Correction :">Machine à états et <code>millis()</code></td></tr>
+<tr><th scope="row">Environ 2&nbsp;V perdus en chaleur</th><td data-l="Cause :">Transistors bipolaires du L298N</td><td data-l="Correction :">Pont MOSFET adapté à 14,8&nbsp;V</td></tr>
+</tbody></table></div></div>
+<figure class="photo"><img src="img/suiveur-de-mur-gazebo.jpg" width="880" height="587" loading="lazy" alt="Fenêtre de Gazebo Sim : une caisse rouge et deux roues jaunes sur un sol quadrillé."><figcaption>Le robot réduit à une caisse et deux roues, dans le simulateur Gazebo Sim.</figcaption></figure>
+</section>
+<a class="cadre suite" href="#coffre-fort"><span>Projet suivant</span><strong>Coffre-fort RFID</strong></a>
+</article>
+
+<article class="vue" data-vue="coffre-fort" data-titre="Coffre-fort RFID">
+<style>
+[data-vue="coffre-fort"] .plateau--kraft{--plateau:#cdb68f;--p-encre:#1b1814;--p-encre2:#463a28;--p-filet:rgba(27,24,20,.3);--p-touche:rgba(255,252,244,.5);--p-actif:#1b1814;--p-actif-texte:#fff}
+[data-vue="coffre-fort"] .nc{white-space:nowrap}
+[data-vue="coffre-fort"] code{font-variant-ligatures:none}
+[data-vue="coffre-fort"] .plateau--kraft :focus-visible{outline-color:var(--p-encre)}
+[data-vue="coffre-fort"] .poste{display:grid;grid-template-columns:minmax(0,1fr) 416px;grid-template-rows:auto auto;max-width:var(--large);margin-inline:auto}
+[data-vue="coffre-fort"] .poste .scene{height:clamp(480px,68vh,680px)}
+[data-vue="coffre-fort"] .commande{grid-column:1;padding:0 32px 24px var(--marge)}
+[data-vue="coffre-fort"] .commande .reglages{padding-block:16px 0;gap:16px 12px}
+[data-vue="coffre-fort"] .commande .reglage{width:100%}
+[data-vue="coffre-fort"] .consigne{padding-block:12px;font-size:15px;line-height:1.45}
+[data-vue="coffre-fort"] .consigne b{font:500 17px var(--mono)}
+[data-vue="coffre-fort"] .direct{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:24px var(--marge) 24px 0}
+[data-vue="coffre-fort"] .direct svg{display:block;width:100%;max-width:368px;height:auto;overflow:visible;font:500 14px var(--texte)}
+[data-vue="coffre-fort"] .direct .fil{fill:none;stroke:currentColor;stroke-width:1;opacity:.75}
+[data-vue="coffre-fort"] .direct .pointe{fill:none;stroke:currentColor;stroke-width:1.2}
+[data-vue="coffre-fort"] .direct .cond{fill:var(--p-encre2);font:400 13px var(--texte)}
+[data-vue="coffre-fort"] .etat rect{fill:var(--plateau);stroke:currentColor}
+[data-vue="coffre-fort"] .etat text{fill:currentColor}
+[data-vue="coffre-fort"] .etat.actif rect{fill:var(--p-actif)}
+[data-vue="coffre-fort"] .etat.actif text{fill:var(--p-actif-texte)}
+[data-vue="coffre-fort"] .listing{font:13px/1.5 var(--mono);border-block:1px solid var(--p-filet);padding-block:8px;min-height:137px}
+[data-vue="coffre-fort"] .listing li{display:grid;grid-template-columns:36px minmax(0,1fr);padding:2px 8px 2px 4px}
+[data-vue="coffre-fort"] .listing b{font-weight:400;color:var(--p-encre2)}
+[data-vue="coffre-fort"] .listing code{font-size:13px;white-space:pre;overflow:hidden;text-overflow:ellipsis;font-variant-ligatures:none}
+[data-vue="coffre-fort"] .listing li[aria-current]{background:var(--p-actif);color:var(--p-actif-texte)}
+[data-vue="coffre-fort"] .listing li[aria-current] b{color:inherit}
+[data-vue="coffre-fort"] .listing .retiree code{text-decoration:line-through}
+[data-vue="coffre-fort"] .vars{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px 16px;font-size:14px;color:var(--p-encre2)}
+[data-vue="coffre-fort"] .vars dd{font:500 14px/1.5 var(--mono);color:var(--p-encre);min-width:7ch;white-space:nowrap}
+
+[data-vue="coffre-fort"] .objet{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px 56px;align-items:end}
+
+[data-vue="coffre-fort"] .atelier{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px 72px;align-items:start}
+[data-vue="coffre-fort"] .atelier>div:first-child{position:sticky;top:min(96px,calc(100vh - 1080px))}
+[data-vue="coffre-fort"] .atelier h2{margin-bottom:16px}
+[data-vue="coffre-fort"] .atelier .intro{color:var(--encre2);max-width:26rem;margin-bottom:28px}
+[data-vue="coffre-fort"] #coffre-carte{max-width:380px}
+[data-vue="coffre-fort"] #coffre-carte svg{display:block;font:13px var(--mono);font-variant-ligatures:none}
+[data-vue="coffre-fort"] #coffre-carte rect{fill:#565c57}
+[data-vue="coffre-fort"] #coffre-carte .forte{fill:var(--accent)}
+[data-vue="coffre-fort"] #coffre-carte .masquee{fill:none;stroke:#565c57;stroke-dasharray:3 2}
+[data-vue="coffre-fort"] #coffre-carte .accolade{fill:none;stroke:#7d857e}
+[data-vue="coffre-fort"] #coffre-carte text{fill:var(--accent)}
+[data-vue="coffre-fort"] #coffre-carte .nom-partie{fill:var(--encre3)}
+[data-vue="coffre-fort"] .defaut{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,9fr) minmax(0,9fr);grid-template-rows:auto auto;gap:20px 24px;padding-block:36px 40px;border-top:1px solid var(--filet);align-items:start}
+[data-vue="coffre-fort"] .defaut:first-child{padding-top:6px;border-top:0}
+[data-vue="coffre-fort"] .defaut>div:first-child{grid-row:1/3;padding-right:16px}
+[data-vue="coffre-fort"] .defaut h3{font-size:24px;font-weight:500;letter-spacing:-.01em;line-height:1.25;margin-bottom:12px}
+[data-vue="coffre-fort"] .defaut p{color:var(--encre2);font-size:16px}
+[data-vue="coffre-fort"] .essai svg{display:block;width:100%;height:auto;border-radius:3px}
+[data-vue="coffre-fort"] .essai figcaption{font-size:15px;line-height:1.45;color:var(--encre2);padding-top:10px}
+[data-vue="coffre-fort"] .essai figcaption b{font-weight:600;color:var(--encre)}
+[data-vue="coffre-fort"] .frappe{display:flex;gap:6px;padding-top:10px}
+[data-vue="coffre-fort"] .frappe span{width:32px;height:32px;display:grid;place-items:center;font:500 15px var(--mono);border:1px solid #565c57;color:#7d857e;border-radius:3px;text-decoration:line-through}
+[data-vue="coffre-fort"] .frappe.lue span{background:#2674bb;border-color:#cfd6d3;color:#fff;text-decoration:none}
+[data-vue="coffre-fort"] .defaut pre{grid-column:2/-1;display:grid;gap:4px;padding:14px 16px}
+[data-vue="coffre-fort"] .defaut pre i{font-style:normal;color:var(--encre3);display:inline-block;min-width:5ch}
+[data-vue="coffre-fort"] .defaut .touche{--p-filet:#565c57;--p-touche:transparent;--p-encre:#eef0ec;--p-encre2:#b3bab2;margin-top:16px;white-space:nowrap}
+
+[data-vue="coffre-fort"] .plan{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 72px;align-items:start}
+[data-vue="coffre-fort"] .plan h2{margin-bottom:28px}
+[data-vue="coffre-fort"] .plan ol{border-top:1px solid var(--encre)}
+[data-vue="coffre-fort"] .plan li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:4px 24px;padding-block:14px;border-bottom:1px solid var(--filet)}
+[data-vue="coffre-fort"] .plan li b{font-weight:600}
+[data-vue="coffre-fort"] .plan li span{color:var(--encre2)}
+
+[data-vue="coffre-fort"] .avant-cablage{padding-bottom:40px}
+[data-vue="coffre-fort"] .etabli{display:grid;grid-template-columns:432px minmax(0,1fr);max-width:var(--large);margin-inline:auto}
+[data-vue="coffre-fort"] .etabli .scene{height:clamp(480px,72vh,700px)}
+[data-vue="coffre-fort"] .fils{align-self:start;padding:72px 0 24px var(--marge);min-height:560px}
+[data-vue="coffre-fort"] .fils>li{border-bottom:1px solid var(--p-filet)}
+[data-vue="coffre-fort"] .fils>li:first-child{border-top:1px solid var(--p-filet)}
+[data-vue="coffre-fort"] .fils button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:baseline;width:100%;min-height:48px;padding:12px 8px;border:0;background:none;color:inherit;font:500 17px/1.35 var(--texte);text-align:left;cursor:pointer;transition:background-color 160ms var(--courbe)}
+[data-vue="coffre-fort"] .fils button:hover{background:var(--p-touche)}
+[data-vue="coffre-fort"] .fils button[aria-expanded=true]{background:var(--p-actif);color:var(--p-actif-texte)}
+[data-vue="coffre-fort"] .fils button span{font:400 15px var(--texte);color:var(--p-encre2)}
+[data-vue="coffre-fort"] .fils button[aria-expanded=true] span{color:inherit}
+[data-vue="coffre-fort"] .detail{padding:12px 8px 16px}
+[data-vue="coffre-fort"] .detail[hidden]{display:none}
+[data-vue="coffre-fort"] .detail p{font-size:15px;line-height:1.45;color:var(--p-encre2);margin-bottom:10px}
+[data-vue="coffre-fort"] .detail ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;font:14px/1.6 var(--mono)}
+[data-vue="coffre-fort"] .detail li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;align-items:center}
+[data-vue="coffre-fort"] .detail li::before{content:"";height:3px;border-radius:2px;background:var(--c)}
+[data-vue="coffre-fort"] .etiq.choisi{background:var(--p-actif);color:var(--p-actif-texte)}
+@media (max-width:1100px){
+[data-vue="coffre-fort"] .poste,[data-vue="coffre-fort"] .etabli{grid-template-columns:minmax(0,1fr)}
+[data-vue="coffre-fort"] .commande{padding-inline:var(--marge)}
+[data-vue="coffre-fort"] .direct{grid-column:1;grid-row:auto;padding:0 var(--marge) 24px;max-width:480px}
+[data-vue="coffre-fort"] .etabli .scene{order:-1}
+[data-vue="coffre-fort"] .fils{padding:0 var(--marge) 24px;min-height:0}
+}
+@media (min-width:760px) and (max-width:1100px){
+[data-vue="coffre-fort"] .direct{display:grid;grid-template-columns:minmax(0,368px) 340px;grid-template-rows:auto auto;gap:20px 24px;align-items:center;max-width:none}
+[data-vue="coffre-fort"] #coffre-machine{grid-row:1/3}
+[data-vue="coffre-fort"] .listing{align-self:end}[data-vue="coffre-fort"] .listing li{grid-template-columns:32px minmax(0,1fr)}[data-vue="coffre-fort"] .vars{align-self:start}
+}
+@media (min-width:640px) and (max-width:900px){[data-vue="coffre-fort"] .atelier>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);grid-template-rows:auto 1fr;gap:0 40px}[data-vue="coffre-fort"] #coffre-carte{grid-area:1/2/3/3;width:100%}}
+@media (max-width:900px){[data-vue="coffre-fort"] .objet,[data-vue="coffre-fort"] .atelier,[data-vue="coffre-fort"] .plan{grid-template-columns:minmax(0,1fr)}[data-vue="coffre-fort"] .atelier>div:first-child{position:static}}
+@media (max-width:600px){
+[data-vue="coffre-fort"] .poste .scene{height:480px}
+[data-vue="coffre-fort"] .etabli .scene{height:430px}
+[data-vue="coffre-fort"] .defaut{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 14px}
+[data-vue="coffre-fort"] .defaut>div:first-child{grid-column:1/-1;grid-row:auto;padding-right:0}
+[data-vue="coffre-fort"] .defaut pre{grid-column:1/-1}
+[data-vue="coffre-fort"] .ordi{display:none}
+[data-vue="coffre-fort"] .frappe{gap:4px}
+[data-vue="coffre-fort"] .frappe span{width:28px;height:28px}
+[data-vue="coffre-fort"] .plan li{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Coffre-fort à badge et mot de passe</h1><p class="chapeau">Un badge réveille l’écran et le clavier, puis un code ouvre la porte. Une boîte en carton, une carte Arduino et 212&nbsp;lignes de C++&nbsp;: j’ai conçu, câblé et programmé l’ensemble.</p></header>
+<dl class="cadre fiche"><div><dt>Année</dt><dd>2022-2023</dd></div><div><dt>Cadre</dt><dd>Projet individuel d’électronique embarquée, 2<sup>e</sup>&nbsp;année à l’EIDIA</dd></div><div><dt>Matériel</dt><dd>Arduino Uno, lecteur RC522, clavier&nbsp;4&nbsp;×&nbsp;4, écran LCD, servomoteur</dd></div><div><dt>Programme</dt><dd>C++, liaisons SPI et I2C</dd></div></dl>
+
+<figure class="plateau plateau--kraft"><div class="poste">
+<div class="scene" data-scene="coffre-fort-principale" data-affiche="img/vignette-coffre-fort.jpg" role="img" aria-label="Coffre noir en carton, avec un écran bleu, trois voyants, un clavier de seize touches et un volant à chevilles de bois. Un badge glisse jusqu’au lecteur posé dans le couvercle, l’écran s’allume, un code est tapé et la porte s’ouvre sur la carte Arduino et ses câbles."></div>
+<div class="commande"><p class="consigne">Le badge d’abord, puis le code de démonstration <b>2580</b>. <b>*</b> valide, <b>#</b> efface. <span class="ordi">Le clavier de l’ordinateur répond aussi.</span></p><div class="reglages" data-reglages="coffre-fort-principale"></div></div>
+<div class="direct"><div id="coffre-machine"></div><ol class="listing" id="coffre-code"></ol>
+<dl class="vars"><div><dt>Hack</dt><dd data-var="hack">true</dd></div><div><dt>mpc</dt><dd data-var="mpc">""</dd></div><div><dt>servo</dt><dd data-var="servo">0°</dd></div><div><dt>buzzer</dt><dd data-var="buzzer">muet</dd></div></dl></div></div>
+<div class="cadre"><figcaption class="legende">La façade est relevée sur la photo du vrai coffre, et la scène suit mon programme, ralenti entre deux lignes pour rester lisible. L’intérieur, le verrou et l’ordre des voyants sont reconstitués, et le code&nbsp;2580 ne sert qu’à cette page.</figcaption></div></figure>
+
+<section class="cadre bloc objet">
+<figure class="photo"><img src="img/coffre-fort-photo.jpg" width="1540" height="866" loading="lazy" alt="Photo du coffre terminé : boîte noire, écran bleu qui affiche « Entrer votre mot de passe », clavier, volant à chevilles de bois. Le lecteur RFID sort d’une fente du couvercle, ses fils débranchés."></figure>
+<div class="texte"><h2 style="margin-bottom:20px">Le vrai coffre est en carton</h2>
+<p>L’écran, le clavier et trois voyants sont fixés sur la porte. Le lecteur de badge passe par une fente du couvercle. Le reste du montage devait être caché à l’intérieur.</p>
+<p>Je voulais deux sécurités qui dépendent l’une de l’autre. Le badge seul n’ouvre rien, et le mot de passe seul n’est même pas lu.</p></div>
+</section>
+
+<section class="sombre"><div class="cadre bloc atelier">
+<div><h2>Les défauts corrigés</h2>
+<p class="intro">Chaque trait est une ligne du programme. En orange, celles qui ont réglé les trois problèmes rencontrés pendant la mise au point. En pointillés, l’identifiant du badge et le mot de passe.</p>
+<div id="coffre-carte"></div></div>
+<div>
+<article class="defaut"><div><h3>Le coffre se figeait après le badge</h3><p>Le badge était reconnu, puis plus rien&nbsp;: le clavier ne répondait pas et l’écran gardait le même message. La communication avec le badge restait ouverte. Le programme la coupe maintenant dès la validation.</p><button type="button" class="touche" data-rejouer="fige">Rejouer sur le coffre</button></div>
+<figure class="essai" data-lcd="  Entrer votre  |  mot de passe  "><div class="frappe" role="img" aria-label="2 5 8 0 : touches ignorées"><span>2</span><span>5</span><span>8</span><span>0</span></div><figcaption><b>Avant.</b> Quatre touches plus tard, rien n’a changé</figcaption></figure>
+<figure class="essai" data-lcd="Mot de passe : |****"><div class="frappe lue" role="img" aria-label="2 5 8 0 : touches lues"><span>2</span><span>5</span><span>8</span><span>0</span></div><figcaption><b>Après.</b> Chaque touche est lue</figcaption></figure>
+<pre><code><i>74</i>rfid.PICC_HaltA();</code><code><i>75</i>rfid.PCD_StopCrypto1();</code></pre></article>
+<article class="defaut"><div><h3>On pouvait taper le code sans badge</h3><p>Même écran éteint, le clavier acceptait les touches&nbsp;: la première sécurité ne servait plus à rien. J’ai ajouté une variable, <code>Hack</code>, vraie au démarrage. Seul un badge reconnu la fait passer à <code>false</code>, et le clavier n’est lu qu’à cette condition.</p><button type="button" class="touche" data-rejouer="sansbadge">Rejouer sur le coffre</button></div>
+<figure class="essai" data-lcd=""><div class="frappe lue" role="img" aria-label="2 5 8 0 : touches lues"><span>2</span><span>5</span><span>8</span><span>0</span></div><figcaption><b>Avant.</b> Sans badge, la saisie passait quand même</figcaption></figure>
+<figure class="essai" data-lcd=""><div class="frappe" role="img" aria-label="2 5 8 0 : touches ignorées"><span>2</span><span>5</span><span>8</span><span>0</span></div><figcaption><b>Après.</b> Sans badge, aucune touche n’est lue</figcaption></figure>
+<pre><code><i>37</i>bool Hack = true;</code><code><i>76</i>Hack = false;</code><code><i>95</i>if(Hack == false){</code></pre></article>
+<article class="defaut"><div><h3>Le mot de passe s’affichait en clair</h3><p>Une deuxième chaîne, <code>mpc</code>, reçoit une étoile à chaque touche. C’est elle qui part à l’écran. La vraie saisie reste en mémoire, le temps de la comparer.</p><button type="button" class="touche" data-rejouer="clair">Rejouer sur le coffre</button></div>
+<figure class="essai" data-lcd="Mot de passe : |2580"><div class="frappe lue" role="img" aria-label="2 5 8 0 : touches lues"><span>2</span><span>5</span><span>8</span><span>0</span></div><figcaption><b>Avant.</b> Le code se lit à l’écran</figcaption></figure>
+<figure class="essai" data-lcd="Mot de passe : |****"><div class="frappe lue" role="img" aria-label="2 5 8 0 : touches lues"><span>2</span><span>5</span><span>8</span><span>0</span></div><figcaption><b>Après.</b> Une étoile par touche</figcaption></figure>
+<pre><code><i>163</i>mpc += "*";</code><code><i>164</i>lcd.print(mpc);</code></pre></article>
+</div></div></section>
+
+<section class="cadre bloc plan">
+<div><h2>Monter un composant à la fois</h2>
+<ol><li><b>Chaque pièce seule</b><span>LED, buzzer et servomoteur, essayés un par un sur la plaque</span></li>
+<li><b>Les modules à bibliothèque</b><span>Écran I2C, clavier et lecteur RFID, pris en main séparément</span></li>
+<li><b>Clavier et écran</b><span>Réunis dans un même programme</span></li>
+<li><b>Servomoteur</b><span>Il ouvre et ferme après la saisie du code</span></li>
+<li><b>LED et buzzer</b><span>Ils signalent la réussite ou l’échec</span></li>
+<li><b>Badge</b><span>Ajouté en dernier, comme condition pour activer tout le reste</span></li>
+<li><b>Boîte</b><span>Achat du carton, fabrication, puis plusieurs essais</span></li></ol></div>
+<figure class="photo"><img src="img/coffre-fort-montage.jpg" width="685" height="481" loading="lazy" alt="Photo du montage sur une table : carte Arduino Uno, plaque d’essai, lecteur RFID, clavier, écran et servomoteur reliés par des fils de couleur."><figcaption>Le montage étalé sur une table. Je l’ai aussi reproduit dans Tinkercad&nbsp;; le lecteur RFID n’y existe pas, je l’ai donc ajouté au schéma à la main.</figcaption></figure>
+</section>
+
+<section class="cadre bloc deux avant-cablage"><h2>Le partage des broches</h2><div class="texte"><p>Une carte Uno n’a pas assez de broches pour tout brancher séparément. Le lecteur, le clavier, l’écran, le servomoteur, le buzzer et les LED demandent vingt signaux. La carte n’a que <span class="nc">dix-huit</span> broches libres, car D0 et D1 servent à la liaison série avec l’ordinateur.</p>
+<p>Deux lignes du clavier partagent donc A4 et A5 avec l’écran. Dans le code, elles s’appellent 18 et 19&nbsp;: ce sont les mêmes broches. La boucle lit le clavier, puis écrit à l’écran, jamais les deux à la fois.</p></div></section>
+<figure class="plateau plateau--clair"><div class="etabli">
+<ul class="fils">
+<li><button type="button" data-comp="rfid" aria-expanded="false" aria-controls="cf-rfid">Lecteur de badge RC522 <span>SPI</span></button><div class="detail" id="cf-rfid" hidden><p>Lit l’identifiant du badge. SPI est une liaison à quatre fils&nbsp;: SCK, MOSI, MISO et la sélection du module, notée SDA sur cette carte.</p><ul><li style="--c:#35a362">SDA<b>D10</b></li><li style="--c:#868d91">SCK<b>D13</b></li><li style="--c:#6d4ac6">MOSI<b>D11</b></li><li style="--c:#8a5a34">MISO<b>D12</b></li><li style="--c:#e58f1a">RST<b>D9</b></li><li style="--c:#232527">GND<b>masse</b></li></ul></div></li>
+<li><button type="button" data-comp="clavier" aria-expanded="false" aria-controls="cf-clavier">Clavier 4&nbsp;×&nbsp;4 <span>4 lignes, 4 colonnes</span></button><div class="detail" id="cf-clavier" hidden><p>Huit fils pour seize touches. Une touche relie une ligne à une colonne.</p><ul><li style="--c:#e2bb1f">ligne 1<b>D7</b></li><li style="--c:#35a362">col. 1<b>D5</b></li><li style="--c:#2f7bd0">ligne 2<b>A4</b></li><li style="--c:#2aa6b0">col. 2<b>D4</b></li><li style="--c:#e58f1a">ligne 3<b>D8</b></li><li style="--c:#6d4ac6">col. 3<b>D3</b></li><li style="--c:#d0628e">ligne 4<b>A5</b></li><li style="--c:#868d91">col. 4<b>D2</b></li></ul></div></li>
+<li><button type="button" data-comp="ecran" aria-expanded="false" aria-controls="cf-ecran">Écran LCD 16&nbsp;×&nbsp;2 <span>I2C, adresse 0x27</span></button><div class="detail" id="cf-ecran" hidden><p>La liaison I2C tient sur deux fils, SDA et SCL. Deux lignes du clavier utilisent les mêmes broches.</p><ul><li style="--c:#2f7bd0">SDA<b>A4</b></li><li style="--c:#cf3a30">VCC<b>5&nbsp;V</b></li><li style="--c:#35a362">SCL<b>A5</b></li><li style="--c:#232527">GND<b>masse</b></li></ul></div></li>
+<li><button type="button" data-comp="servo" aria-expanded="false" aria-controls="cf-servo">Servomoteur <span>angle commandé</span></button><div class="detail" id="cf-servo" hidden><p>0° pour fermer, 110° pour ouvrir.</p><ul><li style="--c:#e58f1a">signal<b>D6</b></li><li style="--c:#cf3a30">+<b>5&nbsp;V</b></li><li style="--c:#232527">−<b>masse</b></li></ul></div></li>
+<li><button type="button" data-comp="buzzer" aria-expanded="false" aria-controls="cf-buzzer">Buzzer <span>signal carré</span></button><div class="detail" id="cf-buzzer" hidden><p>4&nbsp;000&nbsp;Hz à chaque touche, 500&nbsp;Hz à l’ouverture, 3&nbsp;000&nbsp;Hz en cas de refus.</p><ul><li style="--c:#e2bb1f">+<b>A0</b></li><li style="--c:#232527">−<b>masse</b></li></ul></div></li>
+<li><button type="button" data-comp="led" aria-expanded="false" aria-controls="cf-led">Trois LED <span>tout ou rien</span></button><div class="detail" id="cf-led" hidden><p>Verte à l’ouverture, rouge au refus. Les trois clignotent à la fermeture.</p><ul><li style="--c:#e2bb1f">jaune<b>A1</b></li><li style="--c:#35a362">verte<b>A2</b></li><li style="--c:#cf3a30">rouge<b>A3</b></li></ul></div></li>
+</ul>
+<div class="scene" data-scene="coffre-fort-montage" role="img" aria-label="Montage électronique à plat : une carte Arduino Uno au centre, entourée du lecteur RFID, du clavier, de l’écran, du servomoteur et d’une plaque d’essai qui porte le buzzer et trois LED. Les fils arrivent aux broches indiquées dans la liste."></div></div>
+<div class="cadre"><div class="reglages" data-reglages="coffre-fort-montage"></div><figcaption class="legende">Les broches viennent de mon programme et les alimentations du schéma de mon rapport, sauf celle du lecteur RFID, qui n’est pas dessinée. Les composants sont écartés et les fils recolorés pour qu’on puisse les suivre.</figcaption></div></figure>
+<a class="cadre suite" href="#application-android"><span>Projet suivant</span><strong>Application Android</strong></a>
+</article>
+
+<article class="vue" data-vue="application-android" data-titre="Application Android">
+<style>
+[data-vue="application-android"] .plateau{--plateau:#a9c0b0;--p-encre:#141a16;--p-encre2:#2c3a32;--p-filet:rgba(20,26,22,.26);--p-touche:rgba(255,255,255,.42);--p-actif:#141a16;--p-actif-texte:#fff}
+[data-vue="application-android"] .banc{display:grid;grid-template-columns:minmax(400px,35%) minmax(0,1fr);padding-left:max(var(--marge),calc((100% - var(--large))/2 + var(--marge)))}
+[data-vue="application-android"] .banc .scene{order:2;height:auto;min-height:clamp(560px,76vh,760px)}
+[data-vue="application-android"] .inspecteur{order:1;display:flex;flex-direction:column;border-right:1px solid var(--p-filet);padding-block:24px}
+[data-vue="application-android"] .inspecteur h2{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.4;margin-bottom:8px}
+[data-vue="application-android"] .arbre{padding-right:24px}
+[data-vue="application-android"] .arbre ul ul{margin-left:14px;border-left:1px solid var(--p-filet);padding-left:10px}
+[data-vue="application-android"] .arbre button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:40px;align-items:center;padding:4px 10px;border:0;border-radius:3px;background:none;color:var(--p-encre);font:400 14px/1.3 var(--mono);text-align:left;cursor:pointer;transition:background-color 160ms var(--courbe),color 160ms var(--courbe)}
+[data-vue="application-android"] .arbre button:hover{background:var(--p-touche)}
+[data-vue="application-android"] .arbre button[aria-pressed=true]{background:var(--p-actif);color:var(--p-actif-texte)}
+[data-vue="application-android"] .arbre button span{font-family:var(--texte);font-size:14px;color:var(--p-encre2)}
+[data-vue="application-android"] .arbre button[aria-pressed=true] span{color:inherit}
+[data-vue="application-android"] .fragments{display:grid;flex:1;margin-top:20px;border-top:1px solid var(--p-filet);padding:16px 24px 0 0}
+[data-vue="application-android"] .fragment{grid-area:1/1;visibility:hidden}
+[data-vue="application-android"] .fragment.montre{visibility:visible}
+[data-vue="application-android"] .fragment p{font-size:16px;line-height:1.45;margin-bottom:14px;max-width:30rem}
+[data-vue="application-android"] .fragment pre{background:none;border-radius:0;padding:0;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow:visible;color:var(--p-encre2)}
+[data-vue="application-android"] .fragment .l{display:block}
+[data-vue="application-android"] .fragment .l:empty::before{content:" "}
+[data-vue="application-android"] .fragment i{font-style:normal}
+[data-vue="application-android"] .fragment .balise{font-weight:500;color:var(--p-encre)}
+[data-vue="application-android"] .fragment .valeur{color:#6e2a06}
+[data-vue="application-android"] .chemin{border-top:1px solid var(--encre)}
+[data-vue="application-android"] .chemin li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:4px 32px;align-items:baseline;padding-block:18px;border-bottom:1px solid var(--filet)}
+[data-vue="application-android"] .chemin li:last-child{border-bottom:0;padding-bottom:0}
+[data-vue="application-android"] .chemin b{font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.2;letter-spacing:-.015em}
+[data-vue="application-android"] .chemin p{color:var(--encre2)}
+[data-vue="application-android"] .chemin span{font:400 15px/1.5 var(--mono);text-align:right}
+@media (max-width:1000px){
+  [data-vue="application-android"] .banc{grid-template-columns:minmax(0,1fr);padding-left:0}
+  [data-vue="application-android"] .banc .scene{order:0;min-height:0;height:clamp(400px,58vh,560px)}
+  [data-vue="application-android"] .inspecteur{border-right:0;border-top:1px solid var(--p-filet);padding:20px var(--marge)}
+  [data-vue="application-android"] .arbre,[data-vue="application-android"] .fragments{padding-right:0}
+  [data-vue="application-android"] .arbre button{min-height:44px}
+}
+@media (max-width:600px){
+  [data-vue="application-android"] .chemin li{grid-template-columns:minmax(0,1fr)}
+  [data-vue="application-android"] .chemin span{text-align:left}
+  [data-vue="application-android"] .arbre button{font-size:13px;padding-inline:8px}
+  [data-vue="application-android"] .donnees{gap:8px 20px}
+  [data-vue="application-android"] .donnee b{font-size:16px}
+}
+</style>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Une application Android, du code au Play Store</h1>
+<p class="chapeau">J’ai conçu et développé une application mobile, je l’ai publiée sur le Google Play Store, puis je l’ai fait connaître avec des campagnes Google&nbsp;Ads. Elle compte plusieurs centaines de téléchargements.</p></header>
+<dl class="cadre fiche">
+<div><dt>Langages</dt><dd>Kotlin et XML</dd></div>
+<div><dt>Publication</dt><dd>Google Play Store</dd></div>
+<div><dt>Contrôle de sécurité</dt><dd>Validée par Google Play Protect</dd></div>
+<div><dt>Diffusion</dt><dd>Plusieurs centaines de téléchargements</dd></div>
+</dl>
+<figure class="plateau">
+<div class="banc">
+<div class="scene" data-scene="application-android-principale" data-affiche="img/vignette-application-android.jpg" role="img" aria-label="Un téléphone Android posé sur un support. Devant lui, les quatre couches de son écran sont alignées dans l’ordre : le fond, la barre du haut, la liste de cartes et le bouton d’ajout. Des tiges les portent et coulissent dans la base."></div>
+<div class="inspecteur">
+<div class="arbre"><h2>Un écran Android est un empilement de vues</h2>
+<ul><li><button type="button" data-couche="racine">ConstraintLayout <span>fond</span></button>
+<ul>
+<li><button type="button" data-couche="barre">MaterialToolbar <span>barre</span></button></li>
+<li><button type="button" data-couche="liste">RecyclerView <span>liste</span></button>
+<ul><li><button type="button" data-couche="element">MaterialCardView <span>carte</span></button></li></ul></li>
+<li><button type="button" data-couche="bouton">FloatingActionButton <span>bouton</span></button></li>
+</ul></li></ul></div>
+<div class="fragments">
+<div class="fragment" data-fragment="racine"><p>Le fond de l’écran. Il place chaque vue par rapport aux autres, ce qui permet à l’interface de s’adapter à la taille du téléphone. Les mesures sont en dp, l’unité d’Android pour des écrans de finesses différentes.</p>
+<pre>&lt;androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"&gt;
+
+    &lt;!-- les autres vues --&gt;
+
+&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</pre></div>
+<div class="fragment" data-fragment="barre"><p>La barre du haut&nbsp;: le titre de l’écran et ses actions, ici la recherche et un menu.</p>
+<pre>&lt;com.google.android.material.appbar.MaterialToolbar
+    android:id="@+id/toolbar"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:fitsSystemWindows="true"
+    app:title="@string/notes"
+    app:menu="@menu/menu_notes"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent" /&gt;</pre></div>
+<div class="fragment" data-fragment="liste"><p>La liste qui défile. La carte qui sort par le haut repasse derrière, change de contenu et revient par le bas. Ici, sept cartes servent pour toute la liste.</p>
+<pre>&lt;androidx.recyclerview.widget.RecyclerView
+    android:id="@+id/liste"
+    android:layout_width="0dp"
+    android:layout_height="0dp"
+    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+    app:layout_constraintTop_toBottomOf="@id/toolbar"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent" /&gt;</pre></div>
+<div class="fragment" data-fragment="element"><p>Un élément de la liste. Il est décrit une seule fois, dans son propre fichier, et répété pour chaque note.</p>
+<pre>&lt;com.google.android.material.card.MaterialCardView
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginTop="12dp"&gt;
+
+    &lt;TextView
+        android:id="@+id/titre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" /&gt;
+
+&lt;/com.google.android.material.card.MaterialCardView&gt;</pre></div>
+<div class="fragment" data-fragment="bouton"><p>Le bouton de l’action principale. Il vient en dernier dans le fichier, donc il est dessiné par-dessus le reste.</p>
+<pre>&lt;com.google.android.material.floatingactionbutton.FloatingActionButton
+    android:id="@+id/ajouter"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_margin="16dp"
+    android:contentDescription="@string/ajouter"
+    app:srcCompat="@drawable/ic_add"
+    app:layout_constraintBottom_toBottomOf="parent"
+    app:layout_constraintEnd_toEndOf="parent" /&gt;</pre></div>
+</div></div></div>
+<div class="cadre"><div class="reglages" data-reglages="application-android-principale"></div>
+<figcaption class="legende">Le carnet de notes, le téléphone et les extraits XML sont des exemples&nbsp;: ce n’est pas mon application publiée. Les noms des vues sont ceux des vraies classes Android.</figcaption></div>
+</figure>
+<section class="cadre bloc"><h2 style="margin-bottom:32px">Ce que j’ai fait</h2>
+<ol class="chemin">
+<li><b>Concevoir et développer</b><p>J’ai développé l’application en Kotlin et en XML. Le XML décrit les écrans, le Kotlin programme leur comportement.</p><span>Kotlin, XML</span></li>
+<li><b>Publier</b><p>Je l’ai mise en ligne sur le Play Store. La Google Play Console est l’outil qui sert à y déposer une application.</p><span>Google Play Console</span></li>
+<li><b>Passer le contrôle</b><p>Play Protect est le service de Google qui recherche les applications dangereuses. Mon application est validée par ce service.</p><span>Google Play Protect</span></li>
+<li><b>Faire connaître</b><p>J’ai créé des campagnes publicitaires, puis je les ai optimisées pour attirer des utilisateurs et renforcer leur engagement.</p><span>Google Ads</span></li>
+</ol></section>
+<a class="cadre suite" href="#prevision-lstm"><span>Projet suivant</span><strong>Prévision boursière par LSTM</strong></a>
+</article>
+
+<article class="vue" data-vue="prevision-lstm" data-titre="Prévision LSTM">
+<style>
+[data-vue="prevision-lstm"] .plateau{--plateau:#efcdb9;--p-encre:#1f1a17;--p-encre2:#5a4438;--p-filet:rgba(31,26,23,.24);--p-touche:rgba(255,255,255,.5);--p-actif:#1d4f45;--p-actif-texte:#fff}
+[data-vue="prevision-lstm"] .etiq.sur{color:#fff;background:none}
+[data-vue="prevision-lstm"] .entre{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 48px;margin-bottom:32px}
+[data-vue="prevision-lstm"] .entre p{max-width:44rem;margin-top:16px;color:var(--encre2)}
+[data-vue="prevision-lstm"] .lu{font-size:14px;min-height:22px;color:var(--encre2);margin-top:12px}
+[data-vue="prevision-lstm"] .mesures{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:start}
+[data-vue="prevision-lstm"] .mesures h2{margin-bottom:24px}
+[data-vue="prevision-lstm"] .pile h2{margin-bottom:4px}
+[data-vue="prevision-lstm"] .pistes li{padding-block:14px;border-top:1px solid var(--filet);max-width:44rem}
+[data-vue="prevision-lstm"] .pistes li:first-child{border-top-color:var(--encre)}
+[data-vue="prevision-lstm"] .pistes b{font-weight:600}
+@media (max-width:900px){[data-vue="prevision-lstm"] .mesures{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){[data-vue="prevision-lstm"] .donnees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Prévoir un cours de bourse avec un réseau LSTM</h1><p class="chapeau">Un projet hors robotique. J’ai entraîné un petit réseau de neurones à lire soixante jours de cours d’AMD, de Boeing ou de Cisco, puis à proposer le cours du lendemain.</p></header>
+<dl class="cadre fiche">
+<div><dt>Date</dt><dd>Juin 2025</dd></div>
+<div><dt>Données</dt><dd>Cours de clôture, de&nbsp;2010 à fin&nbsp;2023</dd></div>
+<div><dt>Modèle</dt><dd>LSTM de 50&nbsp;unités, puis une sortie dense</dd></div>
+<div><dt>Outils</dt><dd>Python, TensorFlow et Keras, <span style="white-space:nowrap">scikit-learn</span>, yfinance</dd></div>
+</dl>
+<figure class="plateau"><div class="scene" data-scene="prevision-lstm-principale" data-affiche="img/vignette-prevision-lstm.jpg" role="img" aria-label="Machine imaginaire qui montre le calcul du réseau. Une lame verte découpée selon le cours de bourse défile sur un banc. Soixante palpeurs relèvent les soixante derniers jours, une tête orange les lit un par un, cinquante barrettes montent ou descendent, puis un curseur sur une colonne graduée se place à la valeur prévue."></div>
+<div class="cadre"><div class="reglages" data-reglages="prevision-lstm-principale"></div><figcaption class="legende">Cette machine imaginaire montre le calcul&nbsp;: le cours réel (en vert) et la prévision (en orange) sont relevés sur les courbes de mon rapport. Les barrettes suivent un réseau de même taille, réentraîné sur ces courbes, et une prévision sur douze est montrée au ralenti.</figcaption></div></figure>
+
+<section class="cadre bloc">
+<div class="entre"><div><h2>La prévision suit, avec un peu de retard</h2><p>Les 80&nbsp;% les plus anciens des cours servent à entraîner le réseau, les 20&nbsp;% restants à le tester. Sur la partie test, la prévision suit la tendance avec environ une semaine de bourse de retard. Les courbes sont relevées sur les figures de mon rapport.</p></div>
+<div class="segment" role="group" aria-label="Action affichée"><button type="button" data-lstm-action="AMD">AMD</button><button type="button" data-lstm-action="BA">Boeing</button><button type="button" data-lstm-action="CSCO">Cisco</button></div></div>
+<div class="graphe" id="lstm-courbe" role="img" aria-label="Cours réel et prévision de l’action choisie. En haut, toute la période de 2010 à fin 2023. En bas, la partie test, de 2021 à fin 2023."></div>
+<p class="lu mono" id="lstm-lecture" data-vide="Pointer ou toucher la courbe pour lire une séance">Pointer ou toucher la courbe pour lire une séance</p>
+</section>
+
+<section class="cadre bloc mesures">
+<div class="texte"><h2>Plus une action bouge, plus elle est dure à prévoir</h2>
+<p>J’ai entraîné la même architecture sur trois actions pour voir l’effet de la volatilité, autrement dit de l’ampleur des mouvements du cours.</p>
+<p>Le réseau prolonge ce qu’il vient de lire. Quand le cours avance à petits pas, cela suffit. Quand il bondit, la prévision met quelques séances à le rattraper et l’erreur grandit.</p>
+<p>En cinq séances, AMD se déplace en moyenne de près de 5&nbsp;%, contre environ 2&nbsp;% pour Cisco. L’erreur de prévision suit le même ordre.</p></div>
+<div><div class="graphe" id="lstm-erreurs" role="img" aria-label="Variation moyenne du cours en cinq séances, puis erreur moyenne de prévision. AMD : 4,7 % et 4,2 %. Boeing : 3,4 % et 2,8 %. Cisco : 1,9 % et 1,7 %."></div>
+<p class="legende">Moyennes sur la partie test, en pourcentage du cours (pour l’erreur, c’est la mesure MAPE). Valeurs relevées sur les courbes du rapport.</p></div>
+</section>
+
+<section class="cadre bloc mesures">
+<div class="pile"><h2>Le réseau utilisé</h2>
+<pre><code>Sequential([
+    LSTM(50, input_shape=(60, 1)),
+    Dense(1)
+])</code></pre>
+<p>La couche LSTM lit les soixante cours l’un après l’autre et garde cinquante nombres en mémoire. La couche dense les combine en une seule valeur, le cours du lendemain.</p>
+<p>L’entraînement ajuste ces paramètres en dix passages sur les données, par lots de&nbsp;32, avec l’optimiseur Adam et l’erreur quadratique moyenne. Chaque action a son propre réseau.</p></div>
+<div><h2>Pistes d’amélioration</h2>
+<ul class="pistes">
+<li><b>Plus de données.</b> Ajouter les volumes échangés et des indicateurs économiques. Aujourd’hui, le réseau ne lit que le cours.</li>
+<li><b>Un autre modèle.</b> Associer le LSTM à ARIMA, une méthode statistique classique. Ajouter un mécanisme d’attention, qui pèse l’importance de chaque séance, pour les événements ponctuels.</li>
+<li><b>De meilleurs réglages.</b> Optimiser les hyperparamètres, les choix faits avant l’entraînement, comme la taille du réseau.</li>
+<li><b>Un point de repère.</b> Comparer les résultats à la règle la plus simple, «&nbsp;demain vaudra comme aujourd’hui&nbsp;».</li>
+<li><b>Une mise à l’échelle séparée.</b> Ramener les cours entre 0 et 1 à partir de la seule partie d’entraînement.</li>
+</ul>
+<p class="legende">Les trois premières pistes viennent de mon rapport, les deux dernières ont été ajoutées pour cette page.</p></div>
+</section>
+<a class="cadre suite" href="#nova-05"><span>Projet suivant</span><strong>NOVA_05, bras sous-marin</strong></a>
+</article>
+</main>
+<footer class="pied" id="contact"><div class="cadre">
+<div class="appel"><p>Je cherche un poste ou une mission en robotique</p>
+<div class="liens"><a class="bouton bouton--fort" href="mailto:mesnadbabala@gmail.com">mesnadbabala@gmail.com</a><a class="bouton" href="https://www.linkedin.com/in/vicky-demesnad-babala-236a50300">LinkedIn</a><a class="bouton" href="https://github.com/vickydemes21">GitHub</a></div></div>
+<p class="credit">Modèle 3D du KUKA iiwa&nbsp;: iiwa_stack, Technische Universität München, licence BSD. Les autres scènes sont modélisées en code avec three.js. <a href="licences.txt">Licences</a></p>
+</div></footer>
+<script src="js/three.js"></script>
+<script src="js/atelier.js"></script>
+<script src="js/pieces.js"></script>
+<script src="js/iiwa-donnees.js"></script>
+<script src="js/iiwa.js"></script>
+<script src="js/scenes/accueil.js"></script>
+<script src="js/scenes/nova-05.js"></script>
+<script src="js/scenes/drone.js"></script>
+<script src="js/scenes/lecteur-de-panneaux.js"></script>
+<script src="js/scenes/bras-6-axes.js"></script>
+<script src="js/scenes/suiveur-de-mur.js"></script>
+<script src="js/scenes/coffre-fort.js"></script>
+<script src="js/scenes/application-android.js"></script>
+<script src="js/scenes/prevision-lstm.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
