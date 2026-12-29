@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vicky Demesnad Babala</title>
-<meta name="description" content="Ingénierie robotique : bras manipulateurs, apprentissage par renforcement, systèmes embarqués. Huit projets expliqués en 3D.">
+<meta name="description" content="Ingénierie robotique : bras manipulateurs, apprentissage par renforcement, systèmes embarqués. Dix projets expliqués en 3D.">
 <meta name="author" content="Vicky Demesnad Babala">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 27h12M12 27V17l8-9 6 5' fill='none' stroke='%23171b18' stroke-width='3.5'/%3E%3Ccircle cx='12' cy='17' r='3.5' fill='%23b5460b'/%3E%3Ccircle cx='20' cy='8' r='3.5' fill='%23b5460b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/site.css">
@@ -23,7 +23,7 @@
 [data-vue="accueil"] .ouverture h1{font-size:clamp(38px,3.9vw,58px);text-wrap:pretty}
 [data-vue="accueil"] .ouverture h1+p{margin-top:20px}
 [data-vue="accueil"] .liste{border-top:1px solid var(--encre)}
-[data-vue="accueil"] .liste a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:11px 8px;border-bottom:1px solid var(--filet);text-decoration:none;transition:background-color 160ms var(--courbe)}
+[data-vue="accueil"] .liste a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:7px 8px;border-bottom:1px solid var(--filet);text-decoration:none;transition:background-color 160ms var(--courbe)}
 [data-vue="accueil"] .liste a:hover{background:var(--fond2);color:var(--encre)}
 [data-vue="accueil"] .liste b{font-weight:500;font-size:20px;line-height:1.35}
 [data-vue="accueil"] .liste span{font-size:15px;color:var(--encre3);text-align:right}
@@ -45,17 +45,18 @@
 [data-vue="accueil"] .tuile h3{font-size:clamp(20px,1.7vw,24px);font-weight:500;line-height:1.25;letter-spacing:-.01em;padding-top:14px;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:2px;text-underline-offset:6px;transition:text-decoration-color 160ms var(--courbe)}
 [data-vue="accueil"] .tuile p{color:var(--encre2);font-size:16px;line-height:1.45;max-width:36rem;padding-top:2px}
 [data-vue="accueil"] .tuile:hover{color:var(--encre)}[data-vue="accueil"] .tuile:hover h3{text-decoration-color:var(--accent)}
+[data-vue="accueil"] .perso{grid-column:span 6;align-self:start}[data-vue="accueil"] .perso h3{font-size:clamp(20px,1.7vw,24px);font-weight:500;line-height:1.25;letter-spacing:-.01em;padding-bottom:14px;border-bottom:1px solid var(--encre)}[data-vue="accueil"] .perso li{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding-block:14px;border-bottom:1px solid var(--filet)}[data-vue="accueil"] .perso b{font-weight:500;font-size:18px}[data-vue="accueil"] .perso span{font-size:15px;color:var(--encre3)}
 [data-vue="accueil"] .dates{border-top:1px solid var(--encre)}
 [data-vue="accueil"] .dates>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 32px;padding-block:20px;border-bottom:1px solid var(--filet)}
 [data-vue="accueil"] .dates dt{color:var(--encre3)}
 [data-vue="accueil"] .dates h3{font-size:20px}
 [data-vue="accueil"] .dates p{color:var(--encre2);max-width:44rem}
-[data-vue="accueil"] .outils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+[data-vue="accueil"] .outils{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
 [data-vue="accueil"] .outils h3{font-size:17px;border-top:1px solid var(--encre);padding-top:12px;margin-bottom:8px}
 [data-vue="accueil"] .outils li{color:var(--encre2);line-height:1.7}
-@media (max-width:900px){[data-vue="accueil"] .mur{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .tuile,[data-vue="accueil"] .tuile.g7,[data-vue="accueil"] .tuile.g5,[data-vue="accueil"] .tuile.g4{grid-column:1/-1}[data-vue="accueil"] .tuile img,[data-vue="accueil"] .tuile.g4 img{height:clamp(220px,56vw,420px)}[data-vue="accueil"] .outils{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){[data-vue="accueil"] .mur{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .tuile,[data-vue="accueil"] .tuile.g7,[data-vue="accueil"] .tuile.g5,[data-vue="accueil"] .tuile.g4,[data-vue="accueil"] .perso{grid-column:1/-1}[data-vue="accueil"] .tuile img,[data-vue="accueil"] .tuile.g4 img{height:clamp(220px,56vw,420px)}[data-vue="accueil"] .outils{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){[data-vue="accueil"] .dates>div{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .mur{gap:36px}}
-@media (max-width:900px){[data-vue="accueil"] .ouverture{grid-template-columns:minmax(0,1fr);padding-top:36px}[data-vue="accueil"] .ouverture .gauche{display:contents}[data-vue="accueil"] .bras{order:1}[data-vue="accueil"] .liste{order:2;margin-top:8px}}
+@media (max-width:900px){[data-vue="accueil"] .ouverture{grid-template-columns:minmax(0,1fr);padding-top:36px}[data-vue="accueil"] .ouverture .gauche{display:contents}[data-vue="accueil"] .bras{order:1}[data-vue="accueil"] .liste{order:2;margin-top:8px}[data-vue="accueil"] .liste a{padding-block:11px}}
 .sans-webgl [data-vue="accueil"] .axes{visibility:hidden}
 </style>
 <section class="cadre ouverture" data-zone-bras>
@@ -66,39 +67,52 @@
 <li><a href="#drone" data-vise><b>Navigation de drone</b><span>DQN, AirSim</span></a></li>
 <li><a href="#lecteur-de-panneaux" data-vise><b>Véhicule lecteur de panneaux</b><span>Vision, Raspberry Pi</span></a></li>
 <li><a href="#bras-6-axes" data-vise><b>Bras à six axes</b><span>Cinématique, Arduino</span></a></li>
+<li><a href="#automate-ascenseur" data-vise><b>Ascenseur sur automate</b><span>Ladder, Schneider Electric</span></a></li>
 <li><a href="#suiveur-de-mur" data-vise><b>Robot suiveur de mur</b><span>C++, Arduino</span></a></li>
 <li><a href="#coffre-fort" data-vise><b>Coffre-fort RFID</b><span>C++, Arduino</span></a></li>
 <li><a href="#application-android" data-vise><b>Application Android</b><span>Kotlin, Google Play</span></a></li>
+<li><a href="#codes-mrz" data-vise><b>Codes MRZ</b><span>Python, stage</span></a></li>
 <li><a href="#prevision-lstm" data-vise><b>Prévision boursière</b><span>LSTM, Keras</span></a></li>
 </ul></div>
 <div class="bras plateau" style="--plateau:var(--fond);background:none"><div class="scene" data-scene="accueil" data-affiche="img/bras-iiwa.jpg" role="img" aria-label="Bras KUKA iiwa à sept axes, vu de profil et boulonné sur son socle. La pince suit le pointeur."></div>
 <dl class="axes" aria-hidden="true"><div><dt>A1</dt><dd data-axe>0°</dd></div><div><dt>A2</dt><dd data-axe>0°</dd></div><div><dt>A3</dt><dd data-axe>0°</dd></div><div><dt>A4</dt><dd data-axe>0°</dd></div><div><dt>A5</dt><dd data-axe>0°</dd></div><div><dt>A6</dt><dd data-axe>0°</dd></div><div><dt>A7</dt><dd data-axe>0°</dd></div></dl>
 <p class="legende" style="padding:0">KUKA LBR iiwa 7 R800, le bras de NOVA_05. Cotes en mm. Les angles sont calculés en direct par cinématique inverse.</p></div>
 </section>
-<section class="cadre projets bloc" id="projets"><h2>Huit projets, à manipuler en 3D</h2>
-<p class="note">Les scènes sont reconstruites pour ce site d’après mes rapports, mes photos et mes programmes. Chaque légende précise ce qui a été ajouté.</p>
+<section class="cadre projets bloc" id="projets"><h2>Dix projets, à manipuler en 3D</h2>
+<p class="note">Les scènes sont reconstruites pour ce site d’après mes rapports, mes photos, mes programmes et mon CV. Chaque légende précise ce qui a été ajouté.</p>
 <div class="mur">
 <a class="tuile pleine" href="#nova-05"><img src="img/vignette-nova-05.jpg" alt="Le bras KUKA iiwa sur son embase au fond de l’eau, face à une bouteille et des obstacles" loading="lazy"><h3>NOVA_05, bras sous-marin</h3><p>Un bras KUKA à sept axes apprend à atteindre un déchet au fond de l’eau en évitant les obstacles. 99&nbsp;% de réussite au pic, en simulation.</p></a>
 <a class="tuile g7" href="#drone"><img src="img/vignette-drone.jpg" alt="Un drone vole entre des piliers gris vers une piste d’atterrissage" loading="lazy"><h3>Navigation autonome d’un drone</h3><p>Un drone simulé apprend à rejoindre sa piste entre 213&nbsp;piliers, sans carte.</p></a>
 <a class="tuile g5" href="#lecteur-de-panneaux"><img src="img/vignette-lecteur-de-panneaux.jpg" alt="Un véhicule miniature à caméra devant un panneau 70, sur une maquette de circuit" loading="lazy"><h3>Véhicule lecteur de panneaux</h3><p>Une voiture miniature lit les panneaux et règle sa vitesse seule.</p></a>
 <a class="tuile g4" href="#bras-6-axes"><img src="img/vignette-bras-6-axes.jpg" alt="Un bras robotique vert et rouge, imprimé en 3D, tient un cube jaune" loading="lazy"><h3>Bras à six axes</h3><p>Imprimé en 3D, piloté par Arduino, mis en équations.</p></a>
+<a class="tuile g4" href="#automate-ascenseur"><img src="img/vignette-automate-ascenseur.jpg" alt="Une maquette d’ascenseur à cabine orange, à côté d’une armoire d’automate câblée" loading="lazy"><h3>Ascenseur sur automate</h3><p>Une maquette d’ascenseur câblée et programmée en Ladder.</p></a>
 <a class="tuile g4" href="#suiveur-de-mur"><img src="img/vignette-suiveur-de-mur.jpg" alt="Un petit robot à roues jaunes longe un mur" loading="lazy"><h3>Robot suiveur de mur</h3><p>Il longe un mur à l’aide de deux capteurs à ultrasons et esquive les obstacles.</p></a>
 <a class="tuile g4" href="#coffre-fort"><img src="img/vignette-coffre-fort.jpg" alt="Un coffre noir avec écran bleu et clavier" loading="lazy"><h3>Coffre-fort RFID</h3><p>Un badge réveille l’écran, un code ouvre la porte.</p></a>
-<a class="tuile " href="#application-android"><img src="img/vignette-application-android.jpg" alt="Un téléphone dont l’interface se sépare en couches" loading="lazy"><h3>Application Android</h3><p>Conçue en Kotlin, publiée sur Google Play, plusieurs centaines de téléchargements.</p></a>
-<a class="tuile " href="#prevision-lstm"><img src="img/vignette-prevision-lstm.jpg" alt="Une machine imaginaire palpe une courbe de cours boursier découpée en relief" loading="lazy"><h3>Prévision boursière par LSTM</h3><p>Hors robotique&nbsp;: un réseau récurrent face à trois actions plus ou moins agitées.</p></a>
+<a class="tuile g4" href="#application-android"><img src="img/vignette-application-android.jpg" alt="Un téléphone dont l’interface se sépare en couches" loading="lazy"><h3>Application Android</h3><p>Conçue en Kotlin, publiée sur Google Play, plusieurs centaines de téléchargements.</p></a>
+<a class="tuile g4" href="#codes-mrz"><img src="img/vignette-codes-mrz.jpg" alt="Une carte fictive sur un lecteur, des colonnes de couleur dressées sur ses caractères" loading="lazy"><h3>Codes MRZ</h3><p>Un générateur des deux lignes lues par les machines, pour des cartes professionnelles.</p></a>
+<a class="tuile" href="#prevision-lstm"><img src="img/vignette-prevision-lstm.jpg" alt="Une machine imaginaire palpe une courbe de cours boursier découpée en relief" loading="lazy"><h3>Prévision boursière par LSTM</h3><p>Hors robotique&nbsp;: un réseau récurrent face à trois actions plus ou moins agitées.</p></a>
+<div class="perso"><h3>Aussi, en projets personnels</h3><ul>
+<li><b>Voiture radiocommandée</b><span>Robotique</span></li>
+<li><b>Convertisseur d’images PNG vers JPEG</b><span>Utilitaire</span></li>
+<li><b>Générateur de QR codes</b><span>Utilitaire</span></li>
+<li><b>Bot de trading</b><span>Finance</span></li>
+<li><b>Indicateur de trading</b><span>Finance</span></li>
+</ul></div>
 </div></section>
 <section class="cadre bloc parcours" id="parcours"><h2>Parcours</h2>
 <dl class="dates">
 <div><dt>Février à juin 2026</dt><dd><h3>Novatiel, stage de recherche en apprentissage par renforcement</h3><p>Trajectoires d’un bras robotique pour la collecte de déchets marins. Entraînement massivement parallèle dans NVIDIA Isaac Sim. C’est le projet <a href="#nova-05">NOVA_05</a>.</p></dd></div>
 <div><dt>2021 à 2026</dt><dd><h3>Diplôme d’ingénieur en robotique, Université Euromed de Fès</h3><p>École d’ingénierie digitale et d’intelligence artificielle (EIDIA), classes préparatoires intégrées comprises.</p></dd></div>
-<div><dt>Juillet à septembre 2024</dt><dd><h3>Initial Développement, Gabon, stage en analyse de données</h3><p>Nettoyage d’une base de plus d’un million d’entrées, ramenée à environ 283&nbsp;000 (−73,1&nbsp;%), et générateur de codes MRZ à deux lignes en Python pour des cartes professionnelles d’agents publics.</p></dd></div>
-<div><dt>2025</dt><dd><h3>Certifications</h3><p>MathWorks, Reinforcement Learning Onramp. NASA, Open Science Essentials.</p></dd></div>
+<div><dt>Juillet à septembre 2024</dt><dd><h3>Initial Développement, Gabon, stage en analyse de données</h3><p>Nettoyage d’une base de plus d’un million d’entrées, ramenée à environ 283&nbsp;000, et <a href="#codes-mrz">générateur de codes MRZ</a> en Python pour des cartes professionnelles d’agents publics.</p></dd></div>
+<div><dt>2025</dt><dd><h3>Certifications</h3><p>Universal Robots, programmation des bras UR20 et UR30. MathWorks, Reinforcement Learning Onramp. Alison, cinématique en robotique. NASA, Open Science Essentials.</p></dd></div>
+<div><dt>Langues</dt><dd><h3>Français, anglais intermédiaire</h3></dd></div>
 </dl></section>
 <section class="cadre bloc"><h2 style="margin-bottom:32px">Outils que j’utilise</h2>
 <div class="outils">
 <div><h3>Apprentissage</h3><ul><li>Python, PyTorch, Keras</li><li>Stable-Baselines3</li><li>SAC, DQN, LSTM</li><li>Optuna</li></ul></div>
 <div><h3>Simulation</h3><ul><li>NVIDIA Isaac Sim, Isaac Lab</li><li>Gazebo</li><li>AirSim, Unreal Engine</li><li>MATLAB</li></ul></div>
 <div><h3>Robotique</h3><ul><li>ROS 2</li><li>Cinématique directe et inverse</li><li>Navigation et localisation</li><li>Intégration de capteurs</li></ul></div>
+<div><h3>Automatisme et CAO</h3><ul><li>Langage Ladder</li><li>EcoStruxure Machine Expert</li><li>CATIA V6</li></ul></div>
 <div><h3>Embarqué et mobile</h3><ul><li>Arduino, C++</li><li>Raspberry Pi</li><li>Vision par ordinateur</li><li>Android, Kotlin, Java</li></ul></div>
 </div></section>
 </div>
@@ -864,7 +878,7 @@
 </header>
 
 <dl class="cadre fiche">
-<div><dt>Type</dt><dd>Bras articulé, pièces imprimées en 3D</dd></div>
+<div><dt>Période</dt><dd>Novembre 2024 à janvier 2025</dd></div>
 <div><dt>Les six moteurs</dt><dd>Base, épaule, coude, deux au poignet, un pour la pince</dd></div>
 <div><dt>Commande</dt><dd>Arduino Mega 2560</dd></div>
 <div><dt>Calcul de position</dt><dd>Méthode de <span class="nc">Denavit-Hartenberg</span></dd></div>
@@ -885,6 +899,7 @@
 <h2>Le bras monté</h2>
 <p>Les moteurs font partie de la structure. Chacun est vissé dans une pièce imprimée et porte la suivante directement sur son axe.</p>
 <p>En contrepartie, l’épaule et le coude portent aussi le poids des moteurs placés plus loin sur le bras. Le servomoteur du coude est plus gros que les deux bleus, au poignet et sous la pince.</p>
+<p>J’ai aussi cherché la tension qui convient au fonctionnement du bras. Il faisait partie d’un projet plus large : une chaîne de production miniature automatisée.</p>
 </div>
 <figure class="photo"><img src="img/bras-6-axes-cablage.jpg" width="1085" height="678" loading="lazy" alt="Carte Arduino Mega 2560 et platine d’essai reliées aux câbles des servomoteurs"><figcaption>L’Arduino Mega 2560 et la platine d’essai.</figcaption></figure>
 </div>
@@ -955,6 +970,105 @@
 </div>
 </section>
 
+<a class="cadre suite" href="#automate-ascenseur"><span>Projet suivant</span><strong>Ascenseur sur automate</strong></a>
+</article>
+
+<article class="vue" data-vue="automate-ascenseur" data-titre="Ascenseur sur automate">
+<style>
+[data-vue="automate-ascenseur"] .plateau{--plateau:#dccfb4;--p-encre:#1c1a14;--p-encre2:#4c4534;--p-filet:rgba(28,26,20,.24);--p-touche:rgba(255,255,255,.5);--p-vif:#a53c08}
+[data-vue="automate-ascenseur"] .banc{display:grid;grid-template-columns:minmax(0,1fr) minmax(440px,40%);padding-right:max(var(--marge),calc((100% - var(--large))/2 + var(--marge)))}
+[data-vue="automate-ascenseur"] .banc .scene{height:auto;min-height:clamp(620px,84vh,820px)}
+[data-vue="automate-ascenseur"] .programme{border-left:1px solid var(--p-filet);padding:28px 0 20px 32px;display:flex;flex-direction:column;gap:20px;justify-content:center}
+[data-vue="automate-ascenseur"] .programme h2{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.4}
+[data-vue="automate-ascenseur"] .programme h2+p{font-size:15px;color:var(--p-encre2);line-height:1.45;margin-top:4px}
+[data-vue="automate-ascenseur"] .programme svg{display:block;width:100%;height:auto;max-width:600px;overflow:visible;font-family:var(--texte)}
+[data-vue="automate-ascenseur"] .reseaux{border-top:1px solid var(--p-filet);padding-top:20px}
+[data-vue="automate-ascenseur"] #ascenseur-ladder{margin-top:8px}
+[data-vue="automate-ascenseur"] .programme text{fill:var(--p-encre);font-size:15px;stroke:none}
+[data-vue="automate-ascenseur"] .programme .note{fill:var(--p-encre2);font-size:14px}
+[data-vue="automate-ascenseur"] .programme .mnemo,[data-vue="automate-ascenseur"] .programme .numero{font:500 15px var(--mono)}
+[data-vue="automate-ascenseur"] .programme path,[data-vue="automate-ascenseur"] .programme rect{fill:none;stroke:var(--p-encre2);stroke-width:1.3}
+[data-vue="automate-ascenseur"] .programme .rail{stroke:var(--p-encre);stroke-width:2.4}
+[data-vue="automate-ascenseur"] .programme .contact path,[data-vue="automate-ascenseur"] .programme .bobine path{stroke-width:1.8}
+[data-vue="automate-ascenseur"] .programme path.actif,[data-vue="automate-ascenseur"] .programme .contact.actif path,[data-vue="automate-ascenseur"] .programme .bobine.actif path,[data-vue="automate-ascenseur"] .programme .bobine.actif .cadre-t{stroke:var(--p-vif);stroke-width:3}
+[data-vue="automate-ascenseur"] .programme .contact.actif .mnemo,[data-vue="automate-ascenseur"] .programme .bobine.actif .mnemo{fill:var(--p-vif)}
+[data-vue="automate-ascenseur"] .programme .jauge{fill:var(--p-vif);stroke:none}
+[data-vue="automate-ascenseur"] .etape.actif rect:not(.initiale){fill:var(--p-vif);stroke:var(--p-vif)}
+[data-vue="automate-ascenseur"] .etape.actif .initiale{stroke:#fff}
+[data-vue="automate-ascenseur"] .etape.actif text{fill:#fff}
+[data-vue="automate-ascenseur"] .transition path{stroke-width:2.4;stroke:var(--p-encre)}
+[data-vue="automate-ascenseur"] .transition text{fill:var(--p-encre2);font-size:14px}
+[data-vue="automate-ascenseur"] .temps{border-top:1px solid var(--p-filet);padding-block:20px 8px}
+[data-vue="automate-ascenseur"] .temps h2{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.4;margin-bottom:8px}
+[data-vue="automate-ascenseur"] .temps text{font-family:var(--texte);font-size:14px;fill:var(--p-encre2)}
+[data-vue="automate-ascenseur"] .temps .trace,[data-vue="automate-ascenseur"] .temps .creneau{fill:none;stroke:var(--p-encre);stroke-width:1.6;stroke-linejoin:round}
+[data-vue="automate-ascenseur"] .temps .trace{stroke:var(--p-vif);stroke-width:2.4}
+[data-vue="automate-ascenseur"] .temps .grille-c{stroke:var(--p-filet);fill:none}
+[data-vue="automate-ascenseur"] .plateau .legende{padding-top:12px}
+[data-vue="automate-ascenseur"] .taches{border-top:1px solid var(--encre)}
+[data-vue="automate-ascenseur"] .taches li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr) minmax(0,3fr);gap:4px 32px;align-items:baseline;padding-block:18px;border-bottom:1px solid var(--filet)}
+[data-vue="automate-ascenseur"] .taches li:last-child{border-bottom:0;padding-bottom:0}
+[data-vue="automate-ascenseur"] .taches b{font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.2;letter-spacing:-.015em}
+[data-vue="automate-ascenseur"] .taches p{color:var(--encre2)}
+[data-vue="automate-ascenseur"] .taches span{font-size:15px;color:var(--encre2);text-align:right}
+[data-vue="automate-ascenseur"] .sigles td:first-child{font-family:var(--mono);font-size:15px;white-space:nowrap}
+@media (max-width:1100px){
+  [data-vue="automate-ascenseur"] .banc{grid-template-columns:minmax(0,1fr);padding-right:0}
+  [data-vue="automate-ascenseur"] .banc .scene{min-height:0;height:clamp(500px,74vh,720px)}
+  [data-vue="automate-ascenseur"] .programme{border-left:0;border-top:1px solid var(--p-filet);padding:24px var(--marge)}
+}
+@media (max-width:600px){
+  [data-vue="automate-ascenseur"] .banc .scene{height:520px}
+  [data-vue="automate-ascenseur"] .taches li{grid-template-columns:minmax(0,1fr)}
+  [data-vue="automate-ascenseur"] .taches span{text-align:left}
+  [data-vue="automate-ascenseur"] .programme text,[data-vue="automate-ascenseur"] .programme .note,[data-vue="automate-ascenseur"] .programme .mnemo,[data-vue="automate-ascenseur"] .transition text{font-size:18px}
+  [data-vue="automate-ascenseur"] .touche{flex:1 1 auto;padding-inline:12px}
+  [data-vue="automate-ascenseur"] .reglages{gap:8px}
+}
+</style>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Un ascenseur commandé par un automate industriel</h1>
+<p class="chapeau">J’ai configuré, câblé et programmé l’automate Schneider Electric d’une maquette d’ascenseur fabriquée par Langlois. Le programme est écrit en Ladder, avec des étapes, des transitions et des temporisations.</p></header>
+<dl class="cadre fiche">
+<div><dt>Période</dt><dd>Avril à juin 2025</dd></div>
+<div><dt>Cadre</dt><dd>Projet académique, Université Euromed&nbsp;de&nbsp;Fès</dd></div>
+<div><dt>Matériel</dt><dd>Maquette Langlois, automate Schneider Electric</dd></div>
+<div><dt>Logiciel</dt><dd>EcoStruxure Machine Expert, langage Ladder</dd></div>
+</dl>
+
+<figure class="plateau">
+<div class="banc">
+<div class="scene" data-scene="automate-ascenseur-principale" data-affiche="img/vignette-automate-ascenseur.jpg" role="img" aria-label="Maquette d’ascenseur à quatre niveaux, en profilés d’aluminium. Une cabine orange suspendue à un câble monte et descend. À droite, une armoire ouverte porte l’automate, deux contacteurs et les borniers. Les voyants suivent l’état du programme."></div>
+<div class="programme">
+<div><h2>Le programme en direct</h2><p>Les cases numérotées sont les étapes. Un trait court est une condition&nbsp;: quand elle est vraie, le programme passe à l’étape suivante.</p></div>
+<div id="ascenseur-grafcet" role="img" aria-label="Grafcet à six étapes : attendre, monter, descendre, ouvrir, laisser la porte ouverte, fermer. L’étape active est en couleur."></div>
+<div class="reseaux"><h2 id="ascenseur-etape">Étape 0</h2><div id="ascenseur-ladder" role="img" aria-label="Réseaux Ladder de l’étape active. Les contacts fermés et les bobines alimentées sont en couleur."></div></div>
+</div></div>
+<div class="cadre">
+<div class="reglages" data-reglages="automate-ascenseur-principale"></div>
+<div class="temps"><h2>Chronogramme des 30&nbsp;dernières secondes</h2><div id="ascenseur-chrono" role="img" aria-label="Position de la cabine et état des sorties de l’automate au cours des trente dernières secondes."></div></div>
+<figcaption class="legende">Appelez un niveau avec les boutons ci-dessus ou ceux de la maquette. Le modèle 3D, les quatre niveaux, le câblage et le programme affiché sont reconstruits pour ce site&nbsp;: ce ne sont ni les plans de Langlois ni mon fichier d’origine.</figcaption>
+</div>
+</figure>
+
+<section class="cadre bloc"><h2 style="margin-bottom:32px">Ce que j’ai fait</h2>
+<ol class="taches">
+<li><b>Configurer</b><p>Déclarer l’automate et son contrôleur dans le logiciel, puis associer chaque entrée et chaque sortie à un élément de l’ascenseur.</p><span>EcoStruxure Machine Expert</span></li>
+<li><b>Brancher</b><p>Relier l’automate et son contrôleur à la maquette.</p><span>Schneider Electric</span></li>
+<li><b>Programmer</b><p>Traduire le fonctionnement de l’ascenseur en étapes et en transitions, puis les écrire en réseaux Ladder, avec leurs temporisations.</p><span>Ladder</span></li>
+</ol></section>
+
+<section class="cadre bloc deux"><h2>Pourquoi des étapes</h2>
+<div class="texte"><p>Un automate relit tout son programme en boucle&nbsp;: il lit les capteurs, évalue chaque réseau de haut en bas, puis commande les moteurs. Sans mémoire, il oublierait à chaque tour ce qu’il était en train de faire.</p>
+<p>L’étape active est cette mémoire. Une seule est vraie à la fois, et la cabine ne peut donc pas monter pendant que la porte s’ouvre. Dans le programme affiché ici, deux sécurités s’y ajoutent&nbsp;: la porte doit être fermée pour alimenter le moteur, et chaque sens de marche bloque l’autre.</p>
+<div class="defile" style="margin-top:32px"><table class="sigles"><thead><tr><th>Repère</th><th>Rôle dans le schéma</th></tr></thead><tbody>
+<tr><td>X0 à X5</td><td>Les six étapes</td></tr>
+<tr><td>S0 à S3</td><td>Capteurs de niveau, un par palier</td></tr>
+<tr><td>B0 à B3</td><td>Boutons d’appel, dont le voyant L reste allumé tant que la demande attend</td></tr>
+<tr><td>PO, PF, OB</td><td>Porte ouverte, porte fermée, passage occupé</td></tr>
+<tr><td>KM, KD</td><td>Contacteurs du treuil, montée et descente</td></tr>
+<tr><td>MO, MF</td><td>Moteur de porte, ouverture et fermeture</td></tr>
+<tr><td>T1</td><td>Temporisation de trois secondes, porte ouverte</td></tr>
+</tbody></table></div></div></section>
 <a class="cadre suite" href="#suiveur-de-mur"><span>Projet suivant</span><strong>Robot suiveur de mur</strong></a>
 </article>
 
@@ -1034,7 +1148,7 @@
 <header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Longer un mur et esquiver les obstacles</h1>
 <p class="chapeau">Il mesure la distance au mur avec un capteur à ultrasons placé à droite. Un second capteur surveille la voie devant lui. J’ai construit ce prototype pour valider une navigation réactive simple&nbsp;: le robot décide après chaque mesure.</p></header>
 <dl class="cadre fiche">
-<div><dt>Cadre</dt><dd>Projet académique</dd></div>
+<div><dt>Période</dt><dd>Avril et mai 2025, projet académique</dd></div>
 <div><dt>Commande</dt><dd>Arduino Mega 2560, programme en C++</dd></div>
 <div><dt>Perception</dt><dd>2&nbsp;capteurs à ultrasons HC-SR04</dd></div>
 <div><dt>Châssis</dt><dd>2&nbsp;roues motrices, 1&nbsp;roue&nbsp;folle</dd></div>
@@ -1411,6 +1525,73 @@
 <li><b>Passer le contrôle</b><p>Play Protect est le service de Google qui recherche les applications dangereuses. Mon application est validée par ce service.</p><span>Google Play Protect</span></li>
 <li><b>Faire connaître</b><p>J’ai créé des campagnes publicitaires, puis je les ai optimisées pour attirer des utilisateurs et renforcer leur engagement.</p><span>Google Ads</span></li>
 </ol></section>
+<a class="cadre suite" href="#codes-mrz"><span>Projet suivant</span><strong>Codes MRZ</strong></a>
+</article>
+
+<article class="vue" data-vue="codes-mrz" data-titre="Codes MRZ">
+<style>
+[data-vue="codes-mrz"] .plateau{--plateau:#4d1c27;--p-encre:#fbf3ea;--p-encre2:#e2c9c3;--p-filet:rgba(251,243,234,.24);--p-touche:rgba(251,243,234,.1);--p-actif:#fbf3ea;--p-actif-texte:#4d1c27}
+[data-vue="codes-mrz"] .plateau :focus-visible{outline-color:#ffb066}
+[data-vue="codes-mrz"] .scene{height:clamp(440px,64vh,680px)}
+[data-vue="codes-mrz"] .saisie{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px 20px;border-top:1px solid var(--p-filet);padding-block:20px}
+[data-vue="codes-mrz"] .saisie label{display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--p-encre2)}
+[data-vue="codes-mrz"] .saisie input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--p-filet);border-radius:4px;background:var(--p-touche);color:var(--p-encre);font:500 17px var(--texte);color-scheme:dark}
+[data-vue="codes-mrz"] #mrz-lignes{border-top:1px solid var(--p-filet);padding-block:24px 20px;font:500 clamp(9.2px,2.62vw,34px)/1.5 var(--mono);overflow:hidden}
+[data-vue="codes-mrz"] #mrz-lignes div{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));text-align:center}
+[data-vue="codes-mrz"] #mrz-lignes .lu{background:#efd9a4;color:#2a1318}
+[data-vue="codes-mrz"] #mrz-lignes .ctl{background:#fbf3ea;color:#7a2434}
+[data-vue="codes-mrz"] #mrz-lignes .faux{color:#b3160c;text-decoration:underline;text-underline-offset:.16em}
+[data-vue="codes-mrz"] .calcul{border-top:1px solid var(--p-filet);padding-block:16px 20px}
+[data-vue="codes-mrz"] .calcul table{width:auto;font-family:var(--mono);font-variant-numeric:tabular-nums}
+[data-vue="codes-mrz"] .calcul th,[data-vue="codes-mrz"] .calcul td{border:0;padding:4px 0;color:var(--p-encre)}
+[data-vue="codes-mrz"] .calcul th{font:400 15px/1.6 var(--texte);color:var(--p-encre2);padding-right:28px;white-space:nowrap}
+[data-vue="codes-mrz"] .calcul td{min-width:38px;text-align:right;font-size:15px}
+[data-vue="codes-mrz"] .calcul .produit td,[data-vue="codes-mrz"] .calcul .produit th{border-top:1px solid var(--p-filet)}
+[data-vue="codes-mrz"] #mrz-verdict{padding-top:12px;font-size:17px;color:var(--p-encre2)}
+[data-vue="codes-mrz"] #mrz-verdict b{font:500 17px var(--mono);color:var(--p-encre)}
+[data-vue="codes-mrz"] #mrz-verdict strong{font-weight:600;color:#8fe0a8}
+[data-vue="codes-mrz"] #mrz-verdict.refus strong{color:#ff9d85}
+[data-vue="codes-mrz"] #mrz-donnees{margin-block:32px 12px;min-height:96px}
+[data-vue="codes-mrz"] #mrz-donnees svg{display:block}
+[data-vue="codes-mrz"] #mrz-donnees .garde{fill:var(--accent)}
+[data-vue="codes-mrz"] #mrz-donnees .retire{fill:#c5ccc3}
+@media (max-width:900px){[data-vue="codes-mrz"] .saisie{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){[data-vue="codes-mrz"] .scene{height:470px}[data-vue="codes-mrz"] .calcul th{padding-right:12px}[data-vue="codes-mrz"] .calcul td{min-width:30px;font-size:14px}[data-vue="codes-mrz"] .segment button{padding-inline:11px}}
+</style>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Un générateur de codes MRZ pour des cartes professionnelles</h1>
+<p class="chapeau">Les deux lignes en bas d’une carte d’identité ou d’un passeport sont écrites pour les machines. Pendant mon stage au Gabon, j’ai programmé en Python un générateur de ces lignes, destiné aux cartes d’agents publics.</p></header>
+<dl class="cadre fiche">
+<div><dt>Période</dt><dd>Juillet à septembre 2024</dd></div>
+<div><dt>Cadre</dt><dd>Stage, Initial Développement, Gabon</dd></div>
+<div><dt>Outils</dt><dd>Python, Google Colab</dd></div>
+<div><dt>Seconde mission</dt><dd>Nettoyage d’un jeu de plus d’un million d’entrées</dd></div>
+</dl>
+
+<figure class="plateau">
+<div class="scene" data-scene="codes-mrz-principale" data-affiche="img/vignette-codes-mrz.jpg" role="img" aria-label="Une carte fictive posée sur un lecteur. Une tête de lecture glisse au-dessus des deux lignes du bas. Derrière elle, une colonne se dresse sur chaque caractère lu, et un tambour à dix chiffres tourne jusqu’au chiffre de contrôle."></div>
+<div class="cadre">
+<div class="reglages" data-reglages="codes-mrz-principale"></div>
+<div class="saisie">
+<label>Nom<input type="text" data-mrz-champ="nom" value="Exemple" maxlength="24" autocomplete="off" spellcheck="false"></label>
+<label>Prénoms<input type="text" data-mrz-champ="prenoms" value="Ada Lucie" maxlength="24" autocomplete="off" spellcheck="false"></label>
+<label>Numéro<input type="text" data-mrz-champ="numero" value="AP2024017" maxlength="9" autocomplete="off" spellcheck="false"></label>
+<label>Naissance<input type="date" data-mrz-champ="naissance" value="1994-03-08"></label>
+<label>Expiration<input type="date" data-mrz-champ="expiration" value="2029-08-31"></label>
+</div>
+<div id="mrz-lignes" role="img" aria-label="Les deux lignes du code, recalculées à chaque modification."></div>
+<div class="calcul"><div class="defile"><table id="mrz-calcul" aria-label="Calcul du chiffre de contrôle"></table></div><p id="mrz-verdict" aria-live="polite"></p></div>
+<figcaption class="legende">Modifiez les champs&nbsp;: rien n’est enregistré ni envoyé. La carte, son pays et son titulaire sont fictifs. «&nbsp;UTO&nbsp;» est le code des exemples de la norme internationale OACI&nbsp;9303. Le format à deux lignes de 36&nbsp;caractères, le lecteur et ce programme en JavaScript sont choisis pour cette démonstration&nbsp;; mon générateur était en Python.</figcaption>
+</div>
+</figure>
+
+<section class="cadre bloc deux"><h2>À quoi sert le chiffre de contrôle</h2>
+<div class="texte"><p>Une machine peut confondre un 8 et un B, et une personne peut se tromper en recopiant un numéro. Le code porte donc de quoi se vérifier.</p>
+<p>Chaque caractère vaut un nombre&nbsp;: 0 à 9 pour les chiffres, 10 à 35 pour les lettres, 0 pour un chevron. On le multiplie par 7, 3 ou 1, à tour de rôle, puis on additionne. Le dernier chiffre de la somme est imprimé à côté du champ. À la lecture, on refait le calcul&nbsp;: si le résultat diffère, il y a une erreur.</p>
+<p>Le dernier chiffre de la ligne, «&nbsp;Ensemble&nbsp;», contrôle tous les champs d’un coup. Ces chiffres repèrent la plupart des erreurs, mais ils ne prouvent pas qu’une carte est authentique&nbsp;: la méthode de calcul est publique.</p></div></section>
+
+<section class="cadre bloc"><div class="deux"><h2>Plus d’un million d’entrées à nettoyer</h2>
+<div class="texte"><p>L’autre partie du stage portait sur l’analyse de données. J’ai nettoyé et réduit un jeu de plus d’un million d’entrées en Python, dans Google Colab. Il en reste environ 283&nbsp;000, soit 73&nbsp;% de moins, pour des analyses ciblées.</p></div></div>
+<figure class="photo"><div id="mrz-donnees" role="img" aria-label="Environ 1 049 carrés, dont 283 en couleur : la part des entrées conservées."></div><figcaption>Un carré représente environ mille entrées. Celles qui ont été conservées sont en orange.</figcaption></figure></section>
 <a class="cadre suite" href="#prevision-lstm"><span>Projet suivant</span><strong>Prévision boursière par LSTM</strong></a>
 </article>
 
@@ -1492,9 +1673,11 @@
 <script src="js/scenes/drone.js"></script>
 <script src="js/scenes/lecteur-de-panneaux.js"></script>
 <script src="js/scenes/bras-6-axes.js"></script>
+<script src="js/scenes/automate-ascenseur.js"></script>
 <script src="js/scenes/suiveur-de-mur.js"></script>
 <script src="js/scenes/coffre-fort.js"></script>
 <script src="js/scenes/application-android.js"></script>
+<script src="js/scenes/codes-mrz.js"></script>
 <script src="js/scenes/prevision-lstm.js"></script>
 <script src="js/site.js"></script>
 </body>

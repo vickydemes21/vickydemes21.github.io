@@ -10,9 +10,11 @@ Ingénierie robotique : bras manipulateurs, apprentissage par renforcement, syst
 - Navigation autonome d'un drone par apprentissage par renforcement
 - Véhicule lecteur de panneaux
 - Bras à six axes imprimé en 3D
+- Ascenseur commandé par un automate Schneider Electric, en Ladder
 - Robot suiveur de mur
 - Coffre-fort à badge et mot de passe
 - Application Android
+- Générateur de codes MRZ pour des cartes professionnelles
 - Prévision de cours boursiers par LSTM
 
 ## Technique
