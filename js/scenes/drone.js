@@ -367,7 +367,7 @@
   const SVG = 'http://www.w3.org/2000/svg';
   function reseau(racine) {
     const barres = racine.querySelector('[data-entrees]'), actions = racine.querySelector('[data-sorties]'); if (!barres || barres.firstChild) return;
-    const groupes = [['20 distances LiDAR, depuis le départ', 20], ['Position', 3], ['Direction', 3], ['Cap', 2]], cellules = [];
+    const groupes = [['20 distances LiDAR', 20], ['Position', 3], ['Direction', 3], ['Cap', 2]], cellules = [];
     groupes.forEach(([nom, n]) => { const g = document.createElement('div'), r = document.createElement('div'), t = document.createElement('p'); g.style.flexGrow = n; r.className = 'rang'; for (let i = 0; i < n; i++) { const b = document.createElement('i'); r.append(b); cellules.push(b); } t.textContent = nom; g.append(r, t); barres.append(g); });
     const neurones = [...racine.querySelectorAll('[data-couche]')].map((c) => { const l = []; for (let i = 0; i < 64; i++) { const b = document.createElement('i'); c.append(b); l.push(b); } return l; });
     const lignes = ACTIONS.map((n) => { const l = document.createElement('li'), b = document.createElement('b'); l.append(n, b); actions.append(l); return [l, b]; });

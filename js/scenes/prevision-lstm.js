@@ -196,7 +196,7 @@
   const tracer = zone && dessin(zone, ({ svg, el, l, hauteur }) => {
     const s = serie(action), g = GRAD[action], etroit = l < 600, mg = 52, md = etroit ? 4 : 92, h1 = etroit ? 76 : 100, y0 = 26, y1 = y0 + h1, y2 = y1 + 66, h2 = etroit ? 240 : 340, y3 = y2 + h2, L = l - mg - md; hauteur(y3 + 30);
     const f = (n) => n.toFixed(1), X = (i) => mg + i / (NB - 1) * L, Yc = (v) => y1 - v / g.tout * h1, x = (i) => mg + (i - S) / (NB - 1 - S) * L, y = (v) => y3 - v / g.haut * h2;
-    el('text', { x: mg, y: 13 }, null, etroit ? '2010 à 2023' : 'De 2010 à fin 2023. Le réseau apprend sur la partie claire');
+    el('text', { x: mg, y: 13 }, null, l < 720 ? '2010 à 2023' : 'De 2010 à fin 2023. Le réseau apprend sur la partie claire');
     el('rect', { x: X(S), y: y0, width: X(NB - 1) - X(S), height: h1, fill: 'var(--fond2)' });
     for (let an = 2010; an <= 2023; an += etroit ? 4 : 2) { const p = Math.max(0, pasDe(an)); el('path', { d: 'M' + f(X(p)) + ' ' + y1 + 'v5', stroke: C.gris }); el('text', { x: X(p), y: y1 + 18, 'text-anchor': an === 2010 ? 'start' : 'middle' }, null, an); }
     el('path', { d: 'M' + mg + ' ' + y1 + 'H' + (mg + L), stroke: C.filet });

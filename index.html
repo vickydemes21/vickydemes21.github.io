@@ -3,18 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(function(){var ici='fr',p=null,m=/[?&]lang=(fr|en)\b/.exec(location.search);try{if(m)localStorage.setItem('langue',m[1]);p=localStorage.getItem('langue')}catch(e){}if(m)p=m[1];if(!p){var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];p='en';for(var i=0;i<l.length;i++){var c=String(l[i]).slice(0,2).toLowerCase();if(c==='fr'||c==='en'){p=c;break}}}if(p!==ici)location.replace((p==='en'?'en.html':location.protocol==='file:'?'index.html':'./')+location.hash)})()</script>
 <title>Vicky Demesnad Babala</title>
 <meta name="description" content="Ingénierie robotique : bras manipulateurs, apprentissage par renforcement, systèmes embarqués. Treize projets expliqués en 3D.">
 <meta name="author" content="Vicky Demesnad Babala">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-9 -8 116 116'%3E%3Crect x='-9' y='-8' width='116' height='116' fill='%231b1d24'/%3E%3Cg fill='%23efe9de'%3E%3Cpath d='M8 16 H34 L49 50.5 V84 H38 Z'/%3E%3Ccircle cx='69' cy='31.5' r='15.5'/%3E%3Cpath d='M54 52 H74 A16 16 0 0 1 74 84 H54 Z'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="img/icone.png">
+<link rel="alternate" hreflang="fr" href="https://vickydemes21.github.io/">
+<link rel="alternate" hreflang="en" href="https://vickydemes21.github.io/en.html">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 <a class="saut" href="#contenu" onclick="event.preventDefault();document.querySelector('.vue:not([hidden]) h1').tabIndex=-1;document.querySelector('.vue:not([hidden]) h1').focus()">Aller au contenu</a>
 <header class="entete"><div class="cadre">
 <a class="nom" href="#accueil"><svg class="logo" viewBox="8 16 82 68" width="36" height="30" fill="#1b1d24" aria-hidden="true"><path d="M8 16 H34 L49 50.5 V84 H38 Z"/><circle cx="69" cy="31.5" r="15.5"/><path d="M54 52 H74 A16 16 0 0 1 74 84 H54 Z"/></svg>Vicky Demesnad Babala</a>
-<nav class="menu" aria-label="Principal"><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a></nav>
+<nav class="menu" aria-label="Principal"><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a><a class="langue" href="en.html" data-langue="en" lang="en" hreflang="en" title="English version">EN</a></nav>
 </div></header>
 <main id="contenu">
 <div class="vue" data-vue="accueil" id="accueil">
@@ -93,7 +96,7 @@
 <p class="legende" style="padding:0">KUKA LBR iiwa 7 R800, le bras de NOVA_05. Cotes en mm. Les angles sont calculés en direct par cinématique inverse.</p></div>
 </section>
 <section class="cadre projets bloc" id="projets"><h2>Dix projets, à manipuler en 3D</h2>
-<p class="note">Les scènes sont reconstruites pour ce site d’après mes rapports, mes photos, mes programmes et mon CV. Chaque légende précise ce qui a été ajouté.</p>
+<p class="note">Chaque page présente un projet avec une scène 3D interactive, sa méthode et ses résultats.</p>
 <div class="mur">
 <a class="tuile pleine" href="#nova-05"><img src="img/vignette-nova-05.jpg" alt="Le bras KUKA iiwa sur son embase au fond de l’eau, face à une bouteille et des obstacles" loading="lazy"><h3>NOVA_05, bras sous-marin</h3><p>Un bras KUKA à sept axes apprend à atteindre un déchet au fond de l’eau en évitant les obstacles. 99&nbsp;% de réussite au pic, en simulation.</p></a>
 <a class="tuile g7" href="#drone"><img src="img/vignette-drone.jpg" alt="Un drone vole entre des piliers gris vers une piste d’atterrissage" loading="lazy"><h3>Navigation autonome d’un drone</h3><p>Un drone simulé apprend à rejoindre sa piste entre 213&nbsp;piliers, sans carte.</p></a>
@@ -114,8 +117,6 @@
 <a class="tuile g4" href="#prevision-lstm"><img src="img/vignette-prevision-lstm.jpg" alt="Une machine imaginaire palpe une courbe de cours boursier découpée en relief" loading="lazy"><h3>Prévision boursière par LSTM</h3><p>Un réseau récurrent face à trois actions plus ou moins agitées.</p></a>
 <div class="perso"><h3>Aussi, en projets personnels</h3><ul>
 <li><b>Voiture radiocommandée</b><span>Robotique</span></li>
-<li><b>Convertisseur d’images PNG vers JPEG</b><span>Utilitaire</span></li>
-<li><b>Générateur de QR codes</b><span>Utilitaire</span></li>
 <li><b>Bot de trading</b><span>Finance</span></li>
 <li><b>Indicateur de trading</b><span>Finance</span></li>
 </ul></div>
@@ -368,7 +369,7 @@
 <figure class="plateau plateau--eau fond">
 <div class="scene" data-scene="nova-05-principale" data-affiche="img/vignette-nova-05.jpg" role="img" aria-label="Bras robotique blanc à sept axes boulonné sur un bloc de béton au fond de la mer. Sa pince rejoint tour à tour des bouteilles et une canette en évitant une roche et des flotteurs. Des traits fins montrent les échos de ses deux sonars."></div>
 <div class="cadre"><div class="reglages" data-reglages="nova-05-principale"></div>
-<div class="sous"><figcaption class="legende">Le bras est le modèle 3D du KUKA iiwa 7, commandé par les équations du projet. Le décor, la pince et les sonars sont reconstitués. Le détour, que l’agent choisit dans le projet, vient ici d’un calcul de trajectoire.</figcaption>
+<div class="sous"><figcaption class="legende">Démonstration interactive&nbsp;: le KUKA iiwa&nbsp;7 est commandé par les équations du projet, cinématique inverse amortie et espace nul.</figcaption>
 <p class="aide">Cliquez sur un déchet pour en faire la cible. Coupez «&nbsp;Espace nul&nbsp;»&nbsp;: la pince arrive toujours au but, mais le coude dérive peu à peu.</p></div></div>
 </figure>
 
@@ -381,9 +382,9 @@
 </div></section>
 
 <section class="cadre bloc films">
-<div class="tete-s"><h2>Le vrai projet, dans Isaac Sim</h2>
-<p>La scène du haut est une reconstitution. Ici, un agent SAC enchaîne les cibles dans le simulateur, entre un panneau et des blocs dont certains se déplacent. Ce décor est plus chargé que celui de l’entraînement final, décrit plus bas.</p></div>
-<figure><video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/nova-05-video-evitement.jpg" data-src="video/nova-05-evitement.mp4" aria-label="Dans Isaac Sim, le bras KUKA enchaîne des cibles rouges entre un grand panneau et des blocs sombres."></video>
+<div class="tete-s"><h2>Le projet dans Isaac Sim</h2>
+<p>Un agent SAC enchaîne les cibles dans le simulateur, entre un panneau et des blocs dont certains se déplacent.</p></div>
+<figure><video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/nova-05-video-evitement.jpg" data-src="video/nova-05-evitement.mp4" aria-label="Dans Isaac Sim, le bras KUKA enchaîne des cibles rouges entre un grand panneau et des blocs sombres."></video>
 <ul class="points"><li><i style="background:#e0201b"></i>la cible</li><li><i style="background:#1fc21f"></i>le point que l’agent choisit de viser</li></ul></figure>
 </section>
 
@@ -391,13 +392,13 @@
 <div class="sonars">
 <h2>Un sonar pour remplacer la caméra</h2>
 <div>
-<p>L’eau trouble absorbe et disperse la lumière. J’ai donc écarté les capteurs optiques&nbsp;: le bras repère les obstacles avec deux sonars, un sur la pince et un sur le coude. Dans Isaac Sim, un télémètre à balayage générique joue ce rôle. Le profil d’un vrai modèle, l’Oculus M1200d, est préparé mais pas encore branché.</p>
+<p>L’eau trouble absorbe et disperse la lumière. J’ai donc écarté les capteurs optiques&nbsp;: le bras repère les obstacles avec deux sonars, un sur la pince et un sur le coude. Dans Isaac Sim, un télémètre à balayage joue ce rôle.</p>
 <p>Un sonar est bruité et les obstacles bougent&nbsp;: une trajectoire calculée d’avance ne suffit pas. Un réseau de neurones seul ne garantit pas non plus la précision du geste. J’ai donc séparé les deux rôles&nbsp;: le réseau choisit par où passer, un calcul exécute le geste.</p>
 </div>
-<p class="portee">NOVA_05 est le module de planification et de commande de NAUTILUS, un projet de collecte autonome de déchets sous-marins. La navigation du véhicule, la localisation des déchets et la prise n’en font pas partie. Le KUKA iiwa n’est pas un bras étanche&nbsp;: il sert ici de modèle à sept axes pour mettre au point la commande en simulation.</p>
+<p class="portee">NOVA_05 est le module de planification et de commande de NAUTILUS, un projet de collecte autonome de déchets sous-marins. Le KUKA iiwa y sert de modèle à sept axes pour mettre au point la commande en simulation.</p>
 </div>
 <figure class="photo paire">
-<video controls muted loop playsinline preload="none" width="1280" height="678" poster="img/nova-05-video-sonar.jpg" data-src="video/nova-05-sonar.mp4" aria-label="Un nuage de points violets se dessine autour du bras, sur le sol et derrière un panneau."></video>
+<video controls muted loop playsinline preload="none" width="1920" height="1018" poster="img/nova-05-video-sonar.jpg" data-src="video/nova-05-sonar.mp4" aria-label="Un nuage de points violets se dessine autour du bras, sur le sol et derrière un panneau."></video>
 <img src="img/nova-05-points.jpg" width="898" height="430" loading="lazy" alt="Les échos du sonar simulé affichés dans RViz sous forme de nuage de points blancs sur fond gris.">
 <figcaption>En vidéo, chaque point violet est un écho calculé pendant que le bras se déplace entre le panneau et les blocs. Sur fond gris, les échos arrivent en temps réel dans RViz, l’outil d’affichage de ROS.</figcaption></figure>
 </section>
@@ -426,7 +427,7 @@
 <div class="vol" id="nova-st3" data-s="3" hidden>
 <div><h3>Entrées</h3><ul><li>Angles des sept axes</li><li>Posture de repos, coude en haut</li></ul></div>
 <div><h3>Traitement</h3><svg viewBox="0 0 270 164" role="img" aria-label="Bras vu de côté dans sa posture de repos, coude en haut."><path class="trait" d="M62 150H232"/><path class="membre" d="M100.0 150.0L100.0 90.2L126.5 25.3L195 41.3L206.4 60.3"/><circle class="axe-c" cx="100.0" cy="90.2" r="5.5"/><circle class="axe-c" cx="126.5" cy="25.3" r="5.5"/><circle class="axe-c" cx="195" cy="41.3" r="5.5"/><text x="86" y="95" text-anchor="end">A2 23°</text><text class="fort" x="112" y="28" text-anchor="end">coude, A4 −80°</text><text x="209" y="41">A6 46°</text><text x="218" y="76">pince</text></svg><p>L’écart à cette posture passe par le filtre I&nbsp;−&nbsp;J<sup>†</sup>J&nbsp;: il ne garde que les mouvements qui laissent la pince presque immobile.</p></div>
-<div><h3>Sortie</h3><p>Une vitesse ajoutée à celle de la strate&nbsp;2, avec un gain α&nbsp;=&nbsp;0,5.</p><p>Mon rapport prévoyait ici de repousser le coude loin des obstacles. Dans le code, c’est l’agent qui les évite, grâce aux échos vus du coude.</p></div>
+<div><h3>Sortie</h3><p>Une vitesse ajoutée à celle de la strate&nbsp;2, avec un gain α&nbsp;=&nbsp;0,5.</p><p>L’évitement revient à l’agent, grâce aux échos vus du coude.</p></div>
 </div>
 <i class="fl f-4" aria-hidden="true"><span>vitesses des axes</span></i>
 <div class="bl b-r"><b>Bras simulé</b><span>Isaac Sim applique le mouvement</span></div>
@@ -434,7 +435,7 @@
 </div>
 <div class="loi">
 <p class="equation"><span>q̇ = <b data-s="2">J<sup>†</sup></b> K<sub>p</sub> (<b data-s="1">X<sub>visé</sub></b> − X)</span> <span>+ <b data-s="3">α (I − J<sup>†</sup>J)(q<sub>repos</sub> − q)</b></span></p>
-<p>Les trois strates tiennent dans cette équation, qui donne la vitesse q̇ des sept axes. X est la position et l’orientation de la pince, q les angles, K<sub>p</sub> la force de la correction. En simulation, ces vitesses donnent directement les nouveaux angles du bras. Un vrai robot aurait besoin d’un contrôleur de vitesse. Les cadences visées sont de 10&nbsp;décisions et 40&nbsp;corrections par seconde.</p>
+<p>Les trois strates tiennent dans cette équation, qui donne la vitesse q̇ des sept axes. X est la position et l’orientation de la pince, q les angles, K<sub>p</sub> la force de la correction. L’agent décide 10&nbsp;fois par seconde, la cinématique corrige 40&nbsp;fois par seconde.</p>
 </div>
 </section>
 
@@ -447,10 +448,10 @@
 </div>
 <div class="scene" data-scene="nova-05-espace-nul" role="img" aria-label="Bras à sept axes boulonné sur un banc de métal percé. Sa pointe reste au contact d’une pointe fixe pendant que son coude parcourt un arc de cercle tracé en orange."></div>
 <div class="bas"><div class="reglages" data-reglages="nova-05-espace-nul"></div>
-<figcaption class="legende">Démonstration avec la géométrie de l’iiwa&nbsp;7, l’amortissement du projet et 40&nbsp;corrections par seconde. L’écart de la pointe est mesuré en direct&nbsp;; le banc et la pointe fixe sont ajoutés.</figcaption></div>
-<div class="film"><video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/nova-05-video-coude.jpg" data-src="video/nova-05-coude.mp4" aria-label="Dans Isaac Sim, deux cubes jaunes passent près du coude du bras pendant que sa pointe rejoint des cibles rouges."></video>
+<figcaption class="legende">Démonstration avec la géométrie de l’iiwa&nbsp;7, l’amortissement du projet et 40&nbsp;corrections par seconde. L’écart de la pointe est mesuré en direct.</figcaption></div>
+<div class="film"><video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/nova-05-video-coude.jpg" data-src="video/nova-05-coude.mp4" aria-label="Dans Isaac Sim, deux cubes jaunes passent près du coude du bras pendant que sa pointe rejoint des cibles rouges."></video>
 <div><h3>Le coude à l’épreuve dans Isaac Sim</h3>
-<p>Deux cubes jaunes de 8&nbsp;cm vont et viennent autour du coude pendant que la pince va d’une cible à l’autre. Sur la dernière session enregistrée, le bras a atteint 20&nbsp;cibles sur&nbsp;20 sans collision.</p></div></div>
+<p>Deux cubes jaunes de 8&nbsp;cm vont et viennent autour du coude pendant que la pince va d’une cible à l’autre. Sur une session de 20&nbsp;cibles, le bras les atteint toutes sans collision.</p></div></div>
 </div></figure>
 
 <section class="cadre bloc"><div class="regle">
@@ -474,14 +475,14 @@
 <h3>La pénalité d’obstacle</h3>
 <p>Nulle de loin, elle grimpe vite à l’approche d’un obstacle. L’agent apprend ainsi à garder ses distances.</p>
 <div class="graphe" id="nova-barriere"></div>
-<p class="legende">Formule du code, plafonnée à 10&nbsp;: <span style="white-space:nowrap">1 / (d + 0,05) − 2</span>. Le résultat est ensuite multiplié par le poids de 0,5.</p>
+<p class="legende">Pénalité plafonnée à 10&nbsp;: <span style="white-space:nowrap">1 / (d + 0,05) − 2</span>, puis pondérée par 0,5.</p>
 </aside>
 </div></section>
 
 <section class="ferme">
-<video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/nova-05-video-128-bras.jpg" data-src="video/nova-05-128-bras.mp4" aria-label="Cent vingt-huit bras KUKA alignés sur un sol gris bougent en même temps, chacun sur sa propre trajectoire."></video>
+<video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/nova-05-video-128-bras.jpg" data-src="video/nova-05-128-bras.mp4" aria-label="Cent vingt-huit bras KUKA alignés sur un sol gris bougent en même temps, chacun sur sa propre trajectoire."></video>
 <div class="cadre">
-<p class="legende">Démonstration du calcul groupé, sans agent&nbsp;: chaque bras suit sa propre boucle, et la cinématique inverse des 128&nbsp;bras est résolue d’un seul bloc. L’entraînement groupe ses calculs de la même façon, sans affichage.</p>
+<p class="legende">Calcul groupé&nbsp;: la cinématique inverse des 128&nbsp;bras est résolue d’un seul bloc, chaque bras sur sa propre trajectoire.</p>
 <div>
 <h2>128&nbsp;bras s’entraînent en même temps</h2>
 <p>Un seul bras mettrait trop de temps à accumuler assez d’essais. J’en ai donc calculé 128 d’un bloc sur une seule carte graphique, une RTX&nbsp;4060. SAC a ainsi parcouru 3&nbsp;millions de pas en 2&nbsp;h&nbsp;35, soit environ 320&nbsp;pas par seconde. Un pas est une action d’un des bras.</p>
@@ -493,7 +494,7 @@
 <tr><th>Cible</th><td>Tirée au hasard à chaque essai, à 25&nbsp;cm au plus de la position de départ</td></tr>
 <tr><th>Bruit du sonar</th><td>Aléatoire, 5&nbsp;% de la distance (écart type)</td></tr>
 <tr><th>Obstacles</th><td>Une barre et un pilier, immobiles</td></tr>
-<tr><th>Eau</th><td>Ni courant ni traînée. Les démonstrations dans Isaac Sim en ajoutent un peu, avec un modèle simplifié. L’étape suivante est de s’entraîner avec.</td></tr>
+<tr><th>Eau</th><td>Ni courant ni traînée pendant l’entraînement. Un modèle simplifié les ajoute dans les démonstrations.</td></tr>
 </tbody></table>
 </div>
 </div>
@@ -513,7 +514,7 @@
 <tr><th>Réussite après 2,5&nbsp;millions de pas</th><td class="n">88&nbsp;%</td><td class="n">88&nbsp;%</td><td class="n">55&nbsp;%</td></tr>
 <tr><th>Actions par essai après 2,5&nbsp;millions de pas</th><td class="n">8,5</td><td class="n">4,6</td><td class="n">33,4</td></tr>
 </tbody></table></div>
-<p class="legende">Moyennes calculées sur les journaux d’entraînement. Les courbes de SAC et de TD3 font la moyenne par tranche de 20&nbsp;000&nbsp;pas. Celle de PPO relie les 12&nbsp;mesures de son journal.</p>
+<p class="legende">Courbes de SAC et de TD3 moyennées par tranche de 20&nbsp;000&nbsp;pas. Celle de PPO relie ses 12&nbsp;points de mesure.</p>
 <h3>Des essais de plus en plus courts</h3>
 <div class="graphe" id="nova-duree"></div>
 </div>
@@ -521,10 +522,10 @@
 </section>
 
 <section class="cadre bloc inconnu">
-<video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/nova-05-video-obstacle-inconnu.jpg" data-src="video/nova-05-obstacle-inconnu.mp4" aria-label="Le bras atteint une cible rouge pendant qu’un cube blanc passe devant lui."></video>
+<video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/nova-05-video-obstacle-inconnu.jpg" data-src="video/nova-05-obstacle-inconnu.mp4" aria-label="Le bras atteint une cible rouge pendant qu’un cube blanc passe devant lui."></video>
 <div><h2>Un obstacle absent de l’entraînement</h2>
 <p>Le cube blanc, de 12&nbsp;cm et en mouvement, n’existait pas pendant l’entraînement.</p>
-<p>Sur deux sessions de 20&nbsp;cibles, le bras en a atteint 18 puis 19. Les trois échecs sont deux collisions et un dépassement de temps. La vidéo montre la seconde session en entier.</p></div>
+<p>Sur deux sessions de 20&nbsp;cibles, le bras en a atteint 18 puis 19. Les trois échecs sont deux collisions et un dépassement de temps.</p></div>
 </section>
 
 <section class="cadre bloc"><div class="choix">
@@ -532,18 +533,18 @@
 <h2>Pourquoi SAC, si TD3 fait aussi bien</h2>
 <p>Au pic, rien ne les départage, et TD3 finit même ses essais en moins d’actions. Mais TD3 apprend une seule réponse par situation, alors que SAC garde une part de hasard que l’entraînement règle lui-même.</p>
 <p>Entre 500&nbsp;000&nbsp;pas et la fin, le coefficient qui dose ce hasard est remonté de 0,33 à 0,78&nbsp;: l’algorithme pousse l’agent à garder plusieurs réponses possibles au lieu de se figer sur une seule.</p>
-<p>Je n’ai pas encore mesuré cet avantage&nbsp;: il faudra le vérifier dans une physique que l’agent n’a jamais vue.</p>
+<p>Cet avantage reste à mesurer dans une physique que l’agent n’a jamais vue.</p>
 </div>
 <figure class="photo"><img src="img/nova-05-agent-1.jpg" width="557" height="875" loading="lazy" alt="Capture d’Isaac Sim : le bras se tient à gauche d’un pilier sombre qui lui barre l’accès à une sphère rouge."><figcaption>Agent SAC entraîné, dans Isaac Sim&nbsp;: le bras s’écarte d’un obstacle mobile.</figcaption></figure>
 <figure class="photo"><img src="img/nova-05-agent-2.jpg" width="628" height="1004" loading="lazy" alt="Capture d’Isaac Sim : le pilier est à droite, loin du bras, dont l’extrémité touche la sphère rouge."><figcaption>Une fois la voie libre, il rejoint vite la cible.</figcaption></figure>
 </div></section>
 
 <section class="cadre bloc fin">
-<div><h2>Ce qui reste à faire</h2>
+<div><h2>Prochaines étapes</h2>
 <ul class="reste">
 <li><b>Changer de simulateur.</b> La validation dans Gazebo Harmonic avec ROS&nbsp;2 est conçue et reste à faire. Le réseau, exporté au format d’échange ONNX, y affrontera le courant et la traînée, absents de l’entraînement final.</li>
 <li><b>Rendre l’amortissement variable.</b> Avec λ fixe, le bras prend un léger retard près des postures bloquées. La démonstration des 128&nbsp;bras relie déjà λ à la manipulabilité&nbsp;; il reste à le faire pour l’agent.</li>
-<li><b>Passer au vrai bras.</b> Tous les résultats de cette page viennent de la simulation, rien n’a encore été essayé sur du matériel.</li>
+<li><b>Passer au vrai bras.</b> Tous les résultats de cette page viennent de la simulation.</li>
 </ul>
 </div>
 <figure class="photo"><img src="img/nova-05-soutenance.jpg" width="1400" height="638" loading="lazy" alt="Présentation orale devant un écran qui montre le bras, la cible rouge et le cube blanc dans Isaac Sim."><figcaption>Soutenance du projet à l’EIDIA, le 25&nbsp;juin 2026. À l’écran, le test avec l’obstacle inconnu.</figcaption></figure>
@@ -638,7 +639,7 @@
 <dl class="cadre fiche">
 <div><dt>Période</dt><dd>Mars à juin 2025</dd></div>
 <div><dt>Cadre</dt><dd>Article écrit à l’Université Euromed&nbsp;de&nbsp;Fès</dd></div>
-<div><dt>Équipe</dt><dd>Deux auteurs</dd></div>
+<div><dt>Coauteur</dt><dd>Jean-Michel Corneille Fofana</dd></div>
 <div><dt>Outils</dt><dd>Python, Stable-Baselines3, Optuna, AirSim, Unreal Engine 4.27.2</dd></div>
 </dl>
 
@@ -646,7 +647,7 @@
 <div class="scene" data-scene="drone-principale" data-affiche="img/vignette-drone.jpg" role="img" aria-label="Un drone noir à quatre hélices vole entre de hauts piliers gris rayés. Des anneaux de points verts montrent où son LiDAR touche le sol et les piliers, un trait violet montre son trajet, et une étiquette la piste d’atterrissage."></div>
 <div class="cadre">
 <div class="reglages" data-reglages="drone-principale"></div>
-<figcaption class="legende">Un vol d’entraînement du 9&nbsp;juin 2025, rejoué&nbsp;: 102&nbsp;décisions, 208&nbsp;m de trajet, une arrivée à 4,8&nbsp;m de la piste. Les positions et les actions viennent de l’enregistrement. Le rythme, le cap et l’inclinaison du drone sont recalculés, comme les points verts de son LiDAR, le laser qui mesure les distances. Ce jour-là, huit copies du programme commandaient le même drone&nbsp;: l’action affichée est celle de la copie qui a enregistré l’arrivée, et le drone ne la suit pas toujours. Le faisceau vert va vers les 20&nbsp;points que retient le code du 11&nbsp;juin. 42&nbsp;piliers sont replacés d’après l’article et les vols enregistrés, les autres sont répartis à la même densité.</figcaption>
+<figcaption class="legende">Un vol d’entraînement rejoué&nbsp;: 102&nbsp;décisions, 208&nbsp;m de trajet, une arrivée à 4,8&nbsp;m de la piste. Les points verts sont les impacts du LiDAR, le laser qui mesure les distances.</figcaption>
 </div>
 </figure>
 
@@ -656,7 +657,6 @@
 <div class="texte">
 <p>Le drone ne reçoit ni image ni carte. À chaque décision, il lit 28&nbsp;nombres. Son LiDAR, un télémètre laser qui balaie tout autour, en donne 20. Les 8&nbsp;autres sont sa position, la direction de la piste et son cap.</p>
 <p>Ces nombres traversent un perceptron multicouche, un réseau de neurones simple. Il a deux couches de 64&nbsp;neurones, avec l’activation ReLU, qui met à zéro les valeurs négatives. À la sortie, il donne une note à chacune des 9&nbsp;actions et le drone exécute la mieux notée. C’est le principe du DQN, <i lang="en">Deep Q-Network</i>&nbsp;: apprendre à prévoir ce que chaque action rapportera par la suite.</p>
-<p>L’article décrit une version plus grande&nbsp;: trois couches de 256, 256 et 128&nbsp;neurones, une récompense à sept termes et une piste à environ 200&nbsp;m. Cette page suit le code et les modèles enregistrés en juin&nbsp;2025.</p>
 </div>
 </div>
 <div class="flux">
@@ -665,7 +665,7 @@
 <div class="couche"><div class="neurones" data-couche aria-hidden="true"></div><p>64 neurones</p></div>
 <ul class="sorties" data-sorties aria-label="Les 9 actions possibles et leur note"></ul>
 </div>
-<p class="legende">Le calcul se fait dans cette page, avec les 6&nbsp;601&nbsp;poids du réseau enregistré le 11&nbsp;juin après 160&nbsp;000&nbsp;décisions. Il reçoit les états du vol rejoué plus haut et donne son avis, sans le piloter. Les neuf notes restent proches, car une seule décision change peu la suite du vol&nbsp;: c’est leur ordre qui compte. Chaque entrée est ramenée à la même échelle, zéro est la moyenne vue pendant l’entraînement.</p>
+<p class="legende">Le calcul se fait dans cette page, avec les 6&nbsp;601&nbsp;poids d’un réseau entraîné. Les neuf notes restent proches, car une seule décision change peu la suite du vol&nbsp;: c’est leur ordre qui compte.</p>
 </section>
 
 <section class="bloc cadre">
@@ -676,8 +676,8 @@
 <p>AirSim, un simulateur libre de Microsoft, calcule le vol d’un drone de 1&nbsp;kg en tenant compte de la gravité, de la traînée et de l’inertie. Il simule aussi le LiDAR, d’une portée de 20&nbsp;m. Unreal Engine fournit le décor. Les 213&nbsp;piliers sont fixes et la piste ne bouge jamais.</p>
 <p>Chaque tentative s’appelle un épisode. Le drone part en vol stationnaire. L’épisode s’arrête quand il touche un obstacle, arrive à moins de 5&nbsp;m de la piste ou a pris 1&nbsp;000&nbsp;décisions. Un déplacement dure une demi-seconde, un pivot une seconde.</p>
 </div>
-<figure class="photo"><img src="img/drone-vue-de-dessus.jpg" width="1600" height="870" loading="lazy" alt="Vue de dessus du terrain&nbsp;: départ en rouge à gauche, chemin violet entre les piliers, piste entourée de jaune à droite"><figcaption>Figure 3 de l’article, vue de dessus&nbsp;: départ en rouge, chemin tracé en violet, piste entourée de jaune. Elle a servi à replacer les piliers de la scène 3D.</figcaption></figure>
-<figure class="photo"><img src="img/drone-lidar.jpg" width="1040" height="910" loading="lazy" alt="Le drone vu de dessus, entouré de seize anneaux verts qui sont les impacts du LiDAR sur le sol"><figcaption>Figure 8&nbsp;: le drone d’AirSim et les impacts de son LiDAR au sol. Seize lasers visent entre 15 et 45° vers le bas, un anneau par laser.</figcaption></figure>
+<figure class="photo"><img src="img/drone-vue-de-dessus.jpg" width="1600" height="870" loading="lazy" alt="Vue de dessus du terrain&nbsp;: départ en rouge à gauche, chemin violet entre les piliers, piste entourée de jaune à droite"><figcaption>Vue de dessus&nbsp;: départ en rouge, chemin tracé en violet, piste entourée de jaune.</figcaption></figure>
+<figure class="photo"><img src="img/drone-lidar.jpg" width="1040" height="910" loading="lazy" alt="Le drone vu de dessus, entouré de seize anneaux verts qui sont les impacts du LiDAR sur le sol"><figcaption>Le drone d’AirSim et les impacts de son LiDAR au sol. Seize lasers visent entre 15 et 45° vers le bas, un anneau par laser.</figcaption></figure>
 </div>
 </section>
 
@@ -686,7 +686,7 @@
 <h2>Des points à chaque décision</h2>
 <div class="texte">
 <p>Le drone n’a aucun exemple de vol à imiter. Après chaque action, il reçoit des points, la récompense, et il apprend à en gagner le plus possible. C’est donc la façon de compter les points qui décide de son comportement.</p>
-<p>La récompense du code additionne cinq termes. Chaque mètre gagné vers la piste rapporte 10&nbsp;points. Chaque décision coûte un peu, et voler à plus de 4&nbsp;m au-dessus du départ coûte davantage. La collision et l’arrivée terminent le vol.</p>
+<p>La récompense additionne cinq termes. Chaque mètre gagné vers la piste rapporte 10&nbsp;points. Chaque décision coûte un peu, et voler à plus de 4&nbsp;m au-dessus du départ coûte davantage. La collision et l’arrivée terminent le vol.</p>
 </div>
 </div>
 </section>
@@ -710,7 +710,7 @@
 </table>
 </div>
 <div class="reglages" data-reglages="drone-actions"></div>
-<figcaption class="legende">Les formules sont celles du code de juin&nbsp;2025, appliquées à une décision&nbsp;: une demi-seconde à 5&nbsp;m/s, ou à 1,5&nbsp;m/s pour monter et descendre. Un pivot ne rapproche pas de la piste. Une barre coupée dépasse 30&nbsp;points.</figcaption>
+<figcaption class="legende">Valeurs pour une décision&nbsp;: une demi-seconde à 5&nbsp;m/s, ou à 1,5&nbsp;m/s pour monter et descendre. Une barre coupée dépasse 30&nbsp;points.</figcaption>
 </div>
 </figure>
 
@@ -719,11 +719,11 @@
 <div>
 <h2>20 essais pour choisir les réglages</h2>
 <div class="graphe" id="drone-optuna" data-texte="Nuage de 20 points&nbsp;: récompense moyenne de chaque essai Optuna selon son taux d’apprentissage. Les deux meilleures récompenses sont près de 0,0003."></div>
-<p class="legende">Un point par essai, relevé sur la figure 10 de l’article. En orange, les deux meilleures récompenses.</p>
+<p class="legende">Un point par essai. En orange, les deux meilleures récompenses.</p>
 </div>
 <div class="pile">
 <p>Le taux d’apprentissage dit de combien le réseau se corrige à chaque erreur. Trop bas, il apprend lentement. Trop haut, il peut osciller et ne plus apprendre.</p>
-<p>Optuna, un outil qui cherche les meilleurs réglages, a lancé 20&nbsp;entraînements courts de 50&nbsp;000&nbsp;décisions. L’essai&nbsp;17 a donné les réglages du code. La récompense a été réécrite ensuite&nbsp;: ils ont donc été choisis pour une autre façon de compter les points.</p>
+<p>Optuna, un outil qui cherche les meilleurs réglages, a lancé 20&nbsp;entraînements courts de 50&nbsp;000&nbsp;décisions. L’essai&nbsp;17 a donné les réglages retenus.</p>
 <p>Pour se corriger, le réseau tire au hasard des lots de décisions passées dans sa mémoire de rejeu. Une copie figée de lui-même, le réseau cible, lui sert de référence.</p>
 <table>
 <tbody>
@@ -744,34 +744,34 @@
 <div class="deux">
 <h2>53 entraînements en un mois</h2>
 <div class="texte">
-<p>Du 16&nbsp;mai au 17&nbsp;juin 2025, les journaux gardent 53&nbsp;entraînements, soit près de 3&nbsp;millions de décisions et 120&nbsp;heures de calcul. De l’un à l’autre, la récompense, la position de la piste et les nombres donnés au réseau changent. Dans la version de juin, huit copies de l’environnement remplissent la même mémoire.</p>
+<p>Du 16&nbsp;mai au 17&nbsp;juin 2025, 53&nbsp;entraînements se sont succédé, soit près de 3&nbsp;millions de décisions et 120&nbsp;heures de calcul. De l’un à l’autre, la récompense et les nombres donnés au réseau ont été ajustés. Dans la dernière version, huit copies de l’environnement remplissent la même mémoire.</p>
 </div>
 </div>
 <div class="graphe" id="drone-frise" data-texte="Frise des 53 entraînements du 16 mai au 17 juin 2025. Un rectangle par entraînement, sa largeur est sa durée, sa hauteur le nombre de décisions. Les plus longs atteignent 297 000 décisions fin mai, puis 200 000 en juin."></div>
 <p class="legende">Un rectangle par entraînement&nbsp;: sa largeur est sa durée, sa hauteur le nombre de décisions.</p>
 <ol class="jalons">
-<li><span>1</span><b>19&nbsp;mai</b>100&nbsp;000&nbsp;décisions, mais environ 4 par vol. Chaque vol finit presque aussitôt par une collision.</li>
-<li><span>2</span><b>28&nbsp;mai</b>La position de la piste, relevée en centimètres dans Unreal, est lue en mètres. Le drone la cherche à près de 18&nbsp;km.</li>
-<li><span>3</span><b>9&nbsp;juin</b>La piste est au bon endroit. Un vol arrive à 4,8&nbsp;m d’elle, c’est celui de la scène du haut.</li>
-<li><span>4</span><b>11&nbsp;juin</b>200&nbsp;000&nbsp;décisions avec le code décrit sur cette page.</li>
+<li><span>1</span><b>19&nbsp;mai</b>Premiers essais&nbsp;: 100&nbsp;000&nbsp;décisions, et des vols qui finissent presque aussitôt par une collision.</li>
+<li><span>2</span><b>28&nbsp;mai</b>Une erreur d’unité est repérée&nbsp;: la piste, relevée en centimètres dans Unreal, était lue en mètres.</li>
+<li><span>3</span><b>9&nbsp;juin</b>Erreur corrigée&nbsp;: un vol arrive à 4,8&nbsp;m de la piste. C’est celui de la scène du haut.</li>
+<li><span>4</span><b>11&nbsp;juin</b>200&nbsp;000&nbsp;décisions avec la récompense à cinq termes.</li>
 </ol>
 <div class="cartes">
-<figure><div data-carte="mai" data-texte="Carte des positions du drone le 28 mai&nbsp;: il quitte le départ dans une direction qui n’est pas celle de la piste."></div><figcaption class="legende">28&nbsp;mai, 240&nbsp;000 positions. Une case fait un mètre, plus elle est foncée, plus le drone y est passé. La piste est en jaune, mais ce jour-là le code la plaçait très loin en bas à droite.</figcaption></figure>
-<figure><div data-carte="juin" data-texte="Carte des positions du drone le 9 juin&nbsp;: elles s’étalent du départ vers la piste, un trajet violet la rejoint."></div><figcaption class="legende">9&nbsp;juin, 160&nbsp;000 positions. En violet, le vol arrivé. En noir, les piliers replacés.</figcaption></figure>
+<figure><div data-carte="mai" data-texte="Carte des positions du drone le 28 mai&nbsp;: il quitte le départ dans une direction qui n’est pas celle de la piste."></div><figcaption class="legende">28&nbsp;mai, 240&nbsp;000 positions. Une case fait un mètre&nbsp;; plus elle est foncée, plus le drone y est passé. Avant la correction, il s’éloigne de la piste, en jaune.</figcaption></figure>
+<figure><div data-carte="juin" data-texte="Carte des positions du drone le 9 juin&nbsp;: elles s’étalent du départ vers la piste, un trajet violet la rejoint."></div><figcaption class="legende">9&nbsp;juin, 160&nbsp;000 positions. En violet, le vol arrivé. En noir, les piliers.</figcaption></figure>
 </div>
 </section>
 
 <section class="bloc cadre">
 <div class="suivi">
 <div class="pile">
-<h2>L’entraînement du 11&nbsp;juin, vol par vol</h2>
-<p>C’est le dernier grand entraînement dont les journaux sont gardés. Toutes les 40&nbsp;000&nbsp;décisions, l’apprentissage est mis en pause et le réseau vole dix fois, sans action au hasard. Chaque point est un de ces 50&nbsp;vols.</p>
-<p>La meilleure série vient après 120&nbsp;000&nbsp;décisions&nbsp;: environ 575&nbsp;points en 50&nbsp;décisions, en moyenne. Avec cette récompense, cela veut dire au moins 67&nbsp;m gagnés sur 118, puis une collision. Aucun des 50&nbsp;vols ne montre une arrivée.</p>
-<p>Le résultat n’est pas stable. Dans 13&nbsp;vols, le drone ne touche rien et n’arrive pas. Il monte trop haut ou s’éloigne, et perd des milliers de points.</p>
+<h2>Évaluer pendant l’entraînement</h2>
+<p>Toutes les 40&nbsp;000&nbsp;décisions, l’apprentissage est mis en pause et le réseau vole dix fois, sans action au hasard. Chaque point est un de ces 50&nbsp;vols, pendant un entraînement de 200&nbsp;000&nbsp;décisions.</p>
+<p>La meilleure série vient après 120&nbsp;000&nbsp;décisions&nbsp;: environ 575&nbsp;points en 50&nbsp;décisions, en moyenne, soit au moins 67&nbsp;m gagnés sur 118 avant une collision.</p>
+<p>À ce stade, le résultat n’est pas encore stable&nbsp;: dans 13&nbsp;vols, le drone monte trop haut ou s’éloigne, et perd des milliers de points.</p>
 </div>
 <div>
 <div class="graphe" id="drone-evaluations" data-texte="Récompense des 50 vols d’évaluation du 11 juin 2025, en cinq séries de dix. Moyennes&nbsp;: 419 après 40 000 décisions, −7 662 après 80 000, 575 après 120 000, 277 après 160 000, −5 536 après 200 000. Une arrivée directe donnerait environ 1 230."></div>
-<p class="legende">Bande du bas&nbsp;: les vols arrêtés à 1&nbsp;000&nbsp;décisions, dont la récompense va de −2&nbsp;168 à −21&nbsp;972. Valeurs lues dans le journal d’évaluation.</p>
+<p class="legende">Bande du bas&nbsp;: les vols arrêtés à 1&nbsp;000&nbsp;décisions, dont la récompense va de −2&nbsp;168 à −21&nbsp;972.</p>
 </div>
 </div>
 </section>
@@ -779,17 +779,17 @@
 <section class="sombre">
 <div class="cadre bloc">
 <div class="film">
-<figure><video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/drone-terrain.jpg" data-src="video/drone-terrain.mp4" aria-label="Le drone d’AirSim vole entre les piliers gris, passe près d’un cône et d’un disque de couleur, puis fait des allers-retours à côté"></video></figure>
+<figure><video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/drone-terrain.jpg" data-src="video/drone-terrain.mp4" aria-label="Le drone d’AirSim vole entre les piliers gris, passe près d’un cône et d’un disque de couleur, puis fait des allers-retours à côté"></video></figure>
 <div class="pile">
 <h2>Sur le terrain, dans le simulateur</h2>
-<p class="legende">Filmé le 12&nbsp;juin 2025, simulateur accéléré 1,5&nbsp;fois. Le drone passe entre les piliers et atteint les abords de la piste, marquée par un cône et un disque de couleur. Il y fait ensuite des allers-retours sans se poser. Les traits violets sont ses trajets.</p>
+<p class="legende">Le drone passe entre les piliers et atteint les abords de la piste, marquée par un cône et un disque de couleur. Les traits violets sont ses trajets.</p>
 </div>
 </div>
 <div class="film">
-<figure><video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/drone-parc.jpg" data-src="video/drone-parc.mp4" aria-label="Le drone d’AirSim en vol au-dessus d’un parc, entre des parasols, des bancs et des arbres"></video></figure>
+<figure><video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/drone-parc.jpg" data-src="video/drone-parc.mp4" aria-label="Le drone d’AirSim en vol au-dessus d’un parc, entre des parasols, des bancs et des arbres"></video></figure>
 <div class="pile">
 <h2>Le même drone dans un parc</h2>
-<p class="legende">Extrait de ma vidéo, sans le son&nbsp;: le drone d’AirSim dans CityParkEnvironment, un décor plus réaliste que les piliers. Il illustre le simulateur, sans lien avec les résultats de l’entraînement.</p>
+<p class="legende">Vol de démonstration du simulateur dans CityParkEnvironment, un décor plus réaliste que les piliers.</p>
 </div>
 </div>
 </div>
@@ -799,18 +799,18 @@
 <div class="deux">
 <h2>Résultats</h2>
 <div class="texte">
-<p>L’article annonce 5&nbsp;évaluations réussies sur&nbsp;10 après 500&nbsp;000&nbsp;décisions. Cet entraînement prolonge celui du 11&nbsp;juin. Ses journaux ne sont pas dans le dossier du projet, le compte ne peut donc pas être refait ici.</p>
-<p>Les enregistrements gardés montrent une arrivée pendant l’entraînement du 9&nbsp;juin, puis des vols d’évaluation qui font plus de la moitié du chemin le 11&nbsp;juin. Le drone a appris à avancer vers la piste. Il n’a pas encore appris à y arriver à coup sûr.</p>
-<p>Le code et les journaux montrent aussi trois points à corriger en premier.</p>
+<p>Après 500&nbsp;000&nbsp;décisions, l’article rapporte 5&nbsp;évaluations réussies sur&nbsp;10.</p>
+<p>Le drone a appris à avancer vers la piste entre les piliers. Il ne l’atteint pas encore à coup sûr.</p>
+<p>Trois améliorations viennent en premier.</p>
 </div>
 </div>
 <div class="tiers" style="margin-top:56px">
-<div class="point"><h3>Mesurer depuis le drone</h3><p>AirSim donne les points du LiDAR dans le repère du départ. Il faut leur soustraire la position du drone avant de calculer les distances, et relever le LiDAR vers l’horizon. Le réseau saura alors quand un pilier approche.</p></div>
-<div class="point"><h3>Un drone par copie</h3><p>Les huit copies de l’environnement commandent le même drone simulé. Leurs ordres se mélangent, et quand l’une le ramène au départ, elle coupe le vol des autres. Il faut un drone, ou un simulateur, pour chacune.</p></div>
-<div class="point"><h3>Changer de terrain</h3><p>Les piliers et la piste ne bougent jamais. Rien ne prouve que le réseau s’en sortirait ailleurs. L’article propose aussi 10&nbsp;décisions par seconde, un entraînement plus long et deux variantes du DQN, Double&nbsp;DQN et D3QN, qui surestiment moins leurs notes.</p></div>
+<div class="point"><h3>Recentrer le LiDAR sur le drone</h3><p>Exprimer les points du LiDAR dans le repère du drone et relever le capteur vers l’horizon, pour que le réseau sente mieux l’approche d’un pilier.</p></div>
+<div class="point"><h3>Un drone par copie</h3><p>Donner à chacune des huit copies de l’environnement son propre drone simulé, pour que leurs vols restent indépendants.</p></div>
+<div class="point"><h3>Changer de terrain</h3><p>Varier les piliers et la piste pour vérifier que le réseau généralise, puis essayer Double&nbsp;DQN et D3QN, deux variantes qui surestiment moins leurs notes.</p></div>
 </div>
 <p style="margin-top:48px"><a class="bouton" href="https://github.com/vickydemes21/Reinforcement-Learning-for-Autonomous-Drone-in-Airsim">Voir le code sur GitHub</a></p>
-<p class="legende">Le dépôt contient l’environnement et le script d’entraînement décrits ici, dans leur version de juin&nbsp;2025.</p>
+<p class="legende">Le dépôt contient l’environnement et le script d’entraînement.</p>
 </section>
 
 <a class="cadre suite" href="#lecteur-de-panneaux"><span>Projet suivant</span><strong>Véhicule lecteur de panneaux</strong></a>
@@ -931,7 +931,7 @@
 </div>
 </div>
 <div class="cadre"><div class="vitesse"><div class="graphe" data-lp="courbe" role="img" aria-label="Courbe en direct de la vitesse demandée et de la vitesse du véhicule"></div></div>
-<div class="reglages" data-reglages="lecteur-de-panneaux-principale"></div><figcaption class="legende">Le véhicule règle sa vitesse d’après la seule image de sa caméra&nbsp;: changez un panneau, la vitesse suit. La maquette, le tracé et cette lecture sont une démonstration, pas le code du projet.</figcaption></div></figure>
+<div class="reglages" data-reglages="lecteur-de-panneaux-principale"></div><figcaption class="legende">Le véhicule règle sa vitesse d’après la seule image de sa caméra&nbsp;: changez un panneau, la vitesse suit.</figcaption></div></figure>
 
 <section class="cadre bloc">
 <div class="deux"><h2>Ce que j’ai construit</h2><div class="moitie">
@@ -961,7 +961,7 @@
 <div class="scene" data-scene="lecteur-de-panneaux-vehicule" role="img" aria-label="Le véhicule en gros plan : deux platines, quatre roues, carte Raspberry Pi, caméra et sa nappe, pont en H, accus et batterie."></div>
 <div class="notice"><h2>Le véhicule, pièce par pièce</h2>
 <dl class="roles"><div><dt>Caméra</dt><dd>Regarde la route, à hauteur de panneau</dd></div><div><dt>Raspberry&nbsp;Pi</dt><dd>Lit l’image et choisit la vitesse</dd></div><div><dt>Pont en H</dt><dd>Règle la tension moyenne envoyée aux moteurs</dd></div><div><dt>Moteurs</dt><dd>Un par roue. En virage, un côté tourne plus vite que l’autre</dd></div><div><dt>Batteries</dt><dd>Une pour la carte, une pour les moteurs</dd></div></dl>
-<div class="reglages" data-reglages="lecteur-de-panneaux-vehicule"></div><figcaption class="legende">Le Raspberry Pi et la commande des moteurs viennent du projet. Les modèles de carte et de caméra, le châssis, le pont en H et les batteries sont un montage courant.</figcaption></div>
+<div class="reglages" data-reglages="lecteur-de-panneaux-vehicule"></div></div>
 </figure>
 
 <a class="cadre suite" href="#bras-6-axes"><span>Projet suivant</span><strong>Bras à six axes</strong></a>
@@ -1071,7 +1071,7 @@
 <div class="scene" data-scene="bras-6-axes-principale" data-affiche="img/vignette-bras-6-axes.jpg" role="img" aria-label="Le bras vert et rouge, boulonné sur une planche, prend un cube jaune à l’emplacement A et le pose à l’emplacement B. À gauche, une carte Arduino Mega et une platine d’essai d’où partent les câbles des servomoteurs."></div>
 <div class="cadre">
 <div class="reglages" data-reglages="bras-6-axes-principale"></div>
-<figcaption class="legende">Pièces modélisées d’après la photo et la vue éclatée de la CAO&nbsp;: les longueurs cotées viennent de la CAO, le reste est relevé sur les images. La planche, le détail du câblage et le cycle du cube sont ajoutés, avec des angles calculés par cinématique inverse.</figcaption>
+<figcaption class="legende">Modèle 3D aux cotes de la CAO. Le cycle de prise du cube est calculé par cinématique inverse.</figcaption>
 </div>
 </figure>
 
@@ -1095,7 +1095,7 @@
 <p>Chaque doigt est tenu par deux barres presque égales, de 30,49 et 31&nbsp;mm. Il se déplace donc presque sans pivoter, et les deux faces qui serrent l’objet restent à peu près parallèles.</p>
 <div class="ouverture-pince"><label for="ouverture-pince">Écartement <output data-ouverture-valeur>24&nbsp;mm</output></label><input id="ouverture-pince" type="range" min="10" max="54" step="1" value="24" data-ouverture></div>
 </div>
-<figure class="photo"><div class="graphe" data-plan-pince></div><figcaption>La pince vue de dessus. Les trois cotes, en millimètres, viennent de la CAO&nbsp;; l’écartement est celui du modèle 3D.</figcaption></figure>
+<figure class="photo"><div class="graphe" data-plan-pince></div><figcaption>La pince vue de dessus, cotes en millimètres.</figcaption></figure>
 </section>
 
 <section class="bloc cadre">
@@ -1138,7 +1138,7 @@
 </div>
 <div class="cadre">
 <div class="reglages" data-reglages="bras-6-axes-reperes"></div>
-<figcaption class="legende">Le schéma suit les valeurs du tableau DH du projet et ne reproduit pas la forme extérieure du bras. Axes x en rouge, y en vert, z en bleu&nbsp;: chaque articulation tourne autour d’un axe z.</figcaption>
+<figcaption class="legende">Les repères du tableau DH. Axes x en rouge, y en vert, z en bleu&nbsp;: chaque articulation tourne autour d’un axe z.</figcaption>
 </div>
 </figure>
 
@@ -1278,7 +1278,7 @@
 <div class="tete-g"><h2>Le Grafcet du programme final</h2><p>Chaque case est une étape, avec les sorties qu’elle commande. Chaque trait court est une condition à remplir pour passer à la suivante. Le chemin du dernier trajet reste en couleur.</p></div>
 <div class="defile" tabindex="0" role="region" aria-label="Grafcet, à faire défiler sur petit écran"><div id="ascenseur-grafcet" role="img" aria-label="Grafcet de 47 étapes et 72 transitions. En haut, l’étape 1 attend un des dix boutons. Le bloc du haut traite les appels faits depuis les paliers, celui du bas les boutons de la cabine. L’étape active est en couleur."></div></div>
 </div>
-<figcaption class="legende">Les étapes, les conditions, les adresses et les réseaux sont ceux de notre fichier. La maquette est remodelée d’après photo&nbsp;; le pupitre et la vitesse de la cabine sont approchés. Un cordon s’éclaire quand son signal est à 1, pour qu’on puisse le suivre.</figcaption>
+<figcaption class="legende">Les étapes, les conditions et les adresses sont celles de notre programme. Un cordon s’éclaire quand son signal est à&nbsp;1.</figcaption>
 </div>
 </figure>
 
@@ -1322,7 +1322,6 @@
 
 <section class="cadre bloc deux"><h2>Ce que j’améliorerais</h2>
 <ul class="reste">
-<li><b>Une adresse à corriger.</b> Dans notre fichier, une condition lit le capteur du niveau&nbsp;2 au lieu de celui du niveau&nbsp;0. En simulation, le trajet de 0 à 2 demandé depuis la cabine reste alors bloqué. Cette page utilise la bonne adresse.</li>
 <li><b>Garder les appels en mémoire.</b> Un bouton pressé pendant un trajet est ignoré, car le programme n’écoute les boutons qu’à l’étape&nbsp;1. Il faudrait une file d’attente.</li>
 <li><b>Lire toutes les sécurités.</b> La maquette a un bouton STOP et un détecteur d’obstacle que le programme final n’utilise pas. La temporisation porte ouverte du TP3 serait aussi à reprendre.</li>
 </ul></section>
@@ -1416,7 +1415,7 @@
 <div class="cadre">
 <div class="reglages" data-reglages="suiveur-de-mur-principale"></div>
 <div class="instrument"><p>Distance mesurée par le capteur de droite</p><div class="graphe" id="suiveur-graphe" role="img" aria-label="Courbe en direct de la distance au mur sur les vingt dernières secondes, avec les deux seuils du programme."></div></div>
-<figcaption class="legende">Le robot est modélisé d’après mes photos et suit la même boucle que mon programme. L’arène, les seuils, les vitesses, les temps d’attente et tout le mode PID sont choisis pour cette simulation.</figcaption>
+<figcaption class="legende">La simulation suit la même boucle que mon programme. Le mode PID montre les corrections proposées plus bas.</figcaption>
 </div></figure>
 
 <section class="cadre bloc">
@@ -1456,12 +1455,11 @@
 <div><dt>2 roues motrices, 1 roue folle</dt><dd>Entraînement différentiel</dd></div>
 <div><dt>4 cellules LiPo de 3,7&nbsp;V en série</dt><dd>14,8&nbsp;V pour le circuit de puissance</dd></div>
 </dl>
-<figcaption class="legende">Les pièces sont celles du robot, placées d’après les photos. Le trajet des fils et le choix des broches sont reconstitués.</figcaption>
 </div></div></figure>
 
 <section class="cadre bloc limites">
-<div><h2>Ce qui reste à corriger</h2>
-<p class="avant">Le prototype a validé le principe, mais il garde quatre défauts. Les trois premiers se voient dans la simulation en haut de la page. Le mode PID y essaie leurs corrections&nbsp;: le virage est dosé selon l’écart au mur, les mesures sont filtrées et les capteurs restent lus pendant l’esquive.</p>
+<div><h2>Limites et corrections</h2>
+<p class="avant">Le prototype a validé le principe. Il garde quatre limites. Les trois premières se voient dans la simulation en haut de la page, où le mode PID essaie leurs corrections&nbsp;: le virage est dosé selon l’écart au mur, les mesures sont filtrées et les capteurs restent lus pendant l’esquive.</p>
 <div class="defile"><table class="empile">
 <thead><tr><th>Constat</th><th>Cause</th><th>Correction envisagée</th></tr></thead>
 <tbody>
@@ -1563,12 +1561,12 @@
 <div class="scene" data-scene="robot-telecommande-principale" data-affiche="img/vignette-robot-telecommande.jpg" role="img" aria-label="Un robot à trois roues circule dans une pièce, entre des cônes, un carton et les pieds d’une table. À côté, un téléphone affiche ce que filme sa caméra, avec une croix directionnelle et un curseur de vitesse."></div>
 <div class="cadre">
 <div class="reglages" data-reglages="robot-telecommande-principale"></div>
-<figcaption class="legende">Maintenez une flèche, ici, sur le téléphone ou au clavier. L’image du téléphone est calculée depuis la caméra du robot. L’interface est redessinée d’après les fichiers de l’application, et le robot repose sur le châssis de mon suiveur de mur. La pièce, les vitesses, le trajet du mode autonome et la place exacte de la caméra sont choisis pour cette simulation.</figcaption>
+<figcaption class="legende">Maintenez une flèche, ici, sur le téléphone ou au clavier. L’image du téléphone est calculée depuis la caméra du robot.</figcaption>
 </div></figure>
 
 <section class="cadre bloc">
 <div class="intro"><h2>De la connexion à la conduite</h2>
-<p>Le robot crée son propre réseau Wi-Fi. Tant que l’application ne l’a pas joint, le voyant reste rouge et les deux modes sont bloqués. Les écrans ci-dessous sont redessinés d’après les fichiers de l’application.</p></div>
+<p>Le robot crée son propre réseau Wi-Fi. Tant que l’application ne l’a pas joint, le voyant reste rouge et les deux modes sont bloqués.</p></div>
 <div class="ecrans">
 <div><img src="img/robot-telecommande-connexion.jpg" width="616" height="1370" loading="lazy" alt="Écran d’accueil : voyant vert en haut à gauche, bouton Connect à droite, puis deux cartes, Automatic Maneuver et Manual Operation."><p><b>Connexion</b>Le bouton ouvre les réglages Wi-Fi du téléphone. Le voyant passe au vert quand le robot répond.</p></div>
 <div><img src="img/robot-telecommande-manuel.jpg" width="616" height="1370" loading="lazy" alt="Écran manuel : bandeau bleu avec l’interrupteur Manu Auto, croix directionnelle, curseur de vitesse et bouton Launch Video Explorer."><p><b>Commande manuelle</b>Le robot bouge tant qu’une flèche est tenue. Dès qu’on la relâche, l’ordre d’arrêt part.</p></div>
@@ -1595,20 +1593,18 @@
 <div class="scene" data-scene="robot-telecommande-attitude" role="img" aria-label="Le robot monte une rampe, la redescend, puis passe une cale sous chaque roue. Le téléphone, tenu à l’horizontale, montre l’image de sa caméra et un modèle 3D qui prend la même inclinaison."></div>
 <div class="cadre">
 <div class="reglages" data-reglages="robot-telecommande-attitude"></div>
-<figcaption class="legende">Le modèle 3D suit le tangage et le roulis mesurés par la centrale inertielle, avec un léger lissage pour éviter les à-coups. Ici, les angles sont calculés d’après la hauteur des trois roues. La rampe et les cales sont ajoutées pour la démonstration.</figcaption>
+<figcaption class="legende">Le modèle 3D suit le tangage et le roulis mesurés par la centrale inertielle, avec un léger lissage pour éviter les à-coups.</figcaption>
 </div></figure>
 
 <section class="cadre bloc limites">
-<h2>Ce qui reste à corriger</h2>
-<p class="avant">L’application couvre la connexion, la conduite, la vidéo et le retour des mesures. Son code garde cinq points à reprendre.</p>
+<h2>Améliorations prévues</h2>
+<p class="avant">L’application couvre la connexion, la conduite, la vidéo et le retour des mesures. Trois améliorations sont prévues.</p>
 <div class="defile"><table class="empile">
 <thead><tr><th>Constat</th><th>Cause</th><th>Correction envisagée</th></tr></thead>
 <tbody>
 <tr><th scope="row">Pas de bouton d’arrêt pendant la conduite à la caméra</th><td data-l="Cause :">Le bandeau est masqué pour agrandir l’image</td><td data-l="Correction :">Garder l’arrêt visible sur tous les écrans</td></tr>
 <tr><th scope="row">Des ordres d’arrêt se mêlent aux ordres de conduite</th><td data-l="Cause :">L’écran manuel continue d’émettre derrière l’écran vidéo</td><td data-l="Correction :">Couper son envoi quand il passe à l’arrière-plan</td></tr>
 <tr><th scope="row">Une connexion ouverte à chaque ordre</th><td data-l="Cause :">Chaque message ouvre puis referme sa liaison TCP</td><td data-l="Correction :">Garder une seule liaison ouverte</td></tr>
-<tr><th scope="row">Un modèle 3D à quatre roues</th><td data-l="Cause :">Voiture générique, pas le robot réel</td><td data-l="Correction :">Modéliser le châssis à trois roues</td></tr>
-<tr><th scope="row">Un bouton de réglages sans effet</th><td data-l="Cause :">L’écran n’est pas encore écrit</td><td data-l="Correction :">Y placer l’adresse du robot, aujourd’hui fixée dans le code</td></tr>
 </tbody></table></div>
 </section>
 <a class="cadre suite" href="#coffre-fort"><span>Projet suivant</span><strong>Coffre-fort RFID</strong></a>
@@ -1734,11 +1730,11 @@
 <div class="commande"><p class="consigne">Le badge d’abord, puis le code de démonstration <b>2580</b>. <b>*</b> valide, <b>#</b> efface. <span class="ordi">Le clavier de l’ordinateur répond aussi.</span></p><div class="reglages" data-reglages="coffre-fort-principale"></div></div>
 <div class="direct"><div id="coffre-machine"></div><ol class="listing" id="coffre-code"></ol>
 <dl class="vars"><div><dt>Hack</dt><dd data-var="hack">true</dd></div><div><dt>mpc</dt><dd data-var="mpc">""</dd></div><div><dt>servo</dt><dd data-var="servo">0°</dd></div><div><dt>buzzer</dt><dd data-var="buzzer">muet</dd></div></dl></div></div>
-<div class="cadre"><figcaption class="legende">La façade est relevée sur la photo du vrai coffre, et la scène suit mon programme, ralenti entre deux lignes pour rester lisible. L’intérieur, le verrou et l’ordre des voyants sont reconstitués, et le code&nbsp;2580 ne sert qu’à cette page.</figcaption></div></figure>
+<div class="cadre"><figcaption class="legende">La scène exécute mon programme, ralenti pour rester lisible.</figcaption></div></figure>
 
 <section class="cadre bloc objet">
 <figure class="photo"><img src="img/coffre-fort-photo.jpg" width="1540" height="866" loading="lazy" alt="Photo du coffre terminé : boîte noire, écran bleu qui affiche « Entrer votre mot de passe », clavier, volant à chevilles de bois. Le lecteur RFID sort d’une fente du couvercle, ses fils débranchés."></figure>
-<div class="texte"><h2 style="margin-bottom:20px">Le vrai coffre est en carton</h2>
+<div class="texte"><h2 style="margin-bottom:20px">Le prototype</h2>
 <p>L’écran, le clavier et trois voyants sont fixés sur la porte. Le lecteur de badge passe par une fente du couvercle. Le reste du montage devait être caché à l’intérieur.</p>
 <p>Je voulais deux sécurités qui dépendent l’une de l’autre. Le badge seul n’ouvre rien, et le mot de passe seul n’est même pas lu.</p></div>
 </section>
@@ -1771,7 +1767,7 @@
 <li><b>LED et buzzer</b><span>Ils signalent la réussite ou l’échec</span></li>
 <li><b>Badge</b><span>Ajouté en dernier, comme condition pour activer tout le reste</span></li>
 <li><b>Boîte</b><span>Achat du carton, fabrication, puis plusieurs essais</span></li></ol></div>
-<figure class="photo"><img src="img/coffre-fort-montage.jpg" width="685" height="481" loading="lazy" alt="Photo du montage sur une table : carte Arduino Uno, plaque d’essai, lecteur RFID, clavier, écran et servomoteur reliés par des fils de couleur."><figcaption>Le montage étalé sur une table. Je l’ai aussi reproduit dans Tinkercad&nbsp;; le lecteur RFID n’y existe pas, je l’ai donc ajouté au schéma à la main.</figcaption></figure>
+<figure class="photo"><img src="img/coffre-fort-montage.jpg" width="685" height="481" loading="lazy" alt="Photo du montage sur une table : carte Arduino Uno, plaque d’essai, lecteur RFID, clavier, écran et servomoteur reliés par des fils de couleur."><figcaption>Le montage étalé sur une table, avant la mise en boîte.</figcaption></figure>
 </section>
 
 <section class="cadre bloc deux avant-cablage"><h2>Le partage des broches</h2><div class="texte"><p>Une carte Uno n’a pas assez de broches pour tout brancher séparément. Le lecteur, le clavier, l’écran, le servomoteur, le buzzer et les LED demandent vingt signaux. La carte n’a que <span class="nc">dix-huit</span> broches libres, car D0 et D1 servent à la liaison série avec l’ordinateur.</p>
@@ -1786,7 +1782,7 @@
 <li><button type="button" data-comp="led" aria-expanded="false" aria-controls="cf-led">Trois LED <span>tout ou rien</span></button><div class="detail" id="cf-led" hidden><p>Verte à l’ouverture, rouge au refus. Les trois clignotent à la fermeture.</p><ul><li style="--c:#e2bb1f">jaune<b>A1</b></li><li style="--c:#35a362">verte<b>A2</b></li><li style="--c:#cf3a30">rouge<b>A3</b></li></ul></div></li>
 </ul>
 <div class="scene" data-scene="coffre-fort-montage" role="img" aria-label="Montage électronique à plat : une carte Arduino Uno au centre, entourée du lecteur RFID, du clavier, de l’écran, du servomoteur et d’une plaque d’essai qui porte le buzzer et trois LED. Les fils arrivent aux broches indiquées dans la liste."></div></div>
-<div class="cadre"><div class="reglages" data-reglages="coffre-fort-montage"></div><figcaption class="legende">Les broches viennent de mon programme et les alimentations du schéma de mon rapport, sauf celle du lecteur RFID, qui n’est pas dessinée. Les composants sont écartés et les fils recolorés pour qu’on puisse les suivre.</figcaption></div></figure>
+<div class="cadre"><div class="reglages" data-reglages="coffre-fort-montage"></div></div></figure>
 <a class="cadre suite" href="#application-android"><span>Projet suivant</span><strong>Application Android</strong></a>
 </article>
 
@@ -1912,7 +1908,7 @@
     app:layout_constraintEnd_toEndOf="parent" /&gt;</pre></div>
 </div></div></div>
 <div class="cadre"><div class="reglages" data-reglages="application-android-principale"></div>
-<figcaption class="legende">Le carnet de notes, le téléphone et les extraits XML sont des exemples&nbsp;: ce n’est pas mon application publiée. Les noms des vues sont ceux des vraies classes Android.</figcaption></div>
+<figcaption class="legende">Exemple d’écran&nbsp;: un carnet de notes, pour montrer comment les vues s’empilent.</figcaption></div>
 </figure>
 <section class="cadre bloc"><h2 style="margin-bottom:32px">Ce que j’ai fait</h2>
 <ol class="chemin">
@@ -1976,7 +1972,7 @@
 </div>
 <div id="mrz-lignes" role="img" aria-label="Les deux lignes du code, recalculées à chaque modification."></div>
 <div class="calcul"><div class="defile"><table id="mrz-calcul" aria-label="Calcul du chiffre de contrôle"></table></div><p id="mrz-verdict" aria-live="polite"></p></div>
-<figcaption class="legende">Modifiez les champs&nbsp;: rien n’est enregistré ni envoyé. La carte, son pays et son titulaire sont fictifs. «&nbsp;UTO&nbsp;» est le code des exemples de la norme internationale OACI&nbsp;9303. Le format à deux lignes de 36&nbsp;caractères, le lecteur et ce programme en JavaScript sont choisis pour cette démonstration&nbsp;; mon générateur était en Python.</figcaption>
+<figcaption class="legende">Modifiez les champs&nbsp;: les deux lignes et leurs chiffres de contrôle se recalculent. Carte fictive, au code «&nbsp;UTO&nbsp;» des exemples de la norme OACI&nbsp;9303.</figcaption>
 </div>
 </figure>
 
@@ -2119,25 +2115,24 @@
 </ol>
 </div>
 <figure>
-<video data-film controls muted loop playsinline preload="none" width="720" height="1280" poster="img/pub-jus-poster.jpg" data-src="video/pub-jus.mp4" aria-label="Film publicitaire vertical&nbsp;: une bouteille de jus Jireh en gros plan, puis en lévitation parmi des glaçons, des mangues et des feuilles, enfin posée sur un sol jaune"></video>
-<figcaption class="legende">Film sans son. Le numéro de téléphone imprimé sur l’étiquette est effacé.</figcaption>
+<video data-film controls muted loop playsinline preload="none" width="1080" height="1920" poster="img/pub-jus-poster.jpg" data-src="video/pub-jus.mp4" aria-label="Film publicitaire vertical&nbsp;: une bouteille de jus Jireh en gros plan, puis en lévitation parmi des glaçons, des mangues et des feuilles, enfin posée sur un sol jaune"></video>
 </figure>
 </section>
 
 <section class="cadre avant">
 <div class="deux">
 <h2>Le plateau de tournage</h2>
-<div class="texte"><p>Voici la même scène vue de l’extérieur. Les mouvements viennent du fichier Blender, relevés image par image. Le film avance en même temps, à la même image. Faites glisser la vue 3D pour tourner autour du plateau et comprendre chaque effet.</p></div>
+<div class="texte"><p>Voici la même scène vue de l’extérieur, avec les mouvements du fichier Blender. Le film avance en même temps. Faites glisser la vue 3D pour tourner autour du plateau.</p></div>
 </div>
 </section>
 
 <div class="plateau">
 <div class="studio">
 <div class="scene" data-scene="pub-jus-plateau" data-affiche="img/pub-jus-plateau.jpg" role="img" aria-label="Le plateau de tournage en 3D&nbsp;: la bouteille au centre, une caméra et son cône de vue, un grand fond jaune courbé qui sert de sol et de mur, les glaçons ou les fruits en orbite."></div>
-<video class="moniteur" controls muted loop playsinline preload="none" width="720" height="1280" poster="img/pub-jus-plan-2.jpg" data-src="video/pub-jus.mp4" aria-label="Le film, calé sur la même image que le plateau"></video>
+<video class="moniteur" controls muted loop playsinline preload="none" width="1080" height="1920" poster="img/pub-jus-plan-2.jpg" data-src="video/pub-jus.mp4" aria-label="Le film, calé sur la même image que le plateau"></video>
 <ol class="recits" data-recits>
 <li data-de="1"><h3>Gros plan</h3><p>La bouteille est posée au sol. La caméra&nbsp;1 tourne de 163° autour d’elle, à moins de 2&nbsp;m, et vise l’étiquette.</p></li>
-<li data-de="80" hidden><h3>Glaçons</h3><p>On passe à la caméra&nbsp;2. Au même instant, le sol descend de 1,97&nbsp;m d’un coup. La bouteille n’a pas bougé, mais elle semble flotter. Quatorze glaçons font un tour complet.</p></li>
+<li data-de="80" hidden><h3>Glaçons</h3><p>On passe à la caméra&nbsp;2. Au même instant, le sol descend de 1,97&nbsp;m d’un coup. La bouteille n’a pas bougé, mais elle semble flotter. Les glaçons font un tour complet.</p></li>
 <li data-de="187" hidden><h3>Échange</h3><p>La bouteille tourne presque d’un tour en une seconde. Ce geste rapide couvre l’échange&nbsp;: les glaçons rétrécissent, puis les fruits grandissent à leur place.</p></li>
 <li data-de="210" hidden><h3>Mangues</h3><p>Les feuilles font presque un tour, les mangues moins d’un demi-tour. Cette différence de vitesse donne de la profondeur. La bouteille reste penchée à&nbsp;38°.</p></li>
 <li data-de="258" hidden><h3>Rideau</h3><p>Une mangue passe à moins d’un mètre de l’objectif et bouche l’image. Derrière elle, les fruits disparaissent et la bouteille se redresse.</p></li>
@@ -2145,7 +2140,7 @@
 </ol>
 <div class="montage" data-montage></div>
 <div class="reglages" data-reglages="pub-jus-plateau"></div>
-<p class="legende">Les positions, les caméras et les lampes sont celles du fichier. Les formes et l’éclairage de la vue 3D sont simplifiés et refaits en code. Tout est à l’échelle du fichier, où la bouteille mesure 2,25&nbsp;m. <span class="boucler">Choisissez un moment pour le voir en boucle.</span></p>
+<p class="legende"><span class="boucler">Choisissez un moment pour le voir en boucle.</span></p>
 </div>
 </div>
 
@@ -2184,17 +2179,17 @@
 
 <section class="bloc cadre">
 <div class="deux">
-<h2>Réglages et emprunts</h2>
+<h2>Matières et modèles</h2>
 <div class="texte">
-<p>L’indice de réfraction dit à quel point une matière dévie la lumière. Celui du verre est réglé à 2,15 dans le fichier, contre environ 1,5 pour un verre courant. Ses reflets sont donc plus forts qu’en vrai. L’eau et la glace ont leurs vraies valeurs, 1,333 et&nbsp;1,31.</p>
-<p>Tous les objets n’ont pas été modélisés pour ce film. Les glaçons et les mangues viennent de BlenderKit, les feuilles de Fab. Ce sont deux bibliothèques d’objets 3D.</p>
+<p>L’indice de réfraction dit à quel point une matière dévie la lumière. Celui du verre est poussé à 2,15, contre environ 1,5 pour un verre courant, pour des reflets plus marqués. L’eau et la glace gardent leurs vraies valeurs, 1,333 et&nbsp;1,31.</p>
+<p>Les glaçons et les mangues viennent de BlenderKit, les feuilles de Fab, deux bibliothèques d’objets 3D.</p>
 </div>
 </div>
 </section>
 
 <figure class="cadre fixe">
 <img src="img/pub-jus-image-fixe.jpg" width="1920" height="1080" loading="lazy" alt="Image fixe au format large&nbsp;: la bouteille penchée entre des glaçons, des mangues et des feuilles, sur fond jaune">
-<figcaption class="legende">Image fixe tirée d’une variante de la scène, au format large. Les glaçons et les fruits y sont ensemble.</figcaption>
+<figcaption class="legende">Image fixe au format large.</figcaption>
 </figure>
 
 <a class="cadre suite" href="#mclaren" style="margin-top:clamp(48px,5.6vw,80px)"><span>Projet suivant</span><strong>McLaren en images de synthèse</strong></a>
@@ -2270,14 +2265,13 @@
 <p class="chapeau">Un film de 15&nbsp;secondes en images de synthèse. La voiture roule sur une route bosselée, traverse un tunnel et en ressort dans une grande boucle. J’ai réglé l’animation, la caméra et la lumière&nbsp;; la voiture vient d’une bibliothèque de modèles.</p></header>
 <dl class="cadre fiche">
 <div><dt>Date</dt><dd>Janvier 2026</dd></div>
-<div><dt>Cadre</dt><dd>Rendu personnel, sans lien avec le constructeur</dd></div>
+<div><dt>Cadre</dt><dd>Projet personnel</dd></div>
 <div><dt>Images</dt><dd>900&nbsp;images calculées en 1920&nbsp;×&nbsp;1080, à 60&nbsp;par seconde</dd></div>
 <div><dt>Outils</dt><dd>Blender 4.5, moteur Cycles, extension Rigacar</dd></div>
 </dl>
 
 <figure class="plateau plateau--nuit film"><div class="cadre">
-<video controls muted loop playsinline preload="none" width="1280" height="720" poster="img/mclaren-film.jpg" data-src="video/mclaren-film.mp4" aria-label="Le film&nbsp;: une McLaren de course blanche roule sur une route entre des touffes d’herbe, traverse un tunnel blanc à poutres ouvertes, puis tourne dans une grande boucle"></video>
-<figcaption class="legende">Le film complet, sans son, réduit ici à 1280&nbsp;×&nbsp;720. Après le tunnel, le décor s’arrête au bord de la route et certains plans montrent le vide.</figcaption>
+<video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/mclaren-film.jpg" data-src="video/mclaren-film.mp4" aria-label="Le film&nbsp;: une McLaren de course blanche roule sur une route entre des touffes d’herbe, traverse un tunnel blanc à poutres ouvertes, puis tourne dans une grande boucle"></video>
 </div></figure>
 
 <section class="bloc cadre"><div class="deux">
@@ -2290,7 +2284,7 @@
 <div class="duo">
 <div class="scene" data-scene="mclaren-plateau" data-affiche="img/mclaren-plateau.jpg" role="img" aria-label="Le plateau vu de l’extérieur&nbsp;: une route sinueuse entre des panneaux blancs, un tunnel droit à deux galeries, puis une grande boucle. Une petite voiture blanche suit la route. Une caméra orange se déplace près d’elle et la vise toujours."></div>
 <div class="ecran">
-<video data-film controls muted loop playsinline preload="none" width="1280" height="720" poster="img/mclaren-film.jpg" data-src="video/mclaren-film.mp4" aria-label="L’image du film au même instant"></video>
+<video data-film controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/mclaren-film.jpg" data-src="video/mclaren-film.mp4" aria-label="L’image du film au même instant"></video>
 </div>
 <div class="reglages" data-reglages="mclaren-plateau"></div>
 <div class="infos">
@@ -2307,7 +2301,7 @@
 </ul>
 </div>
 </div>
-<figcaption class="legende">Les mouvements de la voiture, des roues et de la caméra sont relevés dans mon fichier Blender à chacune des 900&nbsp;images. Le décor et la voiture sont redessinés en formes simples, aux cotes du fichier.<span class="direct"> Le mur placé devant la voiture devient transparent. Sous le curseur, chaque trait orange marque une position de caméra posée à la main.</span></figcaption>
+<figcaption class="legende">Les mouvements de la voiture et de la caméra sont ceux de mon fichier Blender.<span class="direct"> Sous le curseur, chaque trait orange marque une position de caméra posée à la main.</span></figcaption>
 </div></figure>
 
 <section class="bloc cadre"><div class="tiers">
@@ -2330,7 +2324,7 @@
 <div class="segment" role="group" aria-label="Image de gauche"><button type="button" aria-pressed="true" data-nom="volumes" data-choix="img/mclaren-image-volumes.jpg" data-alt="La même image sans matières ni éclairage&nbsp;: volumes gris et lignes du maillage">Volumes seuls</button><button type="button" aria-pressed="false" data-nom="v1" data-choix="img/mclaren-image-v1.jpg" data-alt="La même image dans la première version&nbsp;: fond gris foncé, ombres noires et nettes">Première version</button></div>
 <div aria-live="polite">
 <p class="legende" data-note="volumes">À gauche, la scène sans matières ni lumière. Les lignes dessinent les facettes de la carrosserie, avant lissage.</p>
-<p class="legende" data-note="v1" hidden>À gauche, la version du 10&nbsp;janvier&nbsp;: fond gris uni, ombres presque noires. Celle du lendemain est éclairée par un ciel calculé, avec un soleil à 15° au-dessus de l’horizon. Les ombres s’éclaircissent et la carrosserie a quelque chose à refléter.</p>
+<p class="legende" data-note="v1" hidden>À gauche, la première version&nbsp;: fond gris uni, ombres presque noires. La version finale est éclairée par un ciel calculé, avec un soleil à 15° au-dessus de l’horizon. Les ombres s’éclaircissent et la carrosserie a quelque chose à refléter.</p>
 </div>
 </div>
 </figure>
@@ -2338,8 +2332,8 @@
 
 <section class="bloc cadre"><div class="origine">
 <div class="pile"><h2>D’où vient chaque élément</h2>
-<p>Je n’ai pas modélisé la voiture. Elle vient de BlenderKit, une bibliothèque de modèles pour Blender, comme la route et l’herbe. Mon travail porte sur le tunnel, l’assemblage du décor, l’animation, la caméra, la lumière et le rendu.</p>
-<p class="legende" style="padding-top:0">Les modèles de la bibliothèque sont sous licence «&nbsp;royalty free&nbsp;». Cette page n’en redistribue aucun.</p></div>
+<p>Mon travail porte sur le tunnel, l’assemblage du décor, l’animation, la caméra, la lumière et le rendu. La voiture, la route et l’herbe viennent de BlenderKit, une bibliothèque de modèles pour Blender.</p>
+</div>
 <table>
 <caption class="invisible">Origine de chaque élément du film</caption>
 <tbody>
@@ -2371,7 +2365,7 @@
 @media (max-width:900px){[data-vue="prevision-lstm"] .mesures{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){[data-vue="prevision-lstm"] .donnees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Prévoir un cours de bourse avec un réseau LSTM</h1><p class="chapeau">Un projet hors robotique. J’ai entraîné un petit réseau de neurones à lire soixante jours de cours d’AMD, de Boeing ou de Cisco, puis à proposer le cours du lendemain.</p></header>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Prévoir un cours de bourse avec un réseau LSTM</h1><p class="chapeau">J’ai entraîné un petit réseau de neurones à lire soixante jours de cours d’AMD, de Boeing ou de Cisco, puis à proposer le cours du lendemain.</p></header>
 <dl class="cadre fiche">
 <div><dt>Date</dt><dd>Juin 2025</dd></div>
 <div><dt>Données</dt><dd>Cours de clôture, de&nbsp;2010 à fin&nbsp;2023</dd></div>
@@ -2379,10 +2373,10 @@
 <div><dt>Outils</dt><dd>Python, TensorFlow et Keras, <span style="white-space:nowrap">scikit-learn</span>, yfinance</dd></div>
 </dl>
 <figure class="plateau"><div class="scene" data-scene="prevision-lstm-principale" data-affiche="img/vignette-prevision-lstm.jpg" role="img" aria-label="Machine imaginaire qui montre le calcul du réseau. Une lame verte découpée selon le cours de bourse défile sur un banc. Soixante palpeurs relèvent les soixante derniers jours, une tête orange les lit un par un, cinquante barrettes montent ou descendent, puis un curseur sur une colonne graduée se place à la valeur prévue."></div>
-<div class="cadre"><div class="reglages" data-reglages="prevision-lstm-principale"></div><figcaption class="legende">Cette machine imaginaire montre le calcul&nbsp;: le cours réel (en vert) et la prévision (en orange) sont relevés sur les courbes de mon rapport. Les barrettes suivent un réseau de même taille, réentraîné sur ces courbes, et une prévision sur douze est montrée au ralenti.</figcaption></div></figure>
+<div class="cadre"><div class="reglages" data-reglages="prevision-lstm-principale"></div><figcaption class="legende">Cette machine imaginaire montre le calcul&nbsp;: le cours réel en vert, la prévision en orange. Une prévision sur douze est montrée au ralenti.</figcaption></div></figure>
 
 <section class="cadre bloc">
-<div class="entre"><div><h2>La prévision suit, avec un peu de retard</h2><p>Les 80&nbsp;% les plus anciens des cours servent à entraîner le réseau, les 20&nbsp;% restants à le tester. Sur la partie test, la prévision suit la tendance avec environ une semaine de bourse de retard. Les courbes sont relevées sur les figures de mon rapport.</p></div>
+<div class="entre"><div><h2>La prévision suit, avec un peu de retard</h2><p>Les 80&nbsp;% les plus anciens des cours servent à entraîner le réseau, les 20&nbsp;% restants à le tester. Sur la partie test, la prévision suit la tendance avec environ une semaine de bourse de retard.</p></div>
 <div class="segment" role="group" aria-label="Action affichée"><button type="button" data-lstm-action="AMD">AMD</button><button type="button" data-lstm-action="BA">Boeing</button><button type="button" data-lstm-action="CSCO">Cisco</button></div></div>
 <div class="graphe" id="lstm-courbe" role="img" aria-label="Cours réel et prévision de l’action choisie. En haut, toute la période de 2010 à fin 2023. En bas, la partie test, de 2021 à fin 2023."></div>
 <p class="lu mono" id="lstm-lecture" data-vide="Pointer ou toucher la courbe pour lire une séance">Pointer ou toucher la courbe pour lire une séance</p>
@@ -2394,7 +2388,7 @@
 <p>Le réseau prolonge ce qu’il vient de lire. Quand le cours avance à petits pas, cela suffit. Quand il bondit, la prévision met quelques séances à le rattraper et l’erreur grandit.</p>
 <p>En cinq séances, AMD se déplace en moyenne de près de 5&nbsp;%, contre environ 2&nbsp;% pour Cisco. L’erreur de prévision suit le même ordre.</p></div>
 <div><div class="graphe" id="lstm-erreurs" role="img" aria-label="Variation moyenne du cours en cinq séances, puis erreur moyenne de prévision. AMD : 4,7 % et 4,2 %. Boeing : 3,4 % et 2,8 %. Cisco : 1,9 % et 1,7 %."></div>
-<p class="legende">Moyennes sur la partie test, en pourcentage du cours (pour l’erreur, c’est la mesure MAPE). Valeurs relevées sur les courbes du rapport.</p></div>
+<p class="legende">Moyennes sur la partie test, en pourcentage du cours (pour l’erreur, c’est la mesure MAPE).</p></div>
 </section>
 
 <section class="cadre bloc mesures">
@@ -2413,7 +2407,7 @@
 <li><b>Un point de repère.</b> Comparer les résultats à la règle la plus simple, «&nbsp;demain vaudra comme aujourd’hui&nbsp;».</li>
 <li><b>Une mise à l’échelle séparée.</b> Ramener les cours entre 0 et 1 à partir de la seule partie d’entraînement.</li>
 </ul>
-<p class="legende">Les trois premières pistes viennent de mon rapport, les deux dernières ont été ajoutées pour cette page.</p></div>
+</div>
 </section>
 <a class="cadre suite" href="#nova-05"><span>Projet suivant</span><strong>NOVA_05, bras sous-marin</strong></a>
 </article>

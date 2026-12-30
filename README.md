@@ -2,7 +2,7 @@
 
 Ingénierie robotique : bras manipulateurs, apprentissage par renforcement, systèmes embarqués.
 
-**Site :** https://vickydemes21.github.io
+**Site :** https://vickydemes21.github.io ([English version](https://vickydemes21.github.io/en.html))
 
 ## Projets présentés
 

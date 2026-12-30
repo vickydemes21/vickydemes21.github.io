@@ -8,6 +8,7 @@
   const fabriques = {}, actives = new Map();
   const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)');
   const ICONES = { pause: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>', lecture: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>' };
+  const EN = document.documentElement.lang === 'en';
   const el = (tag, classe, texte) => { const e = document.createElement(tag); if (classe) e.className = classe; if (texte != null) e.textContent = texte; return e; };
   let numero = 0;
 
@@ -137,12 +138,12 @@
       },
       curseur(titre, o, fn) {
         o = { min: 0, max: 1, pas: .01, valeur: 0, unite: '', chiffres: null, ...o }; const r = el('label', 'reglage'), i = el('input'), s = el('output'), l = el('span'); i.type = 'range'; i.id = nom + '-' + (++numero); i.min = o.min; i.max = o.max; i.step = o.pas; i.value = o.valeur; r.htmlFor = i.id; i.setAttribute('aria-label', titre); l.append(titre + ' ', s); r.append(l, i);
-        const ecrire = () => { s.textContent = a.nombre(+i.value, o.chiffres == null ? (String(o.pas).split('.')[1] || '').length : o.chiffres) + (o.unite ? (o.unite === '°' ? '' : '\u00a0') + o.unite : ''); i.setAttribute('aria-valuetext', s.textContent); };
+        const ecrire = () => { s.textContent = a.nombre(+i.value, o.chiffres == null ? (String(o.pas).split('.')[1] || '').length : o.chiffres) + (o.unite ? (o.unite === '°' || (EN && o.unite === '%') ? '' : '\u00a0') + o.unite : ''); i.setAttribute('aria-valuetext', s.textContent); };
         i.addEventListener('input', () => { ecrire(); fn(+i.value); a.demander(); }); ecrire(); barre.insertBefore(r, boite); return { regler(v) { i.value = v; ecrire(); }, get valeur() { return +i.value; } };
       },
       /* Valeur affichée en direct. Retourne une fonction d'écriture. */
       donnee(titre, largeur) { if (!boite) { boite = el('div', 'donnees'); barre.append(boite); } const d = el('div', 'donnee'), b = el('b', '', '\u2013'); d.append(titre, b); if (largeur) b.style.minWidth = largeur + 'ch'; boite.append(d); let v; return (s) => { if (s !== v) { v = s; b.textContent = s; } }; },
-      nombre: (n, c) => (Math.abs(n) < .5 * Math.pow(10, -(c || 0)) ? 0 : n).toLocaleString('fr-FR', { minimumFractionDigits: c || 0, maximumFractionDigits: c || 0 }).replace('-', '\u2212'),
+      nombre: (n, c) => (Math.abs(n) < .5 * Math.pow(10, -(c || 0)) ? 0 : n).toLocaleString(EN ? 'en-US' : 'fr-FR', { minimumFractionDigits: c || 0, maximumFractionDigits: c || 0 }).replace('-', '\u2212'),
 
       ecoute(cible, type, fn, o) { cible.addEventListener(type, fn, o); nettoyer.push(() => cible.removeEventListener(type, fn, o)); },
       projeter(p, s) { s = s || new T.Vector3(); s.copy(p).project(camera); return s.set((s.x + 1) / 2 * a.L, (1 - s.y) / 2 * a.H, s.z); },
@@ -189,7 +190,7 @@
     try { api = fabrique(a) || {}; } catch (e) { console.error('Scène ' + nom, e); }
     if (api.pas) {
       const b = el('button', 'lecture'); b.type = 'button'; hote.append(b); a.enPause = a.reduit || logiciel;
-      const etat = () => { b.innerHTML = a.enPause ? ICONES.lecture : ICONES.pause; b.setAttribute('aria-label', a.enPause ? "Lancer l’animation" : "Mettre l’animation en pause"); }; etat();
+      const etat = () => { b.innerHTML = a.enPause ? ICONES.lecture : ICONES.pause; b.setAttribute('aria-label', a.enPause ? (EN ? "Play the animation" : "Lancer l’animation") : (EN ? "Pause the animation" : "Mettre l’animation en pause")); }; etat();
       a.pause = (v) => { a.enPause = v == null ? !a.enPause : v; etat(); a.demander(); }; b.addEventListener('click', () => a.pause());
     } else a.pause = () => {};
     const obs = new ResizeObserver(taille); obs.observe(hote); taille();
@@ -212,7 +213,7 @@
     a.api = api; hote.__scene = a; actives.set(nom, a); return a;
   }
 
-  function sans3D(hote) { hote.removeAttribute('tabindex'); document.documentElement.classList.add('sans-webgl'); if (hote.querySelector('.sans3d')) return null; const d = el('div', 'sans3d'), p = el('p', '', "La 3D n’est pas disponible dans ce navigateur."); if (hote.dataset.affiche) { const i = el('img'); i.src = hote.dataset.affiche; i.alt = hote.getAttribute('aria-label') || ''; d.append(i); } else d.append(p); hote.append(d); return null; }
+  function sans3D(hote) { hote.removeAttribute('tabindex'); document.documentElement.classList.add('sans-webgl'); if (hote.querySelector('.sans3d')) return null; const d = el('div', 'sans3d'), p = el('p', '', EN ? "3D is not available in this browser." : "La 3D n’est pas disponible dans ce navigateur."); if (hote.dataset.affiche) { const i = el('img'); i.src = hote.dataset.affiche; i.alt = hote.getAttribute('aria-label') || ''; d.append(i); } else d.append(p); hote.append(d); return null; }
 
   /* Monte les scènes quand elles approchent de l'écran et les arrête quand elles en sortent. */
   let veille = null;

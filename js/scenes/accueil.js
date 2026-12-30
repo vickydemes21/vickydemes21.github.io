@@ -1,8 +1,8 @@
 /* Accueil : le KUKA iiwa de NOVA_05, vu strictement de profil et boulonné sur son socle.
-   La pince suit le pointeur, ou la ligne de projet survolée. Sans visiteur, elle va d'un poste à l'autre. */
+   La pince suit le pointeur, ou la ligne de projet survolée, des deux côtés du socle. Sans visiteur, elle va d'un poste à l'autre. */
 Atelier.definir('accueil', function (a) {
   'use strict';
-  const T = a.T, L0 = 760, H0 = 700, E = 510, O = [528, 650], SVG = 'http://www.w3.org/2000/svg';
+  const T = a.T, L0 = 760, H0 = 700, E = 510, O = [400, 650], SVG = 'http://www.w3.org/2000/svg';
   const bras = Iiwa.creer(T), rad = Math.PI / 180; a.aj(bras.groupe);
 
   /* Socle : bride en acier, quatre vis, massif. Le dessus est à z = 0. */
@@ -16,24 +16,27 @@ Atelier.definir('accueil', function (a) {
   cam.position.set(D, (O[1] - H0 / 2) / E, (O[0] - L0 / 2) / E); cam.lookAt(0, cam.position.y, cam.position.z);
   a.soleil({ pos: [3.2, 4.2, 2.6], cible: [0, .5, 0], etendue: 1.4, force: 2.1 }); a.scene.environmentIntensity = .72;
 
-  /* Le bras travaille dans le plan de l'écran, à gauche de son socle : seuls A2, A4 et A6 tournent, il reste donc de profil et son coude ne
-     change jamais de côté. x : distance au socle, z : hauteur, en mètres. L'outil est vertical près de la table et se relève en hauteur.
-     Cinématique inverse exacte : triangle épaule, coude, poignet, dont deux côtés mesurent 400 mm. Les bords de la zone de travail (bras tendu,
-     bras replié, table, socle) sont arrondis : à leur approche la cible ralentit au lieu de buter, et aucun axe ne s'emballe. */
-  const EP = .34, OUT = .126, borne = (v, m, n) => Math.max(m, Math.min(n, v)), doux = a.doux;
+  /* Le bras travaille dans le plan de l'écran, d'un côté ou de l'autre de son socle. A2, A4 et A6 placent l'outil ; pour changer de côté,
+     A1 fait pivoter tout le bras d'un demi-tour. x : distance au socle, positive à gauche, z : hauteur, en mètres. L'outil est vertical près
+     de la table et se relève en hauteur. Cinématique inverse exacte : triangle épaule, coude, poignet, dont deux côtés mesurent 400 mm.
+     Les bords de la zone de travail (bras tendu, bras replié, table, socle, cadre) sont arrondis : à leur approche la cible ralentit au lieu
+     de buter. Le côté ne change que si la cible passe franchement de l'autre côté du socle, donc jamais par à-coups au-dessus de lui. */
+  const EP = .34, OUT = .126, XMAX = [(L0 - O[0] - 34) / E, (O[0] - 34) / E], borne = (v, m, n) => Math.max(m, Math.min(n, v)), doux = a.doux;
   const mou = (v, m, n, s) => m + s * Math.log1p(Math.exp((n - s * Math.log1p(Math.exp((n - v) / s)) - m) / s));
+  let cote = 1;
   const pose = (x, z) => {
-    z = mou(z, .1, 1.4, .02); x = mou(x, .4 - .23 * doux((z - .45) / .75), 2, .03);
+    if (Math.abs(x) > .09) cote = x > 0 ? 1 : -1;
+    z = mou(z, .1, 1.4, .02); x = mou(Math.abs(x), .4 - .23 * doux((z - .45) / .75), XMAX[cote > 0 ? 1 : 0], .03);
     const f = Math.PI - 1.15 * doux((z - .36) / .8), px = x - OUT * Math.sin(f), py = z - EP - OUT * Math.cos(f), k = Math.acos(mou(Math.hypot(px, py), .45, .76, .02) / .8), g = Math.atan2(px, py);
-    return [g - k, -2 * k, f - g - k];
+    return [-cote * Math.PI / 2, g - k, -2 * k, f - g - k];
   };
-  const bout = ([a2, a4, a6]) => { const v = a2 - a4, f = v + a6; return [.4 * (Math.sin(a2) + Math.sin(v)) + OUT * Math.sin(f), EP + .4 * (Math.cos(a2) + Math.cos(v)) + OUT * Math.cos(f)]; };
-  const poser = (q) => bras.poser([-Math.PI / 2, q[0], 0, q[1], 0, q[2], 0]);
+  const bout = ([a1, a2, a4, a6]) => { const v = a2 - a4, f = v + a6; return [-Math.sin(a1) * (.4 * (Math.sin(a2) + Math.sin(v)) + OUT * Math.sin(f)), EP + .4 * (Math.cos(a2) + Math.cos(v)) + OUT * Math.cos(f)]; };
+  const poser = (q) => bras.poser([q[0], q[1], 0, q[2], 0, q[3], 0]);
 
-  /* Commande dans l'espace des articulations, en deux étages : une consigne à vitesse bornée, les trois axes partant et arrivant ensemble,
-     puis un filtre du second ordre sans dépassement. Passer d'une pose à l'autre ne traverse donc aucune singularité. */
-  const VITESSE = 7, REPONSE = 20, H = 1 / 240, POSTES = [[.76, .1], [.47, .3], [.62, .1], [.8, .42]];
-  let but = pose(...POSTES[1]), ref = but.slice(), etat = but.slice(), dernier = -9, manuel = false, reste = 0, trajet = null, poste = 1; const w = [0, 0, 0];
+  /* Commande dans l'espace des articulations, en deux étages : une consigne à vitesse bornée, les quatre axes partant et arrivant ensemble,
+     puis un filtre du second ordre sans dépassement. Passer d'une pose à l'autre, ou d'un côté à l'autre, ne traverse donc aucune singularité. */
+  const VITESSE = 7, REPONSE = 20, H = 1 / 240, POSTES = [[.7, .1], [.47, .3], [-.55, .1], [-.42, .4], [.62, .12], [-.6, .3]];
+  let but = pose(...POSTES[1]), ref = but.slice(), etat = but.slice(), dernier = -9, manuel = false, reste = 0, trajet = null, poste = 1; const w = [0, 0, 0, 0];
   const unPas = () => {
     const e = but.map((v, i) => v - ref[i]), n = Math.max(...e.map(Math.abs)), k = n > VITESSE * H ? VITESSE * H / n : 1; ref = ref.map((v, i) => v + e[i] * k);
     etat = etat.map((v, i) => { w[i] += (REPONSE * REPONSE * (ref[i] - v) - 2 * REPONSE * w[i]) * H; return v + w[i] * H; });
@@ -60,7 +63,7 @@ Atelier.definir('accueil', function (a) {
   const dessinerCotes = () => {
     const M = bras.T, pt = (i) => ecran([0, M[i][10], M[i][11]]), P = [pt(0), pt(2), pt(4), ecran([0, M[5][10] + M[5][7] * .19, M[5][11] + M[5][8] * .19]), ecran(bras.E)], k = Math.max(1, Math.min(2, 610 / (a.L || 760)));
     const cx = (i) => (P[i + 1][0] - P[i][0]) * (P[i + 2][1] - P[i + 1][1]) - (P[i + 1][1] - P[i][1]) * (P[i + 2][0] - P[i + 1][0]);
-    [1, cx(1) < 0 ? 1 : -1, cx(2) < 0 ? 1 : -1].forEach((c, i) => { sens[i] += (c - sens[i]) * (premier > 0 ? 1 : .14); }); premier--;
+    [(Math.abs(P[2][0] - P[0][0]) > 60 ? P[2][0] : P[4][0]) < P[0][0] ? 1 : -1, cx(1) < 0 ? 1 : -1, cx(2) < 0 ? 1 : -1].forEach((c, i) => { sens[i] += (c - sens[i]) * (premier > 0 ? 1 : .14); }); premier--;
     cotes.forEach((c, i) => {
       const p = P[i], q = P[i + 1], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, sg = sens[[0, 1, 1, 2][i]], nx = -sg * dy / l, ny = sg * dx / l, o = [92, 76, 76, 66][i], A = [p[0] + nx * o, p[1] + ny * o], B = [q[0] + nx * o, q[1] + ny * o], h = A[1] < B[1] ? A : B;
       const lx = (A[0] + B[0]) / 2 + nx / (Math.abs(sg) || 1) * 26 * k, bord = lx > L0 - 14 * k || lx < 14 * k, x = bord ? Math.max(-14, Math.min(774, h[0])) : lx, y = bord ? h[1] - 11 * k : (A[1] + B[1]) / 2 + ny / (Math.abs(sg) || 1) * 18 * k;
@@ -75,7 +78,7 @@ Atelier.definir('accueil', function (a) {
 
   /* Pointeur sur toute la première section, et survol de la liste de projets. */
   const zone = a.hote.closest('[data-zone-bras]') || a.hote, viser = (x, y) => { but = pose((O[0] - x) / E, (O[1] - y) / E); vis = bout(but); trajet = null; dernier = a.t; manuel = true; if (a.enPause) { if (a.reduit) { ref = but.slice(); etat = but.slice(); w.fill(0); poser(etat); } a.demander(); } };
-  a.ecoute(zone, 'pointermove', (e) => { const r = a.hote.getBoundingClientRect(), x = (e.clientX - r.left) * L0 / r.width; viser(Math.max(20, x), (e.clientY - r.top) * H0 / r.height); });
+  a.ecoute(zone, 'pointermove', (e) => { const r = a.hote.getBoundingClientRect(), x = (e.clientX - r.left) * L0 / r.width; viser(Math.max(20, Math.min(L0 - 20, x)), (e.clientY - r.top) * H0 / r.height); });
   zone.querySelectorAll('[data-vise]').forEach((l) => ['pointerenter', 'focus'].forEach((t) => a.ecoute(l, t, () => { const r = a.hote.getBoundingClientRect(), b = l.getBoundingClientRect(); viser(20, Math.max(120, Math.min(600, (b.top + b.height / 2 - r.top) * H0 / r.height))); })));
   a.ecoute(zone, 'pointerleave', () => { dernier = Math.min(dernier, a.t - 3.6); });
 

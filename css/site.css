@@ -44,6 +44,7 @@ sup,sub{line-height:0}
 .logo{flex:none;margin-block:-1px}
 .menu{display:flex;gap:28px;margin-inline:-4px}
 .menu a{padding:8px 4px}
+.menu .langue{padding-left:16px;margin-left:-8px;border-left:1px solid var(--filet)}
 .menu a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;text-decoration-color:var(--accent)}
 .vue[hidden]{display:none}
 .vue:focus,h1:focus{outline:none}

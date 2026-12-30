@@ -16,6 +16,8 @@
   }
   addEventListener('scroll', () => { if (courante === vues[0]) positions.accueil = scrollY; }, { passive: true });
   document.addEventListener('click', (e) => { const l = e.target.closest('a[href^="#"]'); if (!l) return; if (l.getAttribute('href') === '#accueil') positions.accueil = 0; if (l.getAttribute('href') === location.hash) { e.preventDefault(); aller(); if (l.getAttribute('href') === '#accueil') scrollTo(0, 0); } });
+  /* Changement de langue : le choix est gardé, et on reste sur la même page du site. */
+  document.addEventListener('click', (e) => { const l = e.target.closest('a[data-langue]'); if (!l) return; e.preventDefault(); try { localStorage.setItem('langue', l.dataset.langue); } catch (x) {} location.href = (l.dataset.langue === 'en' ? 'en.html' : location.protocol === 'file:' ? 'index.html' : './') + location.hash; });
   history.scrollRestoration = 'manual'; addEventListener('hashchange', () => aller()); aller(true);
   document.addEventListener('visibilitychange', () => Atelier.actives.forEach((a) => { const r = a.hote.getBoundingClientRect(); a.montrer(!document.hidden && r.bottom > 0 && r.top < innerHeight); }));
 })();
