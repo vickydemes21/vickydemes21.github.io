@@ -14,7 +14,7 @@ Ingénierie robotique : bras manipulateurs, apprentissage par renforcement, syst
 - Robot suiveur de mur
 - Robot télécommandé depuis Android, avec retour caméra
 - Coffre-fort à badge et mot de passe
-- Application Android
+- PDF Slice & Share, application Android publiée sur Google Play
 - Générateur de codes MRZ pour des cartes professionnelles
 - Publicité 3D pour un jus de mangue, sous Blender
 - McLaren en images de synthèse, sous Blender

@@ -170,7 +170,37 @@ pre{margin:0;overflow-x:auto;background:var(--fond2);padding:20px;font:400 14px/
 .liens{display:flex;flex-wrap:wrap;gap:12px}
 .credit{font-size:14px;color:var(--encre3)}
 
+/* Visionneuse : un certificat ou un écran en grand, sa légende à côté */
+.fige{overflow:hidden}
+.visionneuse{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#141614;color:#eef0ec;overflow:hidden}
+.visionneuse[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,28vw,420px)}
+.visionneuse::backdrop{background:#141614}
+.visionneuse :focus-visible{outline-color:#f0854a}
+.v-image{position:relative;touch-action:pan-y pinch-zoom}
+.v-image img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:calc(100% - clamp(32px,8vw,128px));max-height:calc(100% - clamp(32px,7vw,112px));background:#fff}
+.visionneuse[data-groupe=application] .v-image img{border-radius:clamp(20px,2.4vw,32px)}
+.v-panneau{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:32px;border-left:1px solid #3a3d3a;padding:24px 32px 32px;overflow-y:auto}
+.v-texte{display:grid;gap:12px;justify-items:start;margin-block:auto}
+.v-texte h2{font-size:clamp(24px,2.1vw,30px);line-height:1.2}
+.v-sous{font-size:15px;color:#a9b0a8}.v-sous:empty,.v-cle:empty{display:none}
+.v-cle{font-weight:500;margin-bottom:-8px}
+.v-corps{color:#cdd3cb;text-wrap:pretty}
+.v-texte .bouton{border-color:#a9b0a8;margin-top:12px}.v-texte .bouton[hidden]{display:none}.v-texte .bouton:hover{background:#eef0ec;color:#141614}
+.v-touche{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid #5a645c;border-radius:4px;background:none;color:inherit;cursor:pointer;transition:background-color 160ms var(--courbe),color 160ms var(--courbe)}
+.v-touche:hover{background:#eef0ec;color:#141614}
+.v-touche svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5}
+.v-fermer{align-self:flex-end;flex:none}
+.v-nav{display:flex;align-items:center;gap:8px}
+.v-compte{margin-left:12px;font:400 15px/1 var(--mono);color:#a9b0a8}
+
 @media (max-width:900px){
+  .visionneuse[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .v-panneau{border-left:0;border-top:1px solid #3a3d3a;padding:20px var(--marge) 20px;gap:16px;max-height:52dvh}
+  .v-texte{margin:0;gap:6px}
+  .v-sous,.v-texte h2{padding-right:64px}
+  .v-cle{margin-bottom:-4px}
+  .v-corps{font-size:16px;line-height:1.45}
+  .v-fermer{position:absolute;right:var(--marge);top:20px}
   .tete,.deux,.moitie{grid-template-columns:minmax(0,1fr)}
   .tete{align-items:start;gap:20px}
   .deux>h2,.deux>.cote{position:static}

@@ -59,18 +59,36 @@
 [data-vue="accueil"] .dates dt{color:var(--encre3)}
 [data-vue="accueil"] .dates h3{font-size:20px}
 [data-vue="accueil"] .dates p{color:var(--encre2);max-width:44rem}
+/*c*/
 [data-vue="accueil"] #certificats h2{margin-bottom:8px}
-[data-vue="accueil"] .certificats{display:flex;gap:32px;align-items:flex-start}
-[data-vue="accueil"] .certificats li{flex:var(--r) 1 0}
-[data-vue="accueil"] .certificats a{display:block;border:1px solid var(--filet);transition:border-color 160ms var(--courbe)}[data-vue="accueil"] .certificats a:hover{border-color:var(--encre)}
-[data-vue="accueil"] .certificats img{width:100%;height:auto;background:#fff}
-[data-vue="accueil"] .certificats h3{font-size:17px;padding-top:12px}
-[data-vue="accueil"] .certificats p{font-size:15px;line-height:1.45;color:var(--encre2);padding-top:2px}
+[data-vue="accueil"] .certificats{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,7fr) minmax(0,7fr);gap:48px 32px;margin-top:40px}
+[data-vue="accueil"] .certificats li{display:flex;flex-direction:column}
+[data-vue="accueil"] .certificats li:first-child{grid-row:span 2}
+[data-vue="accueil"] .certificats .support{position:relative;display:grid;place-items:center;aspect-ratio:5/4;padding-bottom:28px;background:#dce1da;cursor:zoom-in}
+[data-vue="accueil"] .certificats li:first-child .support{flex:1;aspect-ratio:auto;padding-bottom:0;min-height:560px}
+[data-vue="accueil"] .certificats .support img{width:80%;height:auto;background:#fff;box-shadow:0 1px 2px rgba(23,27,24,.16),0 14px 28px -14px rgba(23,27,24,.34);transition:transform 260ms var(--courbe),box-shadow 260ms var(--courbe)}
+[data-vue="accueil"] .certificats li:first-child .support img{width:min(84%,520px)}
+[data-vue="accueil"] .certificats .support:hover img{transform:translateY(-6px);box-shadow:0 2px 4px rgba(23,27,24,.12),0 26px 40px -18px rgba(23,27,24,.42)}
+[data-vue="accueil"] .certificats .loupe{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:32px;height:32px;border-radius:4px;background:var(--fond);color:var(--encre);transition:background-color 160ms var(--courbe),color 160ms var(--courbe)}
+[data-vue="accueil"] .certificats .loupe svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+[data-vue="accueil"] .certificats .support:hover .loupe,[data-vue="accueil"] .certificats .support:focus-visible .loupe{background:var(--encre);color:var(--fond)}
+[data-vue="accueil"] .certificats .sous{font-size:15px;color:var(--encre3);padding-top:16px}
+[data-vue="accueil"] .certificats h3{padding-top:2px}
+[data-vue="accueil"] .certificats .cle{font-weight:500;line-height:1.4;padding-top:12px;text-wrap:pretty}
+[data-vue="accueil"] .certificats .pourquoi{font-size:16px;line-height:1.5;color:var(--encre2);padding-top:4px;text-wrap:pretty}
+[data-vue="accueil"] .certificats li:first-child h3{font-size:clamp(24px,2vw,28px);font-weight:500;line-height:1.2;letter-spacing:-.01em}
+[data-vue="accueil"] .certificats li:first-child .pourquoi{font-size:17px;max-width:36rem}
+[data-vue="accueil"] .certificats .liens-certificat{display:flex;flex-wrap:wrap;gap:0 16px;align-items:baseline;font-size:15px;color:var(--encre3);padding-top:4px}
+[data-vue="accueil"] .certificats .liens-certificat a{display:inline-block;padding-block:8px;color:var(--encre);text-decoration:underline;text-decoration-color:var(--encre3);text-underline-offset:4px;transition:color 160ms var(--courbe)}
+[data-vue="accueil"] .certificats .liens-certificat a:hover{color:var(--accent);text-decoration-color:currentColor}
+@media (max-width:1100px){[data-vue="accueil"] .certificats{grid-template-columns:repeat(2,minmax(0,1fr))}[data-vue="accueil"] .certificats li:first-child{grid-column:1/-1;grid-row:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:center}[data-vue="accueil"] .certificats li:first-child .support{min-height:0;padding-block:40px}}
+@media (max-width:700px){[data-vue="accueil"] .certificats{grid-template-columns:minmax(0,1fr);gap:40px}[data-vue="accueil"] .certificats li:first-child{display:flex;align-items:stretch}[data-vue="accueil"] .certificats li:first-child .support{padding-block:32px}[data-vue="accueil"] .certificats li:first-child .support img{width:70%}}
+/*c*/
 [data-vue="accueil"] .outils{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px}
 [data-vue="accueil"] .outils h3{font-size:17px;border-top:1px solid var(--encre);padding-top:12px;margin-bottom:8px}
 [data-vue="accueil"] .outils li{color:var(--encre2);line-height:1.7}
 @media (max-width:900px){[data-vue="accueil"] .mur{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .tuile,[data-vue="accueil"] .tuile.g7,[data-vue="accueil"] .tuile.g5,[data-vue="accueil"] .tuile.g4,[data-vue="accueil"] .perso{grid-column:1/-1}[data-vue="accueil"] .tuile img,[data-vue="accueil"] .tuile.g4 img{height:clamp(220px,56vw,420px)}[data-vue="accueil"] .outils{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){[data-vue="accueil"] .perso{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .certificats{display:grid;gap:20px}[data-vue="accueil"] .certificats li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:center}[data-vue="accueil"] .certificats h3{padding-top:0}[data-vue="accueil"] .certificats li:first-child a{width:70%;justify-self:center}}
+@media (max-width:900px){[data-vue="accueil"] .perso{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){[data-vue="accueil"] .dates>div{grid-template-columns:minmax(0,1fr)}[data-vue="accueil"] .mur{gap:36px}}
 @media (max-width:900px){[data-vue="accueil"] .liste .autres{grid-template-columns:minmax(0,1fr);padding-block:11px 5px}[data-vue="accueil"] .liste .autres a{padding-block:0;min-height:44px}[data-vue="accueil"] .ouverture{grid-template-columns:minmax(0,1fr);padding-top:36px}[data-vue="accueil"] .ouverture .gauche{display:contents}[data-vue="accueil"] .bras{order:1}[data-vue="accueil"] .liste{order:2;margin-top:8px}[data-vue="accueil"] .liste a{padding-block:11px}}
 .sans-webgl [data-vue="accueil"] .axes{visibility:hidden}
@@ -87,7 +105,7 @@
 <li><a href="#suiveur-de-mur" data-vise><b>Robot suiveur de mur</b><span>C++, Arduino</span></a></li>
 <li><a href="#robot-telecommande" data-vise><b>Robot télécommandé</b><span>Android, Raspberry Pi</span></a></li>
 <li><a href="#coffre-fort" data-vise><b>Coffre-fort RFID</b><span>C++, Arduino</span></a></li>
-<li><a href="#application-android" data-vise><b>Application Android</b><span>Kotlin, Google Play</span></a></li>
+<li><a href="#application-android" data-vise><b>PDF Slice &amp; Share</b><span>Android, Google Play</span></a></li>
 <li><a href="#codes-mrz" data-vise><b>Codes MRZ</b><span>Python, stage</span></a></li>
 <li class="autres"><b>Autres projets</b><span><a href="#pub-jus" data-vise>Publicité 3D</a><a href="#mclaren" data-vise>McLaren 3D</a><a href="#prevision-lstm" data-vise>Prévision boursière</a></span></li>
 </ul></div>
@@ -106,7 +124,7 @@
 <a class="tuile g4" href="#suiveur-de-mur"><img src="img/vignette-suiveur-de-mur.jpg" alt="Un petit robot à roues jaunes longe un mur" loading="lazy"><h3>Robot suiveur de mur</h3><p>Il longe un mur à l’aide de deux capteurs à ultrasons et esquive les obstacles.</p></a>
 <a class="tuile g7" href="#robot-telecommande"><img src="img/vignette-robot-telecommande.jpg" alt="Un petit robot à roues jaunes et le téléphone qui le pilote, avec l’image de sa caméra à l’écran" loading="lazy"><h3>Robot télécommandé depuis Android</h3><p>Une application pilote le robot à distance, montre ce que voit sa caméra et reproduit son inclinaison en 3D.</p></a>
 <a class="tuile g5" href="#coffre-fort"><img src="img/vignette-coffre-fort.jpg" alt="Un coffre noir avec écran bleu et clavier" loading="lazy"><h3>Coffre-fort RFID</h3><p>Un badge réveille l’écran, un code ouvre la porte.</p></a>
-<a class="tuile" href="#application-android"><img src="img/vignette-application-android.jpg" alt="Un téléphone dont l’interface se sépare en couches" loading="lazy"><h3>Application Android</h3><p>Conçue en Kotlin, publiée sur Google Play, plusieurs centaines de téléchargements.</p></a>
+<a class="tuile" href="#application-android"><img src="img/vignette-application-android.jpg" alt="Un téléphone affiche des pages de PDF, les couches de son interface alignées devant lui" loading="lazy"><h3>PDF Slice &amp; Share, application Android</h3><p>Elle extrait, masque et partage des pages de PDF. Publiée sur Google&nbsp;Play, plus de 500&nbsp;téléchargements.</p></a>
 <a class="tuile" href="#codes-mrz"><img src="img/vignette-codes-mrz.jpg" alt="Une carte fictive sur un lecteur, des colonnes de couleur dressées sur ses caractères" loading="lazy"><h3>Codes MRZ</h3><p>Un générateur des deux lignes lues par les machines, pour des cartes professionnelles.</p></a>
 </div></section>
 <section class="cadre projets bloc" id="autres-projets"><h2>Autres projets</h2>
@@ -129,12 +147,23 @@
 <div><dt>Langues</dt><dd><h3>Français, anglais intermédiaire</h3></dd></div>
 </dl></section>
 <section class="cadre bloc" id="certificats"><h2>Certificats</h2>
-<p class="note">Quatre formations en ligne suivies entre septembre et décembre 2025. Cliquez sur un certificat pour le lire en grand.</p>
+<p class="note">Cinq formations suivies en ligne entre septembre et décembre 2025. Chacune complète une partie de mes projets.</p>
 <ul class="certificats">
-<li style="--r:0.706"><a href="img/certificat-universal-robots.jpg" target="_blank" rel="noopener"><img src="img/certificat-universal-robots.jpg" width="1200" height="1699" loading="lazy" alt="Certificat Universal Robots, UR20/30 e-Learning, au nom de Vicky Demesnad Babala"></a><div><h3>UR20/30 e-Learning</h3><p>Universal Robots Academy<br>18&nbsp;décembre 2025</p></div></li>
-<li style="--r:1.414"><a href="img/certificat-mathworks.jpg" target="_blank" rel="noopener"><img src="img/certificat-mathworks.jpg" width="1600" height="1131" loading="lazy" alt="Certificat MathWorks, Reinforcement Learning Onramp, au nom de Vicky Babala"></a><div><h3>Reinforcement Learning Onramp</h3><p>MathWorks<br>30&nbsp;septembre 2025</p></div></li>
-<li style="--r:1.293"><a href="img/certificat-aws.jpg" target="_blank" rel="noopener"><img src="img/certificat-aws.jpg" width="1600" height="1237" loading="lazy" alt="Certificat AWS, Introduction to Robotics on AWS, au nom de Vicky Demesnad Babala"></a><div><h3>Introduction to Robotics on AWS</h3><p>AWS Training &amp; Certification<br>6&nbsp;décembre 2025</p></div></li>
-<li style="--r:1.293"><a href="img/certificat-nasa.jpg" target="_blank" rel="noopener"><img src="img/certificat-nasa.jpg" width="1600" height="1237" loading="lazy" alt="Certificat NASA, Open Science Essentials, au nom de Vicky Demesnad Babala"></a><div><h3>Open Science Essentials</h3><p>NASA<br>5&nbsp;décembre 2025</p></div></li>
+<li><a class="support" href="img/certificat-universal-robots.jpg" data-agrandir="certificats" data-titre="UR20/30 e-Learning" data-sous="Universal Robots Academy, 18 décembre 2025" data-cle="Mettre en service un robot du marché" data-texte="La formation du fabricant suit la mise en route d’un UR20 : configurer le matériel et l’outil, puis programmer les mouvements sous PolyScope 5. Elle complète mes bras simulés et imprimés en 3D par un robot que l’on trouve en atelier." aria-label="Agrandir le certificat : UR20/30 e-Learning"><img src="img/certificat-universal-robots.jpg" width="1200" height="1699" loading="lazy" alt="Certificat Universal Robots Academy, UR20/30 e-Learning, au nom de Vicky Demesnad Babala"><span class="loupe" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5"/></svg></span></a>
+<div><p class="sous">Universal Robots Academy, 18&nbsp;décembre 2025</p><h3>UR20/30 e-Learning</h3><p class="cle">Mettre en service un robot du marché</p><p class="pourquoi">La formation du fabricant suit la mise en route d’un UR20&nbsp;: configurer le matériel et l’outil, puis programmer les mouvements sous PolyScope&nbsp;5. Elle complète mes bras simulés et imprimés en 3D par un robot que l’on trouve en atelier.</p>
+<p class="liens-certificat"><span>Projets liés</span><a href="#nova-05">NOVA_05</a><a href="#bras-6-axes">Bras à six axes</a></p></div></li>
+<li><a class="support" href="img/certificat-mathworks.jpg" data-agrandir="certificats" data-titre="Reinforcement Learning Onramp" data-sous="MathWorks, 30 septembre 2025" data-cle="La méthode derrière NOVA_05 et mon drone" data-texte="Définir l’environnement, la récompense et l’agent, puis lancer l’entraînement, cette fois dans MATLAB et Simulink, des outils courants dans l’industrie." aria-label="Agrandir le certificat : Reinforcement Learning Onramp"><img src="img/certificat-mathworks.jpg" width="1600" height="1131" loading="lazy" alt="Certificat MathWorks, Reinforcement Learning Onramp, au nom de Vicky Babala"><span class="loupe" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5"/></svg></span></a>
+<div><p class="sous">MathWorks, 30&nbsp;septembre 2025</p><h3>Reinforcement Learning Onramp</h3><p class="cle">La méthode derrière NOVA_05 et mon drone</p><p class="pourquoi">Définir l’environnement, la récompense et l’agent, puis lancer l’entraînement, cette fois dans MATLAB et Simulink, des outils courants dans l’industrie.</p>
+<p class="liens-certificat"><span>Projets liés</span><a href="#nova-05">NOVA_05</a><a href="#drone">Drone</a></p></div></li>
+<li><a class="support" href="img/certificat-alison.jpg" data-agrandir="certificats" data-titre="Robotics and the Geometry of Motion" data-sous="Alison, 1er décembre 2025" data-cle="Les calculs qui font bouger un bras" data-texte="Cinématique directe et inverse, jacobienne, singularités : c’est ce que calcule le KUKA en haut de cette page pour suivre votre pointeur. Cours de niveau avancé, accrédité CPD." data-lien="https://alison.com/verify/36a19bd59c" data-lien-texte="Vérifier sur alison.com" aria-label="Agrandir le certificat : Robotics and the Geometry of Motion"><img src="img/certificat-alison.jpg" width="1600" height="1132" loading="lazy" alt="Certificat Alison, Robotics and the Geometry of Motion, au nom de Vicky Demesnad Babala"><span class="loupe" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5"/></svg></span></a>
+<div><p class="sous">Alison, 1<sup>er</sup>&nbsp;décembre 2025</p><h3>Robotics and the Geometry of Motion</h3><p class="cle">Les calculs qui font bouger un bras</p><p class="pourquoi">Cinématique directe et inverse, jacobienne, singularités&nbsp;: c’est ce que calcule le KUKA en haut de cette page pour suivre votre pointeur. Cours de niveau avancé, accrédité CPD.</p>
+<p class="liens-certificat"><span>Projet lié</span><a href="#bras-6-axes">Bras à six axes</a><a href="https://alison.com/verify/36a19bd59c" target="_blank" rel="noopener">Vérifier sur alison.com</a></p></div></li>
+<li><a class="support" href="img/certificat-aws.jpg" data-agrandir="certificats" data-titre="Introduction to Robotics on AWS" data-sous="AWS Training &amp; Certification, 6 décembre 2025" data-cle="Passer du prototype au robot en service" data-texte="Un robot en exploitation se met à jour et se surveille à distance. La formation présente les services d’AWS pour construire, déployer et gérer des robots." aria-label="Agrandir le certificat : Introduction to Robotics on AWS"><img src="img/certificat-aws.jpg" width="1600" height="1237" loading="lazy" alt="Certificat AWS Training &amp; Certification, Introduction to Robotics on AWS, au nom de Vicky Demesnad Babala"><span class="loupe" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5"/></svg></span></a>
+<div><p class="sous">AWS Training &amp; Certification, 6&nbsp;décembre 2025</p><h3>Introduction to Robotics on AWS</h3><p class="cle">Passer du prototype au robot en service</p><p class="pourquoi">Un robot en exploitation se met à jour et se surveille à distance. La formation présente les services d’AWS pour construire, déployer et gérer des robots.</p>
+<p class="liens-certificat"><span>Projet lié</span><a href="#robot-telecommande">Robot télécommandé</a></p></div></li>
+<li><a class="support" href="img/certificat-nasa.jpg" data-agrandir="certificats" data-titre="Open Science Essentials" data-sous="NASA, 5 décembre 2025" data-cle="Des résultats que d’autres peuvent vérifier" data-texte="Partager ses données, son code et ses résultats pour qu’une autre équipe puisse les reproduire. J’applique ce principe au drone, dont le code est public." aria-label="Agrandir le certificat : Open Science Essentials"><img src="img/certificat-nasa.jpg" width="1600" height="1237" loading="lazy" alt="Certificat NASA, Open Science Essentials, au nom de Vicky Demesnad Babala"><span class="loupe" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M11 3h4v4M15 3l-5 5M7 15H3v-4M3 15l5-5"/></svg></span></a>
+<div><p class="sous">NASA, 5&nbsp;décembre 2025</p><h3>Open Science Essentials</h3><p class="cle">Des résultats que d’autres peuvent vérifier</p><p class="pourquoi">Partager ses données, son code et ses résultats pour qu’une autre équipe puisse les reproduire. J’applique ce principe au drone, dont le code est public.</p>
+<p class="liens-certificat"><span>Projet lié</span><a href="#drone">Drone</a></p></div></li>
 </ul></section>
 <section class="cadre bloc"><h2 style="margin-bottom:32px">Outils que j’utilise</h2>
 <div class="outils">
@@ -1783,140 +1812,158 @@
 </ul>
 <div class="scene" data-scene="coffre-fort-montage" role="img" aria-label="Montage électronique à plat : une carte Arduino Uno au centre, entourée du lecteur RFID, du clavier, de l’écran, du servomoteur et d’une plaque d’essai qui porte le buzzer et trois LED. Les fils arrivent aux broches indiquées dans la liste."></div></div>
 <div class="cadre"><div class="reglages" data-reglages="coffre-fort-montage"></div></div></figure>
-<a class="cadre suite" href="#application-android"><span>Projet suivant</span><strong>Application Android</strong></a>
+<a class="cadre suite" href="#application-android"><span>Projet suivant</span><strong>PDF Slice &amp; Share</strong></a>
 </article>
 
-<article class="vue" data-vue="application-android" data-titre="Application Android">
+<article class="vue" data-vue="application-android" data-titre="PDF Slice &amp; Share">
 <style>
-[data-vue="application-android"] .plateau{--plateau:#a9c0b0;--p-encre:#141a16;--p-encre2:#2c3a32;--p-filet:rgba(20,26,22,.26);--p-touche:rgba(255,255,255,.42);--p-actif:#141a16;--p-actif-texte:#fff}
-[data-vue="application-android"] .banc{display:grid;grid-template-columns:minmax(400px,35%) minmax(0,1fr);padding-left:max(var(--marge),calc((100% - var(--large))/2 + var(--marge)))}
-[data-vue="application-android"] .banc .scene{order:2;height:auto;min-height:clamp(560px,76vh,760px)}
+[data-vue="application-android"] .plateau{--plateau:#b9c8dc;--p-encre:#12181f;--p-encre2:#2f3b49;--p-filet:rgba(18,24,31,.24);--p-touche:rgba(255,255,255,.46);--p-actif:#12181f;--p-actif-texte:#fff}
+[data-vue="application-android"] .tete h1{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(16px,1.8vw,28px);align-items:center}
+[data-vue="application-android"] .tete h1 img{width:clamp(64px,6vw,88px);height:auto;border-radius:22%;border:1px solid var(--filet);background:#fff}
+[data-vue="application-android"] .banc{display:grid;grid-template-columns:minmax(420px,37%) minmax(0,1fr);padding-left:max(var(--marge),calc((100% - var(--large))/2 + var(--marge)))}
+[data-vue="application-android"] .banc .scene{order:2;height:auto;min-height:clamp(600px,80vh,800px)}
 [data-vue="application-android"] .inspecteur{order:1;display:flex;flex-direction:column;border-right:1px solid var(--p-filet);padding-block:24px}
-[data-vue="application-android"] .inspecteur h2{font-size:17px;font-weight:600;letter-spacing:0;line-height:1.4;margin-bottom:8px}
-[data-vue="application-android"] .arbre{padding-right:24px}
-[data-vue="application-android"] .arbre ul ul{margin-left:14px;border-left:1px solid var(--p-filet);padding-left:10px}
-[data-vue="application-android"] .arbre button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:40px;align-items:center;padding:4px 10px;border:0;border-radius:3px;background:none;color:var(--p-encre);font:400 14px/1.3 var(--mono);text-align:left;cursor:pointer;transition:background-color 160ms var(--courbe),color 160ms var(--courbe)}
+[data-vue="application-android"] .onglets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-right:24px;border-bottom:1px solid var(--p-filet)}
+[data-vue="application-android"] .onglets button{display:grid;gap:2px;min-height:60px;padding:8px 8px 12px 0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--p-encre2);font:500 16px/1.25 var(--texte);text-align:left;cursor:pointer;transition:color 160ms var(--courbe),border-color 160ms var(--courbe)}
+[data-vue="application-android"] .onglets button span{font:400 13px/1.3 var(--mono)}
+[data-vue="application-android"] .onglets button:hover{color:var(--p-encre);border-color:var(--p-filet)}
+[data-vue="application-android"] .onglets button[aria-pressed=true]{color:var(--p-encre);border-color:var(--p-encre)}
+[data-vue="application-android"] .volets{display:grid;flex:1;padding:24px 24px 0 0}
+[data-vue="application-android"] .volet{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column}
+[data-vue="application-android"] .volet.montre{visibility:visible}
+[data-vue="application-android"] .volet h2{font-size:clamp(24px,2vw,28px);line-height:1.2;margin-bottom:8px}
+[data-vue="application-android"] .volet>p{font-size:17px;line-height:1.5;max-width:30rem;text-wrap:pretty}
+[data-vue="application-android"] .arbre{margin:20px 0 0 -10px}
+[data-vue="application-android"] .arbre button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:40px;align-items:center;padding:4px 10px;border:0;border-radius:4px;background:none;color:var(--p-encre);font:400 14px/1.3 var(--mono);text-align:left;cursor:pointer;transition:background-color 160ms var(--courbe),color 160ms var(--courbe)}
 [data-vue="application-android"] .arbre button:hover{background:var(--p-touche)}
 [data-vue="application-android"] .arbre button[aria-pressed=true]{background:var(--p-actif);color:var(--p-actif-texte)}
-[data-vue="application-android"] .arbre button span{font-family:var(--texte);font-size:14px;color:var(--p-encre2)}
+[data-vue="application-android"] .arbre button span{font-family:var(--texte);color:var(--p-encre2)}
 [data-vue="application-android"] .arbre button[aria-pressed=true] span{color:inherit}
-[data-vue="application-android"] .fragments{display:grid;flex:1;margin-top:20px;border-top:1px solid var(--p-filet);padding:16px 24px 0 0}
-[data-vue="application-android"] .fragment{grid-area:1/1;visibility:hidden}
-[data-vue="application-android"] .fragment.montre{visibility:visible}
-[data-vue="application-android"] .fragment p{font-size:16px;line-height:1.45;margin-bottom:14px;max-width:30rem}
-[data-vue="application-android"] .fragment pre{background:none;border-radius:0;padding:0;font-size:13px;line-height:1.5;white-space:pre-wrap;overflow:visible;color:var(--p-encre2)}
-[data-vue="application-android"] .fragment .l{display:block}
-[data-vue="application-android"] .fragment .l:empty::before{content:" "}
-[data-vue="application-android"] .fragment i{font-style:normal}
-[data-vue="application-android"] .fragment .balise{font-weight:500;color:var(--p-encre)}
-[data-vue="application-android"] .fragment .valeur{color:#6e2a06}
-[data-vue="application-android"] .chemin{border-top:1px solid var(--encre)}
+[data-vue="application-android"] .arbre ul{margin-left:14px;border-left:1px solid var(--p-filet);padding-left:10px}
+[data-vue="application-android"] .fragments{display:grid;margin-top:16px;padding-top:16px;border-top:1px solid var(--p-filet)}
+[data-vue="application-android"] .fragments p{grid-area:1/1;visibility:hidden;font-size:16px;line-height:1.5;max-width:30rem}
+[data-vue="application-android"] .volet.montre .fragments p.montre{visibility:visible}
+[data-vue="application-android"] .galerie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,2.6vw,40px);margin-top:32px}
+[data-vue="application-android"] .galerie button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+[data-vue="application-android"] .galerie img{width:100%;height:auto;border:7px solid #171b18;border-radius:clamp(20px,2.4vw,34px);background:#f5f5f5;transition:transform 240ms var(--courbe)}
+[data-vue="application-android"] .galerie button:hover img{transform:translateY(-4px)}
+[data-vue="application-android"] .galerie p{padding-top:16px;font-size:16px;line-height:1.45;color:var(--encre2)}
+[data-vue="application-android"] .galerie b{display:block;font-weight:600;font-size:18px;color:var(--encre)}
+[data-vue="application-android"] .chemin{border-top:1px solid var(--encre);margin-top:32px}
 [data-vue="application-android"] .chemin li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:4px 32px;align-items:baseline;padding-block:18px;border-bottom:1px solid var(--filet)}
-[data-vue="application-android"] .chemin li:last-child{border-bottom:0;padding-bottom:0}
 [data-vue="application-android"] .chemin b{font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.2;letter-spacing:-.015em}
 [data-vue="application-android"] .chemin p{color:var(--encre2)}
 [data-vue="application-android"] .chemin span{font:400 15px/1.5 var(--mono);text-align:right}
+[data-vue="application-android"] .vers{margin-top:32px}
+[data-vue="application-android"] .couches{margin-top:32px}
 @media (max-width:1000px){
   [data-vue="application-android"] .banc{grid-template-columns:minmax(0,1fr);padding-left:0}
-  [data-vue="application-android"] .banc .scene{order:0;min-height:0;height:clamp(400px,58vh,560px)}
-  [data-vue="application-android"] .inspecteur{border-right:0;border-top:1px solid var(--p-filet);padding:20px var(--marge)}
-  [data-vue="application-android"] .arbre,[data-vue="application-android"] .fragments{padding-right:0}
+  [data-vue="application-android"] .banc .scene{order:0;min-height:0;height:clamp(420px,60vh,580px)}
+  [data-vue="application-android"] .inspecteur{border-right:0;border-top:1px solid var(--p-filet);padding:16px var(--marge)}
+  [data-vue="application-android"] .onglets{margin-right:0}[data-vue="application-android"] .volets{padding-right:0}
   [data-vue="application-android"] .arbre button{min-height:44px}
 }
+@media (max-width:900px){[data-vue="application-android"] .galerie{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){
+  [data-vue="application-android"] .onglets button{font-size:15px}
   [data-vue="application-android"] .chemin li{grid-template-columns:minmax(0,1fr)}
   [data-vue="application-android"] .chemin span{text-align:left}
   [data-vue="application-android"] .arbre button{font-size:13px;padding-inline:8px}
-  [data-vue="application-android"] .donnees{gap:8px 20px}
-  [data-vue="application-android"] .donnee b{font-size:16px}
+  [data-vue="application-android"] .donnees{gap:8px 20px}[data-vue="application-android"] .donnee b{font-size:16px}
+  [data-vue="application-android"] .galerie img{border-width:5px;border-radius:22px}
 }
 </style>
-<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Une application Android, du code au Play Store</h1>
-<p class="chapeau">J’ai conçu et développé une application mobile, je l’ai publiée sur le Google Play Store, puis je l’ai fait connaître avec des campagnes Google&nbsp;Ads. Elle compte plusieurs centaines de téléchargements.</p></header>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1><img src="img/application-icone.webp" width="256" height="256" alt=""><span>PDF Slice &amp; Share, du code au Play&nbsp;Store</span></h1>
+<p class="chapeau">J’ai conçu, développé et publié une application Android qui extrait des pages d’un PDF, masque les informations sensibles et partage le résultat. Elle compte plus de 500&nbsp;téléchargements sur Google&nbsp;Play.</p></header>
 <dl class="cadre fiche">
-<div><dt>Langages</dt><dd>Kotlin et XML</dd></div>
-<div><dt>Publication</dt><dd>Google Play Store</dd></div>
-<div><dt>Contrôle de sécurité</dt><dd>Validée par Google Play Protect</dd></div>
-<div><dt>Diffusion</dt><dd>Plusieurs centaines de téléchargements</dd></div>
+<div><dt>Développement</dt><dd>Kotlin et Jetpack Compose</dd></div>
+<div><dt>Appareils</dt><dd>Téléphones et tablettes, dès Android&nbsp;10</dd></div>
+<div><dt>Publication</dt><dd><a href="https://play.google.com/store/apps/details?id=com.vykleapps.pdf_sliceshare&amp;hl=fr" target="_blank" rel="noopener">Google Play</a>, en français et en anglais</dd></div>
+<div><dt>Diffusion</dt><dd>Plus de 500&nbsp;téléchargements</dd></div>
 </dl>
 <figure class="plateau">
 <div class="banc">
-<div class="scene" data-scene="application-android-principale" data-affiche="img/vignette-application-android.jpg" role="img" aria-label="Un téléphone Android posé sur un support. Devant lui, les quatre couches de son écran sont alignées dans l’ordre : le fond, la barre du haut, la liste de cartes et le bouton d’ajout. Des tiges les portent et coulissent dans la base."></div>
+<div class="scene" data-scene="application-android-principale" data-affiche="img/vignette-application-android.jpg" role="img" aria-label="Un téléphone Android posé sur un support affiche l’application PDF Slice &amp; Share. Devant lui, les couches de l’écran choisi sont alignées : le fond, la barre du haut, le contenu et le bouton d’action."></div>
 <div class="inspecteur">
-<div class="arbre"><h2>Un écran Android est un empilement de vues</h2>
-<ul><li><button type="button" data-couche="racine">ConstraintLayout <span>fond</span></button>
-<ul>
-<li><button type="button" data-couche="barre">MaterialToolbar <span>barre</span></button></li>
-<li><button type="button" data-couche="liste">RecyclerView <span>liste</span></button>
-<ul><li><button type="button" data-couche="element">MaterialCardView <span>carte</span></button></li></ul></li>
-<li><button type="button" data-couche="bouton">FloatingActionButton <span>bouton</span></button></li>
-</ul></li></ul></div>
-<div class="fragments">
-<div class="fragment" data-fragment="racine"><p>Le fond de l’écran. Il place chaque vue par rapport aux autres, ce qui permet à l’interface de s’adapter à la taille du téléphone. Les mesures sont en dp, l’unité d’Android pour des écrans de finesses différentes.</p>
-<pre>&lt;androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"&gt;
-
-    &lt;!-- les autres vues --&gt;
-
-&lt;/androidx.constraintlayout.widget.ConstraintLayout&gt;</pre></div>
-<div class="fragment" data-fragment="barre"><p>La barre du haut&nbsp;: le titre de l’écran et ses actions, ici la recherche et un menu.</p>
-<pre>&lt;com.google.android.material.appbar.MaterialToolbar
-    android:id="@+id/toolbar"
-    android:layout_width="0dp"
-    android:layout_height="wrap_content"
-    android:fitsSystemWindows="true"
-    app:title="@string/notes"
-    app:menu="@menu/menu_notes"
-    app:layout_constraintTop_toTopOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintEnd_toEndOf="parent" /&gt;</pre></div>
-<div class="fragment" data-fragment="liste"><p>La liste qui défile. La carte qui sort par le haut repasse derrière, change de contenu et revient par le bas. Ici, sept cartes servent pour toute la liste.</p>
-<pre>&lt;androidx.recyclerview.widget.RecyclerView
-    android:id="@+id/liste"
-    android:layout_width="0dp"
-    android:layout_height="0dp"
-    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-    app:layout_constraintTop_toBottomOf="@id/toolbar"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintStart_toStartOf="parent"
-    app:layout_constraintEnd_toEndOf="parent" /&gt;</pre></div>
-<div class="fragment" data-fragment="element"><p>Un élément de la liste. Il est décrit une seule fois, dans son propre fichier, et répété pour chaque note.</p>
-<pre>&lt;com.google.android.material.card.MaterialCardView
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:layout_marginHorizontal="12dp"
-    android:layout_marginTop="12dp"&gt;
-
-    &lt;TextView
-        android:id="@+id/titre"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content" /&gt;
-
-&lt;/com.google.android.material.card.MaterialCardView&gt;</pre></div>
-<div class="fragment" data-fragment="bouton"><p>Le bouton de l’action principale. Il vient en dernier dans le fichier, donc il est dessiné par-dessus le reste.</p>
-<pre>&lt;com.google.android.material.floatingactionbutton.FloatingActionButton
-    android:id="@+id/ajouter"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_margin="16dp"
-    android:contentDescription="@string/ajouter"
-    app:srcCompat="@drawable/ic_add"
-    app:layout_constraintBottom_toBottomOf="parent"
-    app:layout_constraintEnd_toEndOf="parent" /&gt;</pre></div>
+<div class="onglets" role="group" aria-label="Écran affiché"><button type="button" data-ecran="accueil"><span>1</span>Ouvrir</button><button type="button" data-ecran="pages"><span>2</span>Choisir</button><button type="button" data-ecran="masque"><span>3</span>Masquer</button><button type="button" data-ecran="export"><span>4</span>Exporter</button></div>
+<div class="volets">
+<div class="volet" data-volet="accueil"><h2>Ouvrir un document</h2><p>On choisit un PDF sur le téléphone, ou on l’envoie depuis une autre application avec «&nbsp;Partager&nbsp;».</p>
+<ul class="arbre">
+<li><button type="button" data-couche="racine">Scaffold <span>fond</span></button></li>
+<li><button type="button" data-couche="barre">TopAppBar <span>barre</span></button></li>
+<li><button type="button" data-couche="contenu">Column <span>contenu</span></button></li>
+<li><button type="button" data-couche="action">Button <span>bouton</span></button></li></ul>
+<div class="fragments"><p data-fragment="racine">La structure de l’écran. Elle réserve la place de la barre, du contenu et de la bannière.</p>
+<p data-fragment="barre">Le nom de l’application, et l’accès aux fonctions Premium.</p>
+<p data-fragment="contenu">Les éléments sont empilés et centrés. L’ensemble s’adapte à la hauteur du téléphone ou de la tablette.</p>
+<p data-fragment="action">L’action principale, seule en couleur pleine. Elle ouvre le sélecteur de fichiers d’Android.</p></div></div>
+<div class="volet" data-volet="pages"><h2>Choisir les pages</h2><p>On touche les pages à garder, jusqu’à trois en version gratuite. Essayez sur les pages en 3D.</p>
+<ul class="arbre">
+<li><button type="button" data-couche="racine">Scaffold <span>fond</span></button></li>
+<li><button type="button" data-couche="barre">TopAppBar <span>barre</span></button></li>
+<li><button type="button" data-couche="grille">LazyVerticalGrid <span>grille</span></button><ul><li><button type="button" data-couche="page">Card <span>page</span></button></li></ul></li>
+<li><button type="button" data-couche="action">ExtendedFloatingActionButton <span>bouton</span></button></li></ul>
+<div class="fragments"><p data-fragment="racine">La même structure sur chaque écran&nbsp;: les repères ne bougent pas quand on avance.</p>
+<p data-fragment="barre">Le titre compte les pages choisies. Le bouton de masquage n’apparaît qu’après une sélection.</p>
+<p data-fragment="grille">Seules les pages visibles sont calculées, ce qui garde la grille légère même avec un long document.</p>
+<p data-fragment="page">Une page au format A4. Choisie, elle recule légèrement, prend un cadre bleu et une coche.</p>
+<p data-fragment="action">Il flotte au-dessus de la grille et annonce combien de pages seront extraites.</p></div></div>
+<div class="volet" data-volet="masque"><h2>Masquer une information</h2><p>On trace un rectangle du doigt sur ce qui doit rester privé. Il peut être noir, blanc ou pixelisé.</p>
+<ul class="arbre">
+<li><button type="button" data-couche="racine">Scaffold <span>fond</span></button></li>
+<li><button type="button" data-couche="barre">TopAppBar <span>barre</span></button></li>
+<li><button type="button" data-couche="document">Image <span>page</span></button><ul><li><button type="button" data-couche="zone">Canvas <span>masque</span></button></li></ul></li>
+<li><button type="button" data-couche="action">ExtendedFloatingActionButton <span>bouton</span></button></li></ul>
+<div class="fragments"><p data-fragment="racine">Il porte les trois styles de masque et, en bas, les miniatures des pages choisies.</p>
+<p data-fragment="barre">Annuler la dernière zone ou tout effacer, d’une seule touche.</p>
+<p data-fragment="document">La page est affichée en image. On zoome à deux doigts pour viser juste.</p>
+<p data-fragment="zone">Le rectangle suit le doigt. À l’export, la page devient une image&nbsp;: le texte masqué n’est plus dans le fichier.</p>
+<p data-fragment="action">Il enregistre les zones de la page et revient à la sélection.</p></div></div>
+<div class="volet" data-volet="export"><h2>Exporter et partager</h2><p>On obtient un PDF réduit aux pages utiles, ou une image par page, prêt à envoyer.</p>
+<ul class="arbre">
+<li><button type="button" data-couche="racine">Scaffold <span>fond</span></button></li>
+<li><button type="button" data-couche="barre">TopAppBar <span>barre</span></button></li>
+<li><button type="button" data-couche="format">Button <span>format</span></button></li>
+<li><button type="button" data-couche="resume">Surface <span>résumé</span></button></li>
+<li><button type="button" data-couche="action">Button <span>bouton</span></button></li></ul>
+<div class="fragments"><p data-fragment="racine">Un écran court, une seule décision&nbsp;: le format.</p>
+<p data-fragment="barre">La flèche ramène à la sélection sans la perdre.</p>
+<p data-fragment="format">Le PDF garde un texte sélectionnable. Le PNG donne une image par page.</p>
+<p data-fragment="resume">Pages, qualité, format et filigrane sont rappelés avant l’envoi.</p>
+<p data-fragment="action">Le fichier est créé sur le téléphone, puis le menu de partage d’Android s’ouvre.</p></div></div>
 </div></div></div>
 <div class="cadre"><div class="reglages" data-reglages="application-android-principale"></div>
-<figcaption class="legende">Exemple d’écran&nbsp;: un carnet de notes, pour montrer comment les vues s’empilent.</figcaption></div>
+<figcaption class="legende">L’interface de l’application, séparée en couches. Les dimensions sont en dp, l’unité d’Android pour les écrans.</figcaption></div>
 </figure>
-<section class="cadre bloc"><h2 style="margin-bottom:32px">Ce que j’ai fait</h2>
-<ol class="chemin">
-<li><b>Concevoir et développer</b><p>J’ai développé l’application en Kotlin et en XML. Le XML décrit les écrans, le Kotlin programme leur comportement.</p><span>Kotlin, XML</span></li>
-<li><b>Publier</b><p>Je l’ai mise en ligne sur le Play Store. La Google Play Console est l’outil qui sert à y déposer une application.</p><span>Google Play Console</span></li>
-<li><b>Passer le contrôle</b><p>Play Protect est le service de Google qui recherche les applications dangereuses. Mon application est validée par ce service.</p><span>Google Play Protect</span></li>
-<li><b>Faire connaître</b><p>J’ai créé des campagnes publicitaires, puis je les ai optimisées pour attirer des utilisateurs et renforcer leur engagement.</p><span>Google Ads</span></li>
+<section class="cadre bloc"><h2>L’application en quatre écrans</h2>
+<div class="galerie">
+<div><button type="button" data-agrandir="application" data-titre="Accueil" data-texte="Un document en deux gestes." aria-label="Agrandir : Accueil"><img src="img/application-fr-accueil.webp" width="1080" height="2400" loading="lazy" alt="Écran d’accueil : un dossier, le bouton Ouvrir un PDF et le bouton Fichiers récents."></button><p><b>Accueil</b>Un document en deux gestes.</p></div>
+<div><button type="button" data-agrandir="application" data-titre="Sélection" data-texte="Les pages choisies se voient d’un coup d’œil." aria-label="Agrandir : Sélection"><img src="img/application-fr-pages.webp" width="1080" height="2400" loading="lazy" alt="Écran de sélection : six miniatures de pages, trois choisies avec un cadre bleu, et le bouton Extraire 3 pages."></button><p><b>Sélection</b>Les pages choisies se voient d’un coup d’œil.</p></div>
+<div><button type="button" data-agrandir="application" data-titre="Masquage" data-texte="Téléphone et IBAN cachés avant l’envoi." aria-label="Agrandir : Masquage"><img src="img/application-fr-masque.webp" width="1080" height="2400" loading="lazy" alt="Écran de masquage : un rectangle noir couvre le téléphone et l’IBAN d’un contrat."></button><p><b>Masquage</b>Téléphone et IBAN cachés avant l’envoi.</p></div>
+<div><button type="button" data-agrandir="application" data-titre="Export" data-texte="Le résultat est annoncé avant d’être créé." aria-label="Agrandir : Export"><img src="img/application-fr-export.webp" width="1080" height="2400" loading="lazy" alt="Écran d’export : choix entre PDF et images PNG, résumé et bouton Exporter et partager."></button><p><b>Export</b>Le résultat est annoncé avant d’être créé.</p></div>
+</div></section>
+<section class="cadre bloc"><h2 style="margin-bottom:32px">Trois choix techniques</h2>
+<div class="tiers">
+<div class="point"><h3>Une finesse par usage</h3><p>Une page est calculée à 120&nbsp;points par pouce pour la grille, 200 pour un partage courant et 300 pour l’impression. L’écran reste fluide, le fichier final reste net.</p></div>
+<div class="point"><h3>Un masque sans retour possible</h3><p>Poser un rectangle sur un PDF laisse souvent le texte dessous. Ici, une page masquée est convertie en image avant l’export&nbsp;: il n’y a plus rien à récupérer.</p></div>
+<div class="point"><h3>Les documents restent sur le téléphone</h3><p>L’ouverture, le masquage et l’export se font sur l’appareil. Aucun PDF n’est envoyé sur un serveur.</p></div>
+</div></section>
+<section class="cadre bloc"><h2>Une architecture en quatre couches</h2>
+<ol class="etapes couches">
+<li><b>Interface</b>Les écrans, en Jetpack Compose et Material&nbsp;3.</li>
+<li><b>État</b>Un ViewModel garde la sélection et décide de ce qui est permis.</li>
+<li><b>Métier</b>L’extraction, le masquage et l’export, avec PDFBox.</li>
+<li><b>Données</b>La lecture des pages avec PdfRenderer, les fichiers récents et le quota du jour.</li>
 </ol></section>
+<section class="cadre bloc"><h2>Du code au Play Store</h2>
+<ol class="chemin">
+<li><b>Concevoir</b><p>J’ai conçu le parcours et les écrans, puis je les ai programmés en Kotlin, pour téléphone et tablette.</p><span>Kotlin, Compose</span></li>
+<li><b>Publier</b><p>Je l’ai mise en ligne sur le Play Store, avec sa fiche en français et en anglais. Elle est validée par Google Play Protect.</p><span>Google Play Console</span></li>
+<li><b>Financer</b><p>Trois extractions sont gratuites chaque jour. Trois courtes publicités ouvrent 24&nbsp;heures d’accès complet, sans paiement.</p><span>AdMob</span></li>
+<li><b>Faire connaître</b><p>J’ai créé et ajusté des campagnes publicitaires pour attirer les premiers utilisateurs.</p><span>Google Ads</span></li>
+<li><b>Suivre</b><p>Les erreurs remontent automatiquement, ce qui me permet de corriger puis de proposer la mise à jour dans l’application.</p><span>Firebase Crashlytics</span></li>
+</ol>
+<p class="vers"><a class="bouton bouton--fort" href="https://play.google.com/store/apps/details?id=com.vykleapps.pdf_sliceshare&amp;hl=fr" target="_blank" rel="noopener">Voir sur Google Play</a></p></section>
 <a class="cadre suite" href="#codes-mrz"><span>Projet suivant</span><strong>Codes MRZ</strong></a>
 </article>
 
@@ -2437,5 +2484,6 @@
 <script src="js/scenes/mclaren.js"></script>
 <script src="js/scenes/prevision-lstm.js"></script>
 <script src="js/site.js"></script>
+<script src="js/visionneuse.js"></script>
 </body>
 </html>
