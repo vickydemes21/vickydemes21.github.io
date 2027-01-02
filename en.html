@@ -119,7 +119,7 @@
 <a class="tuile pleine" href="#nova-05"><img src="img/vignette-nova-05.jpg" alt="The KUKA iiwa arm on its mount on the seabed, facing a bottle and obstacles" loading="lazy"><h3>NOVA_05, underwater arm</h3><p>A seven-axis KUKA arm learns to reach a piece of debris on the seabed while avoiding obstacles. 99% success rate at peak, in simulation.</p></a>
 <a class="tuile g7" href="#drone"><img src="img/vignette-drone.jpg" alt="A drone flies between gray pillars toward a landing pad" loading="lazy"><h3>Autonomous drone navigation</h3><p>A simulated drone learns to reach its landing pad among 213&nbsp;pillars, with no map.</p></a>
 <a class="tuile g5" href="#lecteur-de-panneaux"><img src="img/vignette-lecteur-de-panneaux.jpg" alt="A miniature vehicle with a camera in front of a 70 speed limit sign, on a model track" loading="lazy"><h3>Sign-reading vehicle</h3><p>A miniature car reads road signs and sets its own speed.</p></a>
-<a class="tuile g4" href="#bras-6-axes"><img src="img/vignette-bras-6-axes.jpg" alt="A green and red 3D-printed robot arm holds a yellow cube" loading="lazy"><h3>Six-axis arm</h3><p>3D-printed, driven by an Arduino, modeled with its kinematic equations.</p></a>
+<a class="tuile g4" href="#bras-6-axes"><img src="img/vignette-bras-6-axes.jpg" alt="A green and red 3D-printed robot arm holds a yellow cube" loading="lazy"><h3>Six-axis arm</h3><p>3D-printed, driven by an Arduino, modeled with the Denavit-Hartenberg method.</p></a>
 <a class="tuile g4" href="#automate-ascenseur"><img src="img/vignette-automate-ascenseur.jpg" alt="Orange four-level elevator model wired to a PLC, in front of a screen showing the Grafcet" loading="lazy"><h3>PLC-controlled elevator</h3><p>A four-level model run by a 47-step program.</p></a>
 <a class="tuile g4" href="#suiveur-de-mur"><img src="img/vignette-suiveur-de-mur.jpg" alt="A small robot with yellow wheels drives along a wall" loading="lazy"><h3>Wall-following robot</h3><p>It follows a wall with two ultrasonic sensors and steers around obstacles.</p></a>
 <a class="tuile g7" href="#robot-telecommande"><img src="img/vignette-robot-telecommande.jpg" alt="A small robot with yellow wheels and the phone that drives it, with its camera feed on screen" loading="lazy"><h3>Remote-controlled robot with an Android app</h3><p>An app drives the robot remotely, shows its camera feed and mirrors its tilt in 3D.</p></a>
@@ -132,7 +132,7 @@
 <div class="mur">
 <a class="tuile g4" href="#pub-jus"><img src="img/vignette-pub-jus.jpg" alt="A bottle of mango juice floats among mangoes, leaves and ice cubes on a yellow background" loading="lazy"><h3>Mango juice commercial</h3><p>A floating bottle, ice cubes, mangoes: 15&nbsp;seconds of CGI.</p></a>
 <a class="tuile g4" href="#mclaren"><img src="img/vignette-mclaren.jpg" alt="A white McLaren race car in an open-sided tunnel" loading="lazy"><h3>McLaren in CGI</h3><p>A race car on the road and through a tunnel, animated and filmed in Blender.</p></a>
-<a class="tuile g4" href="#prevision-lstm"><img src="img/vignette-prevision-lstm.jpg" alt="An imaginary machine probes a stock price curve cut out in relief" loading="lazy"><h3>Stock forecasting with an LSTM</h3><p>A recurrent network against three stocks of varying volatility.</p></a>
+<a class="tuile g4" href="#prevision-lstm"><img src="img/vignette-prevision-lstm.jpg" alt="An imaginary machine probes a stock price curve cut out in relief" loading="lazy"><h3>Stock forecasting with an LSTM</h3><p>A recurrent neural network, evaluated on three stocks of varying volatility.</p></a>
 <div class="perso"><h3>Also, personal projects</h3><ul>
 <li><b>Radio-controlled car</b><span>Robotics</span></li>
 <li><b>Trading bot</b><span>Finance</span></li>
@@ -213,6 +213,8 @@
 
 [data-vue="nova-05"] :is(.archi,.resultats) .tete-s{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 64px;align-items:end}
 [data-vue="nova-05"] .tete-s p{max-width:44rem}
+[data-vue="nova-05"] .archi .tete-s{align-items:start}
+[data-vue="nova-05"] .intro-archi p+p{margin-top:12px}
 [data-vue="nova-05"] .graphe .axe{stroke:var(--encre)}
 [data-vue="nova-05"] .graphe .pic{stroke:var(--encre3);stroke-dasharray:5 4}
 [data-vue="nova-05"] .graphe .viseur{stroke:var(--encre)}
@@ -386,7 +388,7 @@
 <header class="cadre tete">
 <a class="retour" href="#projets">All projects</a>
 <h1>Guiding an underwater arm <span style="white-space:nowrap">around obstacles</span></h1>
-<p class="chapeau">On the seabed, a camera sees poorly and the current pushes on the arm. With NOVA_05, I designed the controller for a seven-axis arm and trained it in simulation: it navigates by sonar to reach a piece of debris while avoiding obstacles.</p>
+<p class="chapeau">Underwater, turbidity limits camera vision and the current disturbs motion. NOVA_05 is the hybrid controller I designed and trained in simulation for a seven-axis arm. It combines reinforcement learning and inverse kinematics to reach a piece of debris while avoiding the obstacles detected by sonar.</p>
 </header>
 <dl class="cadre fiche">
 <div><dt>Period</dt><dd>February to June 2026</dd></div>
@@ -404,15 +406,15 @@
 
 <section class="plateau plateau--eau etat"><div class="cadre">
 <div class="etat-tete">
-<h2>What the agent sees</h2>
-<p>Ten times per second, the scene is summarized by these bars. For the gripper and for the elbow, the agent receives the five closest echoes: a distance (bright bar) with 5% noise, then a direction (three dim bars). It does not know the arm’s joint angles. Manipulability only warns it when a singular posture is near, where the arm loses a direction of motion.</p>
+<h2>What the agent observes</h2>
+<p>Ten times per second, the scene is summarized by these bars. For the gripper and for the elbow, the agent receives the five closest echoes: a distance (bright bar) with 5% noise, then a direction (three dim bars). It does not know the arm’s joint angles. Manipulability only tells it whether a singularity is near, a configuration where the arm loses a direction of motion.</p>
 </div>
 <div class="vecteur" id="nova-etat" role="img" aria-label="Live state vector: 3 values for the offset to the target, 20 values for the echoes seen from the gripper, 20 values for the echoes seen from the elbow, 1 manipulability value and 3 values for the previous action."></div>
 </div></section>
 
 <section class="cadre bloc films">
 <div class="tete-s"><h2>The project in Isaac Sim</h2>
-<p>A SAC agent reaches one target after another in the simulator, between a panel and blocks, some of which move.</p></div>
+<p>The trained agent reaches one target after another in the simulator, between a panel and blocks, some of which move.</p></div>
 <figure><video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/nova-05-video-evitement.jpg" data-src="video/nova-05-evitement.mp4" aria-label="In Isaac Sim, the KUKA arm reaches one red target after another between a large panel and dark blocks."></video>
 <ul class="points"><li><i style="background:#e0201b"></i>the target</li><li><i style="background:#1fc21f"></i>the point the agent chooses to aim for</li></ul></figure>
 </section>
@@ -422,7 +424,7 @@
 <h2>A sonar to replace the camera</h2>
 <div>
 <p>Murky water absorbs and scatters light. So I ruled out optical sensors: the arm detects obstacles with two sonars, one on the gripper and one on the elbow. In Isaac Sim, a scanning rangefinder plays that role.</p>
-<p>A sonar is noisy and the obstacles move: a trajectory computed in advance is not enough. A neural network alone does not guarantee a precise motion either. So I split the two roles: the network chooses which way to go, and a computation executes the motion.</p>
+<p>Sonar measurements are noisy and the obstacles move: a trajectory computed in advance is not enough. A neural network alone can adapt, but it does not guarantee a precise motion. I therefore chose a hybrid architecture that separates the two roles: the network plans the way through, and inverse kinematics executes the motion.</p>
 </div>
 <p class="portee">NOVA_05 is the planning and control module of NAUTILUS, a project for the autonomous collection of underwater debris. There, the KUKA iiwa serves as a seven-axis model for developing the controller in simulation.</p>
 </div>
@@ -433,14 +435,14 @@
 </section>
 
 <section class="cadre bloc archi" id="nova-archi">
-<div class="tete-s"><h2>Three layers, from choice to motion</h2>
-<p>A neural network chooses the point to aim for. A geometric computation brings the gripper there, and a second one keeps the arm in a good posture. Open a layer to see what it receives, what it does with it and what it outputs.</p></div>
+<div class="tete-s"><h2>A three-layer architecture</h2>
+<div class="intro-archi"><p>The agent chooses the point to aim for, inverse kinematics brings the gripper there, and a null-space projection keeps the arm in a favorable configuration.</p><p>The agent is a neural network trained with SAC, Soft Actor-Critic, a reinforcement learning algorithm. A first network, the actor, chooses the action; others, the critics, estimate the reward it will earn. SAC seeks to maximize that reward while keeping its actions varied, which sustains exploration.</p><p>Open a layer to see what it receives, what it does with it and what it outputs.</p></div></div>
 <div class="schema">
 <div class="bl b-e"><b>Measured state</b><span>47&nbsp;numbers for the agent, seven angles for the computations</span></div>
 <i class="fl f-1" aria-hidden="true"></i>
 <button type="button" class="bl st b-1" aria-expanded="true" aria-controls="nova-st1" data-s="1"><em>1</em><b>The SAC agent</b><span>chooses the aim point</span><small>1&nbsp;decision</small></button>
 <div class="vol" id="nova-st1" data-s="1">
-<div><h3>Inputs</h3><ul><li>Offset to the target: 3&nbsp;numbers</li><li>Echoes seen from the gripper: 20</li><li>Echoes seen from the elbow: 20</li><li>Manipulability, the distance to singular postures: 1</li><li>Previous action: 3</li></ul></div>
+<div><h3>Inputs</h3><ul><li>Offset to the target: 3&nbsp;numbers</li><li>Echoes seen from the gripper: 20</li><li>Echoes seen from the elbow: 20</li><li>Manipulability, the distance to singularities: 1</li><li>Previous action: 3</li></ul></div>
 <div><h3>Processing</h3><svg viewBox="0 0 270 164" role="img" aria-label="Neural network: 47 inputs, two layers of 256 neurons, 3 outputs."><path class="voile" d="M37 54.1L98 10.0V118.0L37 73.9z"/><path class="voile" d="M107 10.0L168 10.0V118.0L107 118.0z"/><path class="voile" d="M177 10.0L234 62.5V65.5L177 118.0z"/><rect class="plein" x="28" y="54.1" width="9" height="19.8"/><text class="fort" x="32.5" y="138" text-anchor="middle">47</text><text x="32.5" y="156" text-anchor="middle">values</text><rect class="plein" x="98" y="10.0" width="9" height="108.0"/><text class="fort" x="102.5" y="138" text-anchor="middle">256</text><rect class="plein" x="168" y="10.0" width="9" height="108.0"/><text class="fort" x="172.5" y="138" text-anchor="middle">256</text><text x="137.5" y="156" text-anchor="middle">neurons</text><rect class="plein" x="234" y="62.5" width="9" height="3.0"/><text class="fort" x="238.5" y="138" text-anchor="middle">3</text><text x="238.5" y="156" text-anchor="middle">x, y, z</text></svg><p>Two hidden layers of 256&nbsp;neurons. Their weights come from training, by trial and error, with the SAC algorithm.</p></div>
 <div><h3>Output</h3><p>A detour of at most 10&nbsp;cm in x, in y and in z. Added to the target, it gives the aim point:</p><p class="mono">X<sub>aim</sub> = X<sub>target</sub> + ΔX</p><p>The agent never commands the motors.</p></div>
 </div>
@@ -448,14 +450,14 @@
 <button type="button" class="bl st b-2" aria-expanded="false" aria-controls="nova-st2" data-s="2"><em>2</em><b>Inverse kinematics</b><span>brings the gripper to the aim point</span><small>4&nbsp;corrections per&nbsp;decision</small></button>
 <div class="vol" id="nova-st2" data-s="2" hidden>
 <div><h3>Inputs</h3><ul><li>Aim point chosen by the agent</li><li>Gripper orientation to hold</li><li>Angles of the seven axes</li></ul></div>
-<div><h3>Processing</h3><svg viewBox="0 0 270 164" role="img" aria-label="Table of the Jacobian in the rest posture: 6 rows for the motion of the gripper, 7 columns for the axes. A dark cell marks an axis with a strong effect."><text x="102.0" y="13" text-anchor="middle">A1</text><text x="128.0" y="13" text-anchor="middle">A2</text><text x="154.0" y="13" text-anchor="middle">A3</text><text x="180.0" y="13" text-anchor="middle">A4</text><text x="206.0" y="13" text-anchor="middle">A5</text><text x="232.0" y="13" text-anchor="middle">A6</text><text x="258.0" y="13" text-anchor="middle">A7</text><text x="80" y="36" text-anchor="end">linear x</text><rect class="case" x="90" y="22" width="24" height="19"/><rect class="case" x="116" y="22" width="24" height="19"/><rect class="plein" x="116" y="22" width="24" height="19" opacity="0.37"/><rect class="case" x="142" y="22" width="24" height="19"/><rect class="case" x="168" y="22" width="24" height="19"/><rect class="plein" x="168" y="22" width="24" height="19" opacity="0.41"/><rect class="case" x="194" y="22" width="24" height="19"/><rect class="case" x="220" y="22" width="24" height="19"/><rect class="plein" x="220" y="22" width="24" height="19" opacity="0.28"/><rect class="case" x="246" y="22" width="24" height="19"/><text x="80" y="57" text-anchor="end">y</text><rect class="case" x="90" y="43" width="24" height="19"/><rect class="plein" x="90" y="43" width="24" height="19" opacity="1.00"/><rect class="case" x="116" y="43" width="24" height="19"/><rect class="case" x="142" y="43" width="24" height="19"/><rect class="plein" x="142" y="43" width="24" height="19" opacity="0.84"/><rect class="case" x="168" y="43" width="24" height="19"/><rect class="case" x="194" y="43" width="24" height="19"/><rect class="plein" x="194" y="43" width="24" height="19" opacity="0.25"/><rect class="case" x="220" y="43" width="24" height="19"/><rect class="case" x="246" y="43" width="24" height="19"/><text x="80" y="78" text-anchor="end">z</text><rect class="case" x="90" y="64" width="24" height="19"/><rect class="case" x="116" y="64" width="24" height="19"/><rect class="plein" x="116" y="64" width="24" height="19" opacity="1.00"/><rect class="case" x="142" y="64" width="24" height="19"/><rect class="case" x="168" y="64" width="24" height="19"/><rect class="plein" x="168" y="64" width="24" height="19" opacity="0.77"/><rect class="case" x="194" y="64" width="24" height="19"/><rect class="case" x="220" y="64" width="24" height="19"/><rect class="plein" x="220" y="64" width="24" height="19" opacity="0.21"/><rect class="case" x="246" y="64" width="24" height="19"/><text x="80" y="105" text-anchor="end">rotation x</text><rect class="case" x="90" y="91" width="24" height="19"/><rect class="case" x="116" y="91" width="24" height="19"/><rect class="case" x="142" y="91" width="24" height="19"/><rect class="plein" x="142" y="91" width="24" height="19" opacity="0.46"/><rect class="case" x="168" y="91" width="24" height="19"/><rect class="case" x="194" y="91" width="24" height="19"/><rect class="plein" x="194" y="91" width="24" height="19" opacity="0.98"/><rect class="case" x="220" y="91" width="24" height="19"/><rect class="case" x="246" y="91" width="24" height="19"/><rect class="plein" x="246" y="91" width="24" height="19" opacity="0.57"/><text x="80" y="126" text-anchor="end">y</text><rect class="case" x="90" y="112" width="24" height="19"/><rect class="case" x="116" y="112" width="24" height="19"/><rect class="plein" x="116" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="142" y="112" width="24" height="19"/><rect class="case" x="168" y="112" width="24" height="19"/><rect class="plein" x="168" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="194" y="112" width="24" height="19"/><rect class="case" x="220" y="112" width="24" height="19"/><rect class="plein" x="220" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="246" y="112" width="24" height="19"/><text x="80" y="147" text-anchor="end">z</text><rect class="case" x="90" y="133" width="24" height="19"/><rect class="plein" x="90" y="133" width="24" height="19" opacity="1.00"/><rect class="case" x="116" y="133" width="24" height="19"/><rect class="case" x="142" y="133" width="24" height="19"/><rect class="plein" x="142" y="133" width="24" height="19" opacity="0.93"/><rect class="case" x="168" y="133" width="24" height="19"/><rect class="case" x="194" y="133" width="24" height="19"/><rect class="plein" x="194" y="133" width="24" height="19" opacity="0.32"/><rect class="case" x="220" y="133" width="24" height="19"/><rect class="case" x="246" y="133" width="24" height="19"/><rect class="plein" x="246" y="133" width="24" height="19" opacity="0.87"/></svg><p>The Jacobian J tells how much each axis moves the gripper (here at rest, darker for a stronger effect). It is inverted to find the velocities needed. The damping λ&nbsp;=&nbsp;0.05 keeps them from blowing up near singular postures:</p><p class="mono">J<sup>†</sup> = J<sup>T</sup>(JJ<sup>T</sup> + λ²I)<sup>−1</sup></p></div>
+<div><h3>Processing</h3><svg viewBox="0 0 270 164" role="img" aria-label="Table of the Jacobian in the rest posture: 6 rows for the motion of the gripper, 7 columns for the axes. A dark cell marks an axis with a strong effect."><text x="102.0" y="13" text-anchor="middle">A1</text><text x="128.0" y="13" text-anchor="middle">A2</text><text x="154.0" y="13" text-anchor="middle">A3</text><text x="180.0" y="13" text-anchor="middle">A4</text><text x="206.0" y="13" text-anchor="middle">A5</text><text x="232.0" y="13" text-anchor="middle">A6</text><text x="258.0" y="13" text-anchor="middle">A7</text><text x="80" y="36" text-anchor="end">linear x</text><rect class="case" x="90" y="22" width="24" height="19"/><rect class="case" x="116" y="22" width="24" height="19"/><rect class="plein" x="116" y="22" width="24" height="19" opacity="0.37"/><rect class="case" x="142" y="22" width="24" height="19"/><rect class="case" x="168" y="22" width="24" height="19"/><rect class="plein" x="168" y="22" width="24" height="19" opacity="0.41"/><rect class="case" x="194" y="22" width="24" height="19"/><rect class="case" x="220" y="22" width="24" height="19"/><rect class="plein" x="220" y="22" width="24" height="19" opacity="0.28"/><rect class="case" x="246" y="22" width="24" height="19"/><text x="80" y="57" text-anchor="end">y</text><rect class="case" x="90" y="43" width="24" height="19"/><rect class="plein" x="90" y="43" width="24" height="19" opacity="1.00"/><rect class="case" x="116" y="43" width="24" height="19"/><rect class="case" x="142" y="43" width="24" height="19"/><rect class="plein" x="142" y="43" width="24" height="19" opacity="0.84"/><rect class="case" x="168" y="43" width="24" height="19"/><rect class="case" x="194" y="43" width="24" height="19"/><rect class="plein" x="194" y="43" width="24" height="19" opacity="0.25"/><rect class="case" x="220" y="43" width="24" height="19"/><rect class="case" x="246" y="43" width="24" height="19"/><text x="80" y="78" text-anchor="end">z</text><rect class="case" x="90" y="64" width="24" height="19"/><rect class="case" x="116" y="64" width="24" height="19"/><rect class="plein" x="116" y="64" width="24" height="19" opacity="1.00"/><rect class="case" x="142" y="64" width="24" height="19"/><rect class="case" x="168" y="64" width="24" height="19"/><rect class="plein" x="168" y="64" width="24" height="19" opacity="0.77"/><rect class="case" x="194" y="64" width="24" height="19"/><rect class="case" x="220" y="64" width="24" height="19"/><rect class="plein" x="220" y="64" width="24" height="19" opacity="0.21"/><rect class="case" x="246" y="64" width="24" height="19"/><text x="80" y="105" text-anchor="end">rotation x</text><rect class="case" x="90" y="91" width="24" height="19"/><rect class="case" x="116" y="91" width="24" height="19"/><rect class="case" x="142" y="91" width="24" height="19"/><rect class="plein" x="142" y="91" width="24" height="19" opacity="0.46"/><rect class="case" x="168" y="91" width="24" height="19"/><rect class="case" x="194" y="91" width="24" height="19"/><rect class="plein" x="194" y="91" width="24" height="19" opacity="0.98"/><rect class="case" x="220" y="91" width="24" height="19"/><rect class="case" x="246" y="91" width="24" height="19"/><rect class="plein" x="246" y="91" width="24" height="19" opacity="0.57"/><text x="80" y="126" text-anchor="end">y</text><rect class="case" x="90" y="112" width="24" height="19"/><rect class="case" x="116" y="112" width="24" height="19"/><rect class="plein" x="116" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="142" y="112" width="24" height="19"/><rect class="case" x="168" y="112" width="24" height="19"/><rect class="plein" x="168" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="194" y="112" width="24" height="19"/><rect class="case" x="220" y="112" width="24" height="19"/><rect class="plein" x="220" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="246" y="112" width="24" height="19"/><text x="80" y="147" text-anchor="end">z</text><rect class="case" x="90" y="133" width="24" height="19"/><rect class="plein" x="90" y="133" width="24" height="19" opacity="1.00"/><rect class="case" x="116" y="133" width="24" height="19"/><rect class="case" x="142" y="133" width="24" height="19"/><rect class="plein" x="142" y="133" width="24" height="19" opacity="0.93"/><rect class="case" x="168" y="133" width="24" height="19"/><rect class="case" x="194" y="133" width="24" height="19"/><rect class="plein" x="194" y="133" width="24" height="19" opacity="0.32"/><rect class="case" x="220" y="133" width="24" height="19"/><rect class="case" x="246" y="133" width="24" height="19"/><rect class="plein" x="246" y="133" width="24" height="19" opacity="0.87"/></svg><p>The Jacobian J tells how much each axis moves the gripper (here at rest, darker for a stronger effect). It is inverted to find the velocities needed. The damping λ&nbsp;=&nbsp;0.05 keeps them bounded near singularities:</p><p class="mono">J<sup>†</sup> = J<sup>T</sup>(JJ<sup>T</sup> + λ²I)<sup>−1</sup></p></div>
 <div><h3>Output</h3><p>A velocity for each of the seven axes. The sum with layer&nbsp;3 is capped at 5&nbsp;rad/s.</p></div>
 </div>
 <i class="fl f-3" aria-hidden="true"></i>
 <button type="button" class="bl st b-3" aria-expanded="false" aria-controls="nova-st3" data-s="3"><em>3</em><b>The null space</b><span>brings the arm back to a good posture</span><small>4&nbsp;corrections per&nbsp;decision</small></button>
 <div class="vol" id="nova-st3" data-s="3" hidden>
 <div><h3>Inputs</h3><ul><li>Angles of the seven axes</li><li>Rest posture, elbow up</li></ul></div>
-<div><h3>Processing</h3><svg viewBox="0 0 270 164" role="img" aria-label="Arm seen from the side in its rest posture, elbow up."><path class="trait" d="M62 150H232"/><path class="membre" d="M100.0 150.0L100.0 90.2L126.5 25.3L195 41.3L206.4 60.3"/><circle class="axe-c" cx="100.0" cy="90.2" r="5.5"/><circle class="axe-c" cx="126.5" cy="25.3" r="5.5"/><circle class="axe-c" cx="195" cy="41.3" r="5.5"/><text x="86" y="95" text-anchor="end">A2 23°</text><text class="fort" x="112" y="28" text-anchor="end">elbow, A4 −80°</text><text x="209" y="41">A6 46°</text><text x="218" y="76">gripper</text></svg><p>The deviation from this posture goes through the filter I&nbsp;−&nbsp;J<sup>†</sup>J: it keeps only the motions that leave the gripper almost still.</p></div>
+<div><h3>Processing</h3><svg viewBox="0 0 270 164" role="img" aria-label="Arm seen from the side in its rest posture, elbow up."><path class="trait" d="M62 150H232"/><path class="membre" d="M100.0 150.0L100.0 90.2L126.5 25.3L195 41.3L206.4 60.3"/><circle class="axe-c" cx="100.0" cy="90.2" r="5.5"/><circle class="axe-c" cx="126.5" cy="25.3" r="5.5"/><circle class="axe-c" cx="195" cy="41.3" r="5.5"/><text x="86" y="95" text-anchor="end">A2 23°</text><text class="fort" x="112" y="28" text-anchor="end">elbow, A4 −80°</text><text x="209" y="41">A6 46°</text><text x="218" y="76">gripper</text></svg><p>The deviation from this posture goes through the projector I&nbsp;−&nbsp;J<sup>†</sup>J: it keeps only the motions that leave the gripper almost still.</p></div>
 <div><h3>Output</h3><p>A velocity added to that of layer&nbsp;2, with a gain α&nbsp;=&nbsp;0.5.</p><p>Avoidance is left to the agent, thanks to the echoes seen from the elbow.</p></div>
 </div>
 <i class="fl f-4" aria-hidden="true"><span>axis velocities</span></i>
@@ -470,23 +472,24 @@
 
 <figure class="plateau plateau--ciel nul"><div class="cadre">
 <div class="cote-texte">
-<h2>Moving the elbow without moving the gripper</h2>
-<p>Keep a fingertip on a table: your elbow can still move up and down. Positioning and orienting the gripper takes six degrees of freedom, and this arm has&nbsp;seven.</p>
-<p>The remaining one lets the elbow sweep an arc without disturbing the gripper: several axes rotate together and cancel each other out. That is the null space. NOVA_05 uses it to bring the arm back toward its rest posture while the gripper follows its path.</p>
+<h2>The null space: making use of the arm’s redundancy</h2>
+<p>Positioning and orienting the gripper takes six degrees of freedom: three in translation and three in rotation. The KUKA iiwa has seven axes. It is therefore redundant: within its joint limits, it can generally reach the same gripper pose through infinitely many configurations.</p>
+<p>The joint motions that cancel each other out and leave the gripper still form the null space of the Jacobian, the matrix that relates joint velocities to gripper velocity. Within that space, the elbow sweeps an arc around the shoulder-wrist axis.</p>
+<p>NOVA_05 uses it for a secondary task: bringing the arm back toward its rest posture. Tracking the aim point remains the primary task, and the damping in the computation adds only a very small error.</p>
 <ul class="nul-axes" id="nova-axes" aria-label="Angles of the seven axes, live"></ul>
 </div>
 <div class="scene" data-scene="nova-05-espace-nul" role="img" aria-label="Seven-axis arm bolted to a perforated metal bench. Its tip stays in contact with a fixed pointer while its elbow sweeps a circular arc drawn in orange."></div>
 <div class="bas"><div class="reglages" data-reglages="nova-05-espace-nul"></div>
 <figcaption class="legende">Demo with the geometry of the iiwa&nbsp;7, the project’s damping and 40&nbsp;corrections per second. The tip error is measured live.</figcaption></div>
 <div class="film"><video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/nova-05-video-coude.jpg" data-src="video/nova-05-coude.mp4" aria-label="In Isaac Sim, two yellow cubes pass close to the arm’s elbow while its tip reaches red targets."></video>
-<div><h3>The elbow put to the test in Isaac Sim</h3>
+<div><h3>Test in Isaac Sim, with two moving obstacles near the elbow</h3>
 <p>Two 8&nbsp;cm yellow cubes move back and forth around the elbow while the gripper goes from one target to the next. Over a session of 20&nbsp;targets, the arm reaches all of them without a collision.</p></div></div>
 </div></figure>
 
 <section class="cadre bloc"><div class="regle">
 <div>
-<h2>What the agent gains and what it loses</h2>
-<p class="intro">This is the principle of reinforcement learning: each action the agent takes gets a score, and it works out on its own how to get the best one.</p>
+<h2>The reward function</h2>
+<p class="intro">In reinforcement learning, the agent has no example to imitate. After each action, it receives a reward, positive or negative, and it learns the strategy that maximizes their sum. Here, eight terms express the goals of the project: reach the target, keep clear of obstacles and move smoothly.</p>
 <table class="empile">
 <thead><tr><th>Term</th><th>Effect</th><th class="n">Weight</th></tr></thead>
 <tbody>
@@ -513,9 +516,9 @@
 <div class="cadre">
 <p class="legende">Batched computation: the inverse kinematics of the 128&nbsp;arms is solved in a single batch, each arm on its own trajectory.</p>
 <div>
-<h2>128&nbsp;arms train at the same time</h2>
-<p>A single arm would take too long to accumulate enough episodes. So I computed 128 of them in one batch on a single graphics card, an RTX&nbsp;4060. That way SAC covered 3&nbsp;million steps in 2&nbsp;h&nbsp;35&nbsp;min, or about 320&nbsp;steps per second. A step is one action by one of the arms.</p>
-<p>Simulating every sonar wave would have been too slow: during this training, the distance to the closest point of each obstacle is computed on simplified volumes, then noise is added. SAC and TD3 replay a memory of one million situations, in batches of 1,024.</p>
+<h2>Parallel training on 128&nbsp;arms</h2>
+<p>A single arm would take too long to accumulate enough episodes. So I simulated 128 of them in parallel on a single graphics card, an RTX&nbsp;4060. That way SAC covered 3&nbsp;million steps in 2&nbsp;h&nbsp;35&nbsp;min, or about 320&nbsp;steps per second. A step is one action by one of the arms.</p>
+<p>Simulating every sonar wave would have been too slow: during this training, the distance to the closest point of each obstacle is computed on simplified volumes, then noise is added. SAC and TD3 learn from a replay buffer of one million situations, in batches of 1,024.</p>
 </div>
 <div>
 <h3>Conditions of the final training run</h3>
@@ -531,7 +534,7 @@
 
 <section class="cadre bloc resultats">
 <div class="tete-s"><h2>In simulation, 99% at peak and about 88% on average</h2>
-<p>I compared three learning algorithms, SAC, TD3 and PPO, in the same environment and over 3&nbsp;million steps. 99% is SAC’s best measurement: 99&nbsp;successes in the last 100&nbsp;episodes, reached only once. After 2.5&nbsp;million steps, SAC’s average is 88%. An episode is a success when the tip of the arm comes within 2&nbsp;cm of the target without touching anything.</p></div>
+<p>I compared SAC with two other standard algorithms, TD3 (Twin Delayed DDPG) and PPO (Proximal Policy Optimization), in the same environment and over 3&nbsp;million steps. 99% is SAC’s best measurement: 99&nbsp;successes in the last 100&nbsp;episodes, reached only once. After 2.5&nbsp;million steps, SAC’s average is 88%. An episode is a success when the tip of the arm comes within 2&nbsp;cm of the target without touching anything.</p></div>
 <div class="grille-r">
 <div class="graphe" id="nova-reussite"></div>
 <div>
@@ -559,9 +562,9 @@
 
 <section class="cadre bloc"><div class="choix">
 <div class="pile">
-<h2>Why SAC, if TD3 does just as well</h2>
-<p>At peak, nothing separates them, and TD3 even finishes its episodes in fewer actions. But TD3 learns a single response per situation, whereas SAC keeps a share of randomness that training tunes on its own.</p>
-<p>Between 500,000&nbsp;steps and the end, the coefficient that sets this randomness climbed back from 0.33 to 0.78: the algorithm pushes the agent to keep several possible responses instead of locking onto a single one.</p>
+<h2>Why SAC was chosen over TD3</h2>
+<p>At peak, nothing separates them, and TD3 even finishes its episodes in fewer actions. The difference lies in the strategy they learn. TD3’s is deterministic: a single action per situation. SAC’s is stochastic: it keeps a share of randomness, measured by entropy, that training tunes on its own.</p>
+<p>Between 500,000&nbsp;steps and the end, the entropy coefficient, which sets this randomness, climbed back from 0.33 to 0.78: the algorithm pushes the agent to keep several possible responses instead of locking onto a single one.</p>
 <p>This advantage remains to be measured in physics the agent has never seen.</p>
 </div>
 <figure class="photo"><img src="img/nova-05-agent-1.jpg" width="557" height="875" loading="lazy" alt="Isaac Sim screenshot: the arm stands to the left of a dark pillar that blocks its way to a red sphere."><figcaption>Trained SAC agent, in Isaac Sim: the arm moves away from a moving obstacle.</figcaption></figure>
@@ -572,7 +575,7 @@
 <div><h2>Next steps</h2>
 <ul class="reste">
 <li><b>Switch simulators.</b> Validation in Gazebo Harmonic with ROS&nbsp;2 is designed and still to be done. There the network, exported to the ONNX exchange format, will face current and drag, both absent from the final training run.</li>
-<li><b>Make the damping variable.</b> With a fixed λ, the arm lags slightly near singular postures. The 128-arm demo already ties λ to manipulability; the same remains to be done for the agent.</li>
+<li><b>Make the damping variable.</b> With a fixed λ, the arm lags slightly near singularities. The 128-arm demo already ties λ to manipulability; the same remains to be done for the agent.</li>
 <li><b>Move to the real arm.</b> All the results on this page come from simulation.</li>
 </ul>
 </div>
@@ -970,13 +973,13 @@
 </section>
 
 <section class="cadre bloc">
-<div class="deux"><h2>How the scene reads a sign</h2><p class="intro">In the demo above, the vehicle’s 3D camera delivers an image of 160&nbsp;×&nbsp;120&nbsp;pixels, ten times per second. Each image goes through five questions, always in the same order.</p></div>
+<div class="deux"><h2>How the scene reads a sign</h2><p class="intro">In the demo above, the vehicle’s 3D camera delivers an image of 160&nbsp;×&nbsp;120&nbsp;pixels, ten times per second. Each image goes through a five-step processing chain, from pixel color to speed setpoint.</p></div>
 <ol class="etapes">
-<li><b>Is it red?</b>A pixel is kept if its color is vivid and close to pure red. The rest is discarded: that is the mask.</li>
-<li><b>Is it a sign?</b>Neighboring pixels form regions. A circle or an octagon passes, a roof is rejected.</li>
-<li><b>Which one?</b>The region is scaled to 32&nbsp;×&nbsp;32&nbsp;pixels and compared with reference signs, the templates. The similarity must be at least 0.62 out of 1.</li>
-<li><b>Is it certain?</b>It takes three images in a row with the same answer, that is, three tenths of a second.</li>
-<li><b>What speed?</b>The limit gives the setpoint: the speed the motors must hold. Here, a 50 sign calls for 20&nbsp;cm/s.</li>
+<li><b>Color segmentation</b>A pixel is kept if its color is vivid and close to pure red. The rest is discarded: that is the mask.</li>
+<li><b>Shape analysis</b>Neighboring pixels are grouped into regions. Only circular or octagonal contours are kept; a red roof, for example, is rejected.</li>
+<li><b>Recognition</b>The region is scaled to 32&nbsp;×&nbsp;32&nbsp;pixels and compared with reference signs, the templates. The similarity must be at least 0.62 out of 1.</li>
+<li><b>Confirmation</b>It takes three images in a row with the same answer, that is, three tenths of a second.</li>
+<li><b>Speed setpoint</b>The limit gives the setpoint: the speed the motors must hold. Here, a 50 sign calls for 20&nbsp;cm/s.</li>
 </ol>
 <div class="moitie cas"><p>The end-of-limit sign has no red. So when it finds neither a red circle nor a red octagon, the program looks for a white disc with a bar across it. Its candidates are shown in gray on the mask.</p><p>The size of the sign in the image gives its distance. At about 30&nbsp;cm, the stop sign leaves the field of view: the vehicle finishes braking by counting the distance traveled.</p></div>
 </section>
@@ -1086,7 +1089,7 @@
 <header class="cadre tete">
 <a class="retour" href="#projets">All projects</a>
 <h1>Six-axis arm, 3D-printed and modeled in equations</h1>
-<p class="chapeau">Six servos driven by an Arduino Mega: five for the joints, the sixth for the gripper. A six-row table is used to compute the gripper position.</p>
+<p class="chapeau">Six servos driven by an Arduino Mega: five for the joints, the sixth for the gripper. The forward kinematic model, built with the Denavit-Hartenberg method, gives the gripper position from the motor angles.</p>
 </header>
 
 <dl class="cadre fiche">
@@ -1110,7 +1113,7 @@
 <div class="texte">
 <h2>The assembled arm</h2>
 <p>The motors are part of the structure. Each one is screwed into a printed part and carries the next part directly on its shaft.</p>
-<p>The trade-off is that the shoulder and the elbow also carry the weight of the motors placed farther along the arm. The elbow servo is larger than the two blue ones, at the wrist and under the gripper.</p>
+<p>The trade-off is that the shoulder and the elbow also carry the weight of the motors placed farther along the arm, and must deliver more torque. The elbow servo is larger than the two blue ones, at the wrist and under the gripper.</p>
 <p>I also looked for the right operating voltage for the arm. It was part of a larger project: an automated miniature production line.</p>
 </div>
 <figure class="photo"><img src="img/bras-6-axes-cablage.jpg" width="1085" height="678" loading="lazy" alt="Arduino Mega 2560 board and breadboard connected to the servo cables"><figcaption>The Arduino Mega 2560 and the breadboard.</figcaption></figure>
@@ -1131,15 +1134,15 @@
 <div class="deux">
 <h2>What a DH table is for</h2>
 <div class="texte">
-<p>A program knows the angle it commands on each motor. To pick up an object, it also has to know where the gripper is. The <span class="nc">Denavit-Hartenberg</span> table, or DH table, turns the angles into that position.</p>
-<p>It splits the arm into segments. Each row describes the path from one joint to the next, always with the same four moves. When the motor turns, only θ changes. The other three values are fixed.</p>
+<p>The program commands angles, but the task is defined in space: to pick up an object, the gripper position must be known. The forward kinematic model provides that link. I built it with <span class="nc">Denavit-Hartenberg</span> parameters, or DH, a common convention in robotics.</p>
+<p>A frame is attached to each joint. Each row of the table describes the change from one frame to the next through four elementary transformations, two rotations and two translations. When the motor turns, only θ changes. The other three values are fixed.</p>
 </div>
 </div>
 <ul class="gestes">
-<li><b>θ</b>Rotate about the motor axis</li>
-<li><b>d</b>Move along that axis</li>
-<li><b>a</b>Shift over to the next axis</li>
-<li><b>α</b>Tilt to line up with it</li>
+<li><b>θ</b>Rotation about the motor axis</li>
+<li><b>d</b>Translation along that axis</li>
+<li><b>a</b>Translation to the next axis</li>
+<li><b>α</b>Rotation to align with it</li>
 </ul>
 </section>
 
@@ -1175,8 +1178,8 @@
 <div class="deux">
 <h2>From the table to the gripper position</h2>
 <div class="texte">
-<p>The four moves of a row fit into a matrix with four rows and four columns. Multiplying the six matrices in order gives T<sub>06</sub>, which goes from the base to the gripper.</p>
-<p>Its first three columns tell how the gripper is oriented. The last one gives its position in millimeters: these are the x, y and z shown above.</p>
+<p>The four transformations of a row combine into a 4&nbsp;×&nbsp;4 homogeneous transformation matrix. The product of the six matrices, in order, gives T<sub>06</sub>, the pose of the gripper in the base frame.</p>
+<p>Its first three columns describe the orientation of the gripper. The last one gives its position in millimeters: these are the x, y and z shown above.</p>
 <div class="generale"><span>T<sub>i</sub> =</span><table class="mat" aria-label="General matrix for one row of the table"><tbody><tr><td>cos θ</td><td>−sin θ cos α</td><td>sin θ sin α</td><td>a cos θ</td></tr><tr><td>sin θ</td><td>cos θ cos α</td><td>−cos θ sin α</td><td>a sin θ</td></tr><tr><td>0</td><td>sin α</td><td>cos α</td><td>d</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
 </div>
 </div>
@@ -1430,8 +1433,8 @@
   [data-vue="suiveur-de-mur"] .roles dd{font-size:15px;color:var(--p-encre2)}
 }
 </style>
-<header class="cadre tete"><a class="retour" href="#projets">All projects</a><h1>Following a wall and avoiding obstacles</h1>
-<p class="chapeau">It measures the distance to the wall with an ultrasonic sensor mounted on its right side. A second sensor watches the path ahead. I built this prototype to validate a simple reactive navigation scheme: the robot decides after each measurement.</p></header>
+<header class="cadre tete"><a class="retour" href="#projets">All projects</a><h1>A mobile robot that follows a wall and avoids obstacles</h1>
+<p class="chapeau">I built this prototype to validate reactive navigation: with no map and no planned path, the robot decides from each new measurement. An ultrasonic sensor on its right side measures the distance to the wall, and a second one watches the path ahead.</p></header>
 <dl class="cadre fiche">
 <div><dt>Period</dt><dd>April and May 2025, academic project</dd></div>
 <div><dt>Control</dt><dd>Arduino Mega 2560, programmed in C++</dd></div>
@@ -1449,7 +1452,7 @@
 
 <section class="cadre bloc">
 <div class="regle"><h2>How the robot decides</h2>
-<p>The program reads both sensors, picks a response, then starts over. The obstacle test comes first. If the path is clear, only the distance to the wall matters. To turn, the robot runs one wheel faster than the other.</p></div>
+<p>The program reads both sensors, picks a response, then starts over. The obstacle test comes first. If the path is clear, only the distance to the wall matters. To turn, it varies the speed difference between its two wheels: this is differential drive.</p></div>
 <div class="cas" id="suiveur-cas">
 <div data-cas="obstacle"><p><b>Obstacle ahead</b>The robot stops and avoids it.</p></div>
 <div data-cas="pres"><p><b>Too close to the wall</b>It moves away from it.</p></div>
@@ -1488,7 +1491,7 @@
 
 <section class="cadre bloc limites">
 <div><h2>Limitations and fixes</h2>
-<p class="avant">The prototype validated the principle. It still has four limitations. The first three can be seen in the simulation at the top of the page, where PID mode tries out their fixes: the turn is scaled to the distance error from the wall, the measurements are filtered, and the sensors are still read during the avoidance maneuver.</p>
+<p class="avant">The prototype validated the principle. It still has four limitations. The first three can be seen in the simulation at the top of the page, where PID mode tries out their fixes: a PID controller (proportional, integral, derivative) scales the turn to the distance error from the wall, the measurements are filtered, and the sensors are still read during the avoidance maneuver.</p>
 <div class="defile"><table class="empile">
 <thead><tr><th>Observation</th><th>Cause</th><th>Proposed fix</th></tr></thead>
 <tbody>
@@ -1751,7 +1754,7 @@
 [data-vue="coffre-fort"] .plan li{grid-template-columns:minmax(0,1fr)}
 }
 </style>
-<header class="cadre tete"><a class="retour" href="#projets">All projects</a><h1>Safe with a badge and a passcode</h1><p class="chapeau">A badge wakes the screen and the keypad, then a code opens the door. A cardboard box, an Arduino board and 212&nbsp;lines of C++: I designed, wired and programmed it all.</p></header>
+<header class="cadre tete"><a class="retour" href="#projets">All projects</a><h1>Safe with a badge and a passcode</h1><p class="chapeau">A two-factor access system: an RFID badge activates the screen and the keypad, then a passcode unlocks the door. I designed, wired and programmed it all around an Arduino&nbsp;Uno board.</p></header>
 <dl class="cadre fiche"><div><dt>Year</dt><dd>2022-2023</dd></div><div><dt>Context</dt><dd>Individual embedded electronics project, 2<sup>nd</sup>&nbsp;year at EIDIA</dd></div><div><dt>Hardware</dt><dd>Arduino Uno, RC522 reader, 4&nbsp;×&nbsp;4&nbsp;keypad, LCD screen, servo motor</dd></div><div><dt>Software</dt><dd>C++, SPI and I2C buses</dd></div></dl>
 
 <figure class="plateau plateau--kraft"><div class="poste">
@@ -1765,7 +1768,7 @@
 <figure class="photo"><img src="img/coffre-fort-photo.jpg" width="1540" height="866" loading="lazy" alt="Photo of the finished safe: black box, blue screen showing “Entrer votre mot de passe” (enter your passcode), keypad, handwheel with wooden pegs. The RFID reader sticks out of a slot in the lid, its wires unplugged."></figure>
 <div class="texte"><h2 style="margin-bottom:20px">The prototype</h2>
 <p>The screen, the keypad and three indicator lights are mounted on the door. The badge reader goes through a slot in the lid. The rest of the circuit had to be hidden inside.</p>
-<p>I wanted two security checks that depend on each other. The badge alone opens nothing, and the passcode alone is not even read.</p></div>
+<p>Security relies on two successive checks, the second depending on the first. The badge alone does not open the door, and without a valid badge the program does not read the keypad.</p></div>
 </section>
 
 <section class="sombre"><div class="cadre bloc atelier">
@@ -1773,7 +1776,7 @@
 <p class="intro">Each bar is one line of the program. In orange, the lines that solved the three problems I ran into while debugging. In dashed outline, the badge ID and the passcode.</p>
 <div id="coffre-carte"></div></div>
 <div>
-<article class="defaut"><div><h3>The safe froze after the badge</h3><p>The badge was recognized, then nothing: the keypad did not respond and the screen kept the same message. The communication with the badge stayed open. The program now closes it as soon as the badge is accepted.</p><button type="button" class="touche" data-rejouer="fige">Replay on the safe</button></div>
+<article class="defaut"><div><h3>The safe froze after the badge</h3><p>The badge was recognized, but the program then stalled: the keypad did not respond and the screen kept the same message. The communication with the badge stayed open. The program now closes it as soon as the badge is accepted.</p><button type="button" class="touche" data-rejouer="fige">Replay on the safe</button></div>
 <figure class="essai" data-lcd="  Entrer votre  |  mot de passe  "><div class="frappe" role="img" aria-label="2 5 8 0: keys ignored"><span>2</span><span>5</span><span>8</span><span>0</span></div><figcaption><b>Before.</b> Four keys later, nothing has changed</figcaption></figure>
 <figure class="essai" data-lcd="Mot de passe : |****"><div class="frappe lue" role="img" aria-label="2 5 8 0: keys read"><span>2</span><span>5</span><span>8</span><span>0</span></div><figcaption><b>After.</b> Every key is read</figcaption></figure>
 <pre><code><i>74</i>rfid.PICC_HaltA();</code><code><i>75</i>rfid.PCD_StopCrypto1();</code></pre></article>
@@ -1795,7 +1798,7 @@
 <li><b>Servo motor</b><span>It opens and closes after the code is entered</span></li>
 <li><b>LEDs and buzzer</b><span>They signal success or failure</span></li>
 <li><b>Badge</b><span>Added last, as the condition that enables everything else</span></li>
-<li><b>Box</b><span>Buying the cardboard, building the box, then several tests</span></li></ol></div>
+<li><b>Box</b><span>Building the box, fitting the circuit, then several tests</span></li></ol></div>
 <figure class="photo"><img src="img/coffre-fort-montage.jpg" width="685" height="481" loading="lazy" alt="Photo of the circuit on a table: Arduino Uno board, breadboard, RFID reader, keypad, screen and servo motor connected by colored wires."><figcaption>The circuit spread out on a table, before it went into the box.</figcaption></figure>
 </section>
 
@@ -1998,7 +2001,7 @@
 @media (max-width:600px){[data-vue="codes-mrz"] .scene{height:470px}[data-vue="codes-mrz"] .calcul th{padding-right:12px}[data-vue="codes-mrz"] .calcul td{min-width:30px;font-size:14px}[data-vue="codes-mrz"] .segment button{padding-inline:11px}}
 </style>
 <header class="cadre tete"><a class="retour" href="#projets">All projects</a><h1>An MRZ code generator for professional ID cards</h1>
-<p class="chapeau">The two lines at the bottom of an ID card or a passport are written for machines. During my internship in Gabon, I wrote a Python generator for these lines, intended for the ID cards of public employees.</p></header>
+<p class="chapeau">The MRZ, or machine-readable zone, is the part of an identity document designed to be read automatically: standardized lines of characters. During my internship in Gabon, I wrote a Python generator of two-line MRZs, intended for the ID cards of public employees.</p></header>
 <dl class="cadre fiche">
 <div><dt>Period</dt><dd>July to September 2024</dd></div>
 <div><dt>Context</dt><dd>Internship, Initial Développement, Gabon</dd></div>
@@ -2024,8 +2027,8 @@
 </figure>
 
 <section class="cadre bloc deux"><h2>What the check digit is for</h2>
-<div class="texte"><p>A machine can mistake an 8 for a B, and a person can make an error when copying a number. So the code carries the means to check itself.</p>
-<p>Each character is worth a number: 0 to 9 for digits, 10 to 35 for letters, 0 for a chevron. It is multiplied by 7, 3 or 1, in turn, and the products are added up. The last digit of the sum is printed next to the field. On reading, the calculation is done again: if the result differs, there is an error.</p>
+<div class="texte"><p>A machine can mistake an 8 for a B, and a person can make an error when copying a number. The standard therefore adds check digits, computed from the data, that make it possible to detect these errors.</p>
+<p>Each character is worth a number: 0 to 9 for digits, 10 to 35 for letters, 0 for a chevron. It is multiplied by 7, 3 or 1, in turn, and the products are added up. The last digit of this weighted sum, its remainder modulo&nbsp;10, is printed next to the field. On reading, the calculation is done again: if the result differs, there is an error.</p>
 <p>The last digit of the line, “Composite”, checks all the fields at once. These digits catch most errors, but they do not prove that a card is genuine: the calculation method is public.</p></div></section>
 
 <section class="cadre bloc"><div class="deux"><h2>More than one million entries to clean</h2>
@@ -2176,7 +2179,7 @@
 <div class="plateau">
 <div class="studio">
 <div class="scene" data-scene="pub-jus-plateau" data-affiche="img/pub-jus-plateau.jpg" role="img" aria-label="The set in 3D: the bottle at the center, a camera and its view cone, a large curved yellow backdrop that serves as floor and wall, the ice cubes or the fruit in orbit."></div>
-<video class="moniteur" controls muted loop playsinline preload="none" width="1080" height="1920" poster="img/pub-jus-plan-2.jpg" data-src="video/pub-jus.mp4" aria-label="The film, synced to the same frame as the set"></video>
+<video data-pilote class="moniteur" controls muted loop playsinline preload="none" width="1080" height="1920" poster="img/pub-jus-plan-2.jpg" data-src="video/pub-jus.mp4" aria-label="The film, synced to the same frame as the set"></video>
 <ol class="recits" data-recits>
 <li data-de="1"><h3>Close-up</h3><p>The bottle stands on the floor. Camera&nbsp;1 swings 163° around it, less than 2&nbsp;m away, aimed at the label.</p></li>
 <li data-de="80" hidden><h3>Ice cubes</h3><p>The film cuts to camera&nbsp;2. At the same instant, the floor drops 1.97&nbsp;m in one go. The bottle has not moved, but it seems to float. The ice cubes make a full turn.</p></li>
@@ -2331,7 +2334,7 @@
 <div class="duo">
 <div class="scene" data-scene="mclaren-plateau" data-affiche="img/mclaren-plateau.jpg" role="img" aria-label="The set seen from outside: a winding road between white panels, a straight tunnel with two galleries, then a wide loop. A small white car follows the road. An orange camera moves near it and always aims at it."></div>
 <div class="ecran">
-<video data-film controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/mclaren-film.jpg" data-src="video/mclaren-film.mp4" aria-label="The film frame at the same instant"></video>
+<video data-pilote data-film controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/mclaren-film.jpg" data-src="video/mclaren-film.mp4" aria-label="The film frame at the same instant"></video>
 </div>
 <div class="reglages" data-reglages="mclaren-plateau"></div>
 <div class="infos">
@@ -2412,7 +2415,7 @@
 @media (max-width:900px){[data-vue="prevision-lstm"] .mesures{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){[data-vue="prevision-lstm"] .donnees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<header class="cadre tete"><a class="retour" href="#projets">All projects</a><h1>Forecasting a stock price with an LSTM network</h1><p class="chapeau">I trained a small neural network to read sixty days of AMD, Boeing or Cisco prices, then propose the next day’s price.</p></header>
+<header class="cadre tete"><a class="retour" href="#projets">All projects</a><h1>Forecasting a stock price with an LSTM network</h1><p class="chapeau">An LSTM (Long Short-Term Memory) is a recurrent neural network suited to time series. I trained this model to forecast the next day’s price of AMD, Boeing or Cisco from the previous sixty trading days.</p></header>
 <dl class="cadre fiche">
 <div><dt>Date</dt><dd>June 2025</dd></div>
 <div><dt>Data</dt><dd>Closing prices, 2010 to the end of&nbsp;2023</dd></div>
@@ -2420,19 +2423,19 @@
 <div><dt>Tools</dt><dd>Python, TensorFlow and Keras, <span style="white-space:nowrap">scikit-learn</span>, yfinance</dd></div>
 </dl>
 <figure class="plateau"><div class="scene" data-scene="prevision-lstm-principale" data-affiche="img/vignette-prevision-lstm.jpg" role="img" aria-label="An imaginary machine that shows the network’s computation. A green blade cut to the shape of the stock price slides along a bench. Sixty probes pick up the last sixty days, an orange head reads them one by one, fifty small bars rise or fall, then a slider on a graduated column moves to the forecast value."></div>
-<div class="cadre"><div class="reglages" data-reglages="prevision-lstm-principale"></div><figcaption class="legende">This imaginary machine shows the computation: the actual price in green, the forecast in orange. One forecast in twelve is shown in slow motion.</figcaption></div></figure>
+<div class="cadre"><div class="reglages" data-reglages="prevision-lstm-principale"></div><figcaption class="legende">This machine illustrates the network’s computation: the actual price in green, the forecast in orange. One forecast in twelve is shown in slow motion.</figcaption></div></figure>
 
 <section class="cadre bloc">
-<div class="entre"><div><h2>The forecast follows, with a slight lag</h2><p>The oldest 80% of the prices are used to train the network, the remaining 20% to test it. On the test set, the forecast follows the trend with a lag of about one trading week.</p></div>
+<div class="entre"><div><h2>The trend is tracked, with a lag</h2><p>The oldest 80% of the prices are used to train the network, the remaining 20% to test it. On the test set, the forecast follows the trend with a lag of about one trading week.</p></div>
 <div class="segment" role="group" aria-label="Stock shown"><button type="button" data-lstm-action="AMD">AMD</button><button type="button" data-lstm-action="BA">Boeing</button><button type="button" data-lstm-action="CSCO">Cisco</button></div></div>
 <div class="graphe" id="lstm-courbe" role="img" aria-label="Actual price and forecast for the selected stock. At the top, the whole period from 2010 to the end of 2023. At the bottom, the test set, from 2021 to the end of 2023."></div>
 <p class="lu mono" id="lstm-lecture" data-vide="Hover or tap the curve to read a trading day">Hover or tap the curve to read a trading day</p>
 </section>
 
 <section class="cadre bloc mesures">
-<div class="texte"><h2>The more a stock moves, the harder it is to forecast</h2>
+<div class="texte"><h2>The error grows with volatility</h2>
 <p>I trained the same architecture on three stocks to see the effect of volatility, in other words the size of the price movements.</p>
-<p>The network extends what it has just read. When the price moves in small steps, that is enough. When it jumps, the forecast takes a few trading days to catch up and the error grows.</p>
+<p>The forecast stays close to the latest prices read. It is therefore accurate when the price varies little. After a sudden change, it takes a few trading days to adjust and the error grows.</p>
 <p>Over five trading days, AMD moves by nearly 5% on average, versus about 2% for Cisco. The forecast error follows the same order.</p></div>
 <div><div class="graphe" id="lstm-erreurs" role="img" aria-label="Average price change over five trading days, then average forecast error. AMD: 4.7% and 4.2%. Boeing: 3.4% and 2.8%. Cisco: 1.9% and 1.7%."></div>
 <p class="legende">Averages over the test set, as a percentage of the price (for the error, this is the MAPE metric).</p></div>
@@ -2451,7 +2454,7 @@
 <li><b>More data.</b> Add trading volumes and economic indicators. Today, the network reads only the price.</li>
 <li><b>A different model.</b> Combine the LSTM with ARIMA, a classic statistical method. Add an attention mechanism, which weighs the importance of each trading day, for one-off events.</li>
 <li><b>Better settings.</b> Tune the hyperparameters, the choices made before training, such as the size of the network.</li>
-<li><b>A baseline.</b> Compare the results with the simplest rule, “tomorrow will be worth the same as today.”</li>
+<li><b>A baseline.</b> Compare the results with the persistence model, which takes today’s price as tomorrow’s forecast.</li>
 <li><b>Separate scaling.</b> Scale the prices between 0 and 1 using the training set alone.</li>
 </ul>
 </div>
@@ -2460,9 +2463,9 @@
 </article>
 </main>
 <footer class="pied" id="contact"><div class="cadre">
-<div class="appel"><p>I’m looking for a robotics position or contract work</p>
+<div class="appel"><p>Open to opportunities in robotics</p>
 <div class="liens"><a class="bouton bouton--fort" href="mailto:mesnadbabala@gmail.com">mesnadbabala@gmail.com</a><a class="bouton" href="https://www.linkedin.com/in/vicky-demesnad-babala-236a50300">LinkedIn</a><a class="bouton" href="https://github.com/vickydemes21">GitHub</a></div></div>
-<p class="credit">3D model of the KUKA iiwa: iiwa_stack, Technische Universität München, BSD license. The other scenes are modeled in code with three.js. <a href="licences.txt">Licenses</a></p>
+<p class="credit">© Vicky Demesnad Babala · <a href="licences.txt">Licenses</a></p>
 </div></footer>
 <script src="js/three.js"></script>
 <script src="js/atelier.js"></script>
@@ -2485,5 +2488,6 @@
 <script src="js/en/prevision-lstm.js"></script>
 <script src="js/site.js"></script>
 <script src="js/visionneuse.js"></script>
+<script src="js/videos.js"></script>
 </body>
 </html>

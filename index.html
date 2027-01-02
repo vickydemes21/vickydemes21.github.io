@@ -119,7 +119,7 @@
 <a class="tuile pleine" href="#nova-05"><img src="img/vignette-nova-05.jpg" alt="Le bras KUKA iiwa sur son embase au fond de l’eau, face à une bouteille et des obstacles" loading="lazy"><h3>NOVA_05, bras sous-marin</h3><p>Un bras KUKA à sept axes apprend à atteindre un déchet au fond de l’eau en évitant les obstacles. 99&nbsp;% de réussite au pic, en simulation.</p></a>
 <a class="tuile g7" href="#drone"><img src="img/vignette-drone.jpg" alt="Un drone vole entre des piliers gris vers une piste d’atterrissage" loading="lazy"><h3>Navigation autonome d’un drone</h3><p>Un drone simulé apprend à rejoindre sa piste entre 213&nbsp;piliers, sans carte.</p></a>
 <a class="tuile g5" href="#lecteur-de-panneaux"><img src="img/vignette-lecteur-de-panneaux.jpg" alt="Un véhicule miniature à caméra devant un panneau 70, sur une maquette de circuit" loading="lazy"><h3>Véhicule lecteur de panneaux</h3><p>Une voiture miniature lit les panneaux et règle sa vitesse seule.</p></a>
-<a class="tuile g4" href="#bras-6-axes"><img src="img/vignette-bras-6-axes.jpg" alt="Un bras robotique vert et rouge, imprimé en 3D, tient un cube jaune" loading="lazy"><h3>Bras à six axes</h3><p>Imprimé en 3D, piloté par Arduino, mis en équations.</p></a>
+<a class="tuile g4" href="#bras-6-axes"><img src="img/vignette-bras-6-axes.jpg" alt="Un bras robotique vert et rouge, imprimé en 3D, tient un cube jaune" loading="lazy"><h3>Bras à six axes</h3><p>Imprimé en 3D, piloté par Arduino, modélisé par la méthode de Denavit-Hartenberg.</p></a>
 <a class="tuile g4" href="#automate-ascenseur"><img src="img/vignette-automate-ascenseur.jpg" alt="Maquette d’ascenseur orange à quatre niveaux, reliée par des cordons à un automate, devant un écran qui affiche le Grafcet" loading="lazy"><h3>Ascenseur sur automate</h3><p>Une maquette à quatre niveaux, commandée par un programme de 47&nbsp;étapes.</p></a>
 <a class="tuile g4" href="#suiveur-de-mur"><img src="img/vignette-suiveur-de-mur.jpg" alt="Un petit robot à roues jaunes longe un mur" loading="lazy"><h3>Robot suiveur de mur</h3><p>Il longe un mur à l’aide de deux capteurs à ultrasons et esquive les obstacles.</p></a>
 <a class="tuile g7" href="#robot-telecommande"><img src="img/vignette-robot-telecommande.jpg" alt="Un petit robot à roues jaunes et le téléphone qui le pilote, avec l’image de sa caméra à l’écran" loading="lazy"><h3>Robot télécommandé depuis Android</h3><p>Une application pilote le robot à distance, montre ce que voit sa caméra et reproduit son inclinaison en 3D.</p></a>
@@ -132,7 +132,7 @@
 <div class="mur">
 <a class="tuile g4" href="#pub-jus"><img src="img/vignette-pub-jus.jpg" alt="Une bouteille de jus de mangue flotte entre des mangues, des feuilles et des glaçons, sur fond jaune" loading="lazy"><h3>Publicité pour un jus de mangue</h3><p>Une bouteille en lévitation, des glaçons, des mangues&nbsp;: 15&nbsp;secondes d’images de synthèse.</p></a>
 <a class="tuile g4" href="#mclaren"><img src="img/vignette-mclaren.jpg" alt="Une McLaren de course blanche dans un tunnel ajouré" loading="lazy"><h3>McLaren en images de synthèse</h3><p>Une voiture de course sur route et dans un tunnel, animée et filmée dans Blender.</p></a>
-<a class="tuile g4" href="#prevision-lstm"><img src="img/vignette-prevision-lstm.jpg" alt="Une machine imaginaire palpe une courbe de cours boursier découpée en relief" loading="lazy"><h3>Prévision boursière par LSTM</h3><p>Un réseau récurrent face à trois actions plus ou moins agitées.</p></a>
+<a class="tuile g4" href="#prevision-lstm"><img src="img/vignette-prevision-lstm.jpg" alt="Une machine imaginaire palpe une courbe de cours boursier découpée en relief" loading="lazy"><h3>Prévision boursière par LSTM</h3><p>Un réseau de neurones récurrent, évalué sur trois actions de volatilité différente.</p></a>
 <div class="perso"><h3>Aussi, en projets personnels</h3><ul>
 <li><b>Voiture radiocommandée</b><span>Robotique</span></li>
 <li><b>Bot de trading</b><span>Finance</span></li>
@@ -213,6 +213,8 @@
 
 [data-vue="nova-05"] :is(.archi,.resultats) .tete-s{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px 64px;align-items:end}
 [data-vue="nova-05"] .tete-s p{max-width:44rem}
+[data-vue="nova-05"] .archi .tete-s{align-items:start}
+[data-vue="nova-05"] .intro-archi p+p{margin-top:12px}
 [data-vue="nova-05"] .graphe .axe{stroke:var(--encre)}
 [data-vue="nova-05"] .graphe .pic{stroke:var(--encre3);stroke-dasharray:5 4}
 [data-vue="nova-05"] .graphe .viseur{stroke:var(--encre)}
@@ -386,7 +388,7 @@
 <header class="cadre tete">
 <a class="retour" href="#projets">Tous les projets</a>
 <h1>Guider un bras <span style="white-space:nowrap">sous-marin</span> entre les obstacles</h1>
-<p class="chapeau">Au fond de la mer, la caméra voit mal et le courant pousse. Avec NOVA_05, j’ai conçu et entraîné en simulation la commande d’un bras à sept axes&nbsp;: il se guide au sonar pour rejoindre un déchet en évitant les obstacles.</p>
+<p class="chapeau">Sous l’eau, la turbidité limite la vision par caméra et le courant perturbe les mouvements. NOVA_05 est la commande hybride que j’ai conçue et entraînée en simulation pour un bras à sept axes. Elle associe apprentissage par renforcement et cinématique inverse pour rejoindre un déchet en évitant les obstacles détectés au sonar.</p>
 </header>
 <dl class="cadre fiche">
 <div><dt>Période</dt><dd>Février à juin 2026</dd></div>
@@ -404,15 +406,15 @@
 
 <section class="plateau plateau--eau etat"><div class="cadre">
 <div class="etat-tete">
-<h2>Ce que voit l’agent</h2>
-<p>Dix fois par seconde, la scène est résumée par ces barres. Pour la pince et pour le coude, l’agent reçoit les cinq échos les plus proches&nbsp;: une distance (barre vive), bruitée de 5&nbsp;%, puis une direction (trois barres ternes). Il ne connaît pas les angles du bras. La manipulabilité l’avertit seulement quand une posture bloquée approche, où le bras perd une direction de mouvement.</p>
+<h2>Ce que l’agent observe</h2>
+<p>Dix fois par seconde, la scène est résumée par ces barres. Pour la pince et pour le coude, l’agent reçoit les cinq échos les plus proches&nbsp;: une distance (barre vive), bruitée de 5&nbsp;%, puis une direction (trois barres ternes). Il ne connaît pas les angles du bras. La manipulabilité lui indique seulement s’il approche d’une singularité, une configuration où le bras perd une direction de mouvement.</p>
 </div>
 <div class="vecteur" id="nova-etat" role="img" aria-label="Vecteur d’état en direct : 3 valeurs d’écart à la cible, 20 valeurs d’échos vus de la pince, 20 valeurs d’échos vus du coude, 1 manipulabilité et 3 valeurs de l’action précédente."></div>
 </div></section>
 
 <section class="cadre bloc films">
 <div class="tete-s"><h2>Le projet dans Isaac Sim</h2>
-<p>Un agent SAC enchaîne les cibles dans le simulateur, entre un panneau et des blocs dont certains se déplacent.</p></div>
+<p>L’agent entraîné enchaîne les cibles dans le simulateur, entre un panneau et des blocs dont certains se déplacent.</p></div>
 <figure><video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/nova-05-video-evitement.jpg" data-src="video/nova-05-evitement.mp4" aria-label="Dans Isaac Sim, le bras KUKA enchaîne des cibles rouges entre un grand panneau et des blocs sombres."></video>
 <ul class="points"><li><i style="background:#e0201b"></i>la cible</li><li><i style="background:#1fc21f"></i>le point que l’agent choisit de viser</li></ul></figure>
 </section>
@@ -422,7 +424,7 @@
 <h2>Un sonar pour remplacer la caméra</h2>
 <div>
 <p>L’eau trouble absorbe et disperse la lumière. J’ai donc écarté les capteurs optiques&nbsp;: le bras repère les obstacles avec deux sonars, un sur la pince et un sur le coude. Dans Isaac Sim, un télémètre à balayage joue ce rôle.</p>
-<p>Un sonar est bruité et les obstacles bougent&nbsp;: une trajectoire calculée d’avance ne suffit pas. Un réseau de neurones seul ne garantit pas non plus la précision du geste. J’ai donc séparé les deux rôles&nbsp;: le réseau choisit par où passer, un calcul exécute le geste.</p>
+<p>Les mesures d’un sonar sont bruitées et les obstacles bougent&nbsp;: une trajectoire calculée d’avance ne suffit pas. Un réseau de neurones seul sait s’adapter, mais il ne garantit pas la précision du geste. J’ai donc choisi une architecture hybride, qui sépare les deux rôles&nbsp;: le réseau planifie le passage, la cinématique inverse exécute le mouvement.</p>
 </div>
 <p class="portee">NOVA_05 est le module de planification et de commande de NAUTILUS, un projet de collecte autonome de déchets sous-marins. Le KUKA iiwa y sert de modèle à sept axes pour mettre au point la commande en simulation.</p>
 </div>
@@ -433,14 +435,14 @@
 </section>
 
 <section class="cadre bloc archi" id="nova-archi">
-<div class="tete-s"><h2>Trois strates, du choix au mouvement</h2>
-<p>Un réseau de neurones choisit le point à viser. Un calcul géométrique y amène la pince, et un second garde le bras dans une bonne posture. Ouvrez une strate pour voir ce qu’elle reçoit, ce qu’elle en fait et ce qu’elle donne.</p></div>
+<div class="tete-s"><h2>Une architecture à trois strates</h2>
+<div class="intro-archi"><p>L’agent choisit le point à viser, la cinématique inverse y amène la pince, et une projection dans l’espace nul maintient le bras dans une configuration favorable.</p><p>L’agent est un réseau de neurones entraîné avec SAC, <i lang="en">Soft Actor-Critic</i>, un algorithme d’apprentissage par renforcement. Un premier réseau, l’acteur, choisit l’action&nbsp;; d’autres, les critiques, estiment la récompense qu’elle rapportera. SAC cherche à maximiser cette récompense tout en gardant des actions variées, ce qui entretient l’exploration.</p><p>Ouvrez une strate pour voir ce qu’elle reçoit, ce qu’elle en fait et ce qu’elle donne.</p></div></div>
 <div class="schema">
 <div class="bl b-e"><b>État mesuré</b><span>47&nbsp;nombres pour l’agent, sept angles pour les calculs</span></div>
 <i class="fl f-1" aria-hidden="true"></i>
 <button type="button" class="bl st b-1" aria-expanded="true" aria-controls="nova-st1" data-s="1"><em>1</em><b>L’agent SAC</b><span>choisit le point à viser</span><small>1&nbsp;décision</small></button>
 <div class="vol" id="nova-st1" data-s="1">
-<div><h3>Entrées</h3><ul><li>Écart à la cible&nbsp;: 3&nbsp;nombres</li><li>Échos vus de la pince&nbsp;: 20</li><li>Échos vus du coude&nbsp;: 20</li><li>Manipulabilité, la distance aux postures bloquées&nbsp;: 1</li><li>Action précédente&nbsp;: 3</li></ul></div>
+<div><h3>Entrées</h3><ul><li>Écart à la cible&nbsp;: 3&nbsp;nombres</li><li>Échos vus de la pince&nbsp;: 20</li><li>Échos vus du coude&nbsp;: 20</li><li>Manipulabilité, la distance aux singularités&nbsp;: 1</li><li>Action précédente&nbsp;: 3</li></ul></div>
 <div><h3>Traitement</h3><svg viewBox="0 0 270 164" role="img" aria-label="Réseau de neurones : 47 entrées, deux couches de 256 neurones, 3 sorties."><path class="voile" d="M37 54.1L98 10.0V118.0L37 73.9z"/><path class="voile" d="M107 10.0L168 10.0V118.0L107 118.0z"/><path class="voile" d="M177 10.0L234 62.5V65.5L177 118.0z"/><rect class="plein" x="28" y="54.1" width="9" height="19.8"/><text class="fort" x="32.5" y="138" text-anchor="middle">47</text><text x="32.5" y="156" text-anchor="middle">valeurs</text><rect class="plein" x="98" y="10.0" width="9" height="108.0"/><text class="fort" x="102.5" y="138" text-anchor="middle">256</text><rect class="plein" x="168" y="10.0" width="9" height="108.0"/><text class="fort" x="172.5" y="138" text-anchor="middle">256</text><text x="137.5" y="156" text-anchor="middle">neurones</text><rect class="plein" x="234" y="62.5" width="9" height="3.0"/><text class="fort" x="238.5" y="138" text-anchor="middle">3</text><text x="238.5" y="156" text-anchor="middle">x, y, z</text></svg><p>Deux couches de 256&nbsp;neurones. Leurs réglages viennent de l’entraînement, par essais et erreurs, avec l’algorithme SAC.</p></div>
 <div><h3>Sortie</h3><p>Un détour, de 10&nbsp;cm au plus en x, en y et en z. Ajouté à la cible, il donne le point à viser&nbsp;:</p><p class="mono">X<sub>visé</sub> = X<sub>cible</sub> + ΔX</p><p>L’agent ne commande jamais les moteurs.</p></div>
 </div>
@@ -448,14 +450,14 @@
 <button type="button" class="bl st b-2" aria-expanded="false" aria-controls="nova-st2" data-s="2"><em>2</em><b>La cinématique inverse</b><span>amène la pince au point visé</span><small>4&nbsp;corrections par&nbsp;décision</small></button>
 <div class="vol" id="nova-st2" data-s="2" hidden>
 <div><h3>Entrées</h3><ul><li>Point visé par l’agent</li><li>Orientation de la pince à tenir</li><li>Angles des sept axes</li></ul></div>
-<div><h3>Traitement</h3><svg viewBox="0 0 270 164" role="img" aria-label="Tableau de la jacobienne en posture de repos : 6 lignes pour le mouvement de la pince, 7 colonnes pour les axes. Une case foncée signale un axe qui agit fortement."><text x="102.0" y="13" text-anchor="middle">A1</text><text x="128.0" y="13" text-anchor="middle">A2</text><text x="154.0" y="13" text-anchor="middle">A3</text><text x="180.0" y="13" text-anchor="middle">A4</text><text x="206.0" y="13" text-anchor="middle">A5</text><text x="232.0" y="13" text-anchor="middle">A6</text><text x="258.0" y="13" text-anchor="middle">A7</text><text x="80" y="36" text-anchor="end">avance x</text><rect class="case" x="90" y="22" width="24" height="19"/><rect class="case" x="116" y="22" width="24" height="19"/><rect class="plein" x="116" y="22" width="24" height="19" opacity="0.37"/><rect class="case" x="142" y="22" width="24" height="19"/><rect class="case" x="168" y="22" width="24" height="19"/><rect class="plein" x="168" y="22" width="24" height="19" opacity="0.41"/><rect class="case" x="194" y="22" width="24" height="19"/><rect class="case" x="220" y="22" width="24" height="19"/><rect class="plein" x="220" y="22" width="24" height="19" opacity="0.28"/><rect class="case" x="246" y="22" width="24" height="19"/><text x="80" y="57" text-anchor="end">y</text><rect class="case" x="90" y="43" width="24" height="19"/><rect class="plein" x="90" y="43" width="24" height="19" opacity="1.00"/><rect class="case" x="116" y="43" width="24" height="19"/><rect class="case" x="142" y="43" width="24" height="19"/><rect class="plein" x="142" y="43" width="24" height="19" opacity="0.84"/><rect class="case" x="168" y="43" width="24" height="19"/><rect class="case" x="194" y="43" width="24" height="19"/><rect class="plein" x="194" y="43" width="24" height="19" opacity="0.25"/><rect class="case" x="220" y="43" width="24" height="19"/><rect class="case" x="246" y="43" width="24" height="19"/><text x="80" y="78" text-anchor="end">z</text><rect class="case" x="90" y="64" width="24" height="19"/><rect class="case" x="116" y="64" width="24" height="19"/><rect class="plein" x="116" y="64" width="24" height="19" opacity="1.00"/><rect class="case" x="142" y="64" width="24" height="19"/><rect class="case" x="168" y="64" width="24" height="19"/><rect class="plein" x="168" y="64" width="24" height="19" opacity="0.77"/><rect class="case" x="194" y="64" width="24" height="19"/><rect class="case" x="220" y="64" width="24" height="19"/><rect class="plein" x="220" y="64" width="24" height="19" opacity="0.21"/><rect class="case" x="246" y="64" width="24" height="19"/><text x="80" y="105" text-anchor="end">rotation x</text><rect class="case" x="90" y="91" width="24" height="19"/><rect class="case" x="116" y="91" width="24" height="19"/><rect class="case" x="142" y="91" width="24" height="19"/><rect class="plein" x="142" y="91" width="24" height="19" opacity="0.46"/><rect class="case" x="168" y="91" width="24" height="19"/><rect class="case" x="194" y="91" width="24" height="19"/><rect class="plein" x="194" y="91" width="24" height="19" opacity="0.98"/><rect class="case" x="220" y="91" width="24" height="19"/><rect class="case" x="246" y="91" width="24" height="19"/><rect class="plein" x="246" y="91" width="24" height="19" opacity="0.57"/><text x="80" y="126" text-anchor="end">y</text><rect class="case" x="90" y="112" width="24" height="19"/><rect class="case" x="116" y="112" width="24" height="19"/><rect class="plein" x="116" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="142" y="112" width="24" height="19"/><rect class="case" x="168" y="112" width="24" height="19"/><rect class="plein" x="168" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="194" y="112" width="24" height="19"/><rect class="case" x="220" y="112" width="24" height="19"/><rect class="plein" x="220" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="246" y="112" width="24" height="19"/><text x="80" y="147" text-anchor="end">z</text><rect class="case" x="90" y="133" width="24" height="19"/><rect class="plein" x="90" y="133" width="24" height="19" opacity="1.00"/><rect class="case" x="116" y="133" width="24" height="19"/><rect class="case" x="142" y="133" width="24" height="19"/><rect class="plein" x="142" y="133" width="24" height="19" opacity="0.93"/><rect class="case" x="168" y="133" width="24" height="19"/><rect class="case" x="194" y="133" width="24" height="19"/><rect class="plein" x="194" y="133" width="24" height="19" opacity="0.32"/><rect class="case" x="220" y="133" width="24" height="19"/><rect class="case" x="246" y="133" width="24" height="19"/><rect class="plein" x="246" y="133" width="24" height="19" opacity="0.87"/></svg><p>La jacobienne J dit de combien chaque axe déplace la pince (ici au repos, plus foncé pour un effet plus fort). On l’inverse pour trouver les vitesses utiles. L’amortissement λ&nbsp;=&nbsp;0,05 évite les emballements près des postures bloquées&nbsp;:</p><p class="mono">J<sup>†</sup> = J<sup>T</sup>(JJ<sup>T</sup> + λ²I)<sup>−1</sup></p></div>
+<div><h3>Traitement</h3><svg viewBox="0 0 270 164" role="img" aria-label="Tableau de la jacobienne en posture de repos : 6 lignes pour le mouvement de la pince, 7 colonnes pour les axes. Une case foncée signale un axe qui agit fortement."><text x="102.0" y="13" text-anchor="middle">A1</text><text x="128.0" y="13" text-anchor="middle">A2</text><text x="154.0" y="13" text-anchor="middle">A3</text><text x="180.0" y="13" text-anchor="middle">A4</text><text x="206.0" y="13" text-anchor="middle">A5</text><text x="232.0" y="13" text-anchor="middle">A6</text><text x="258.0" y="13" text-anchor="middle">A7</text><text x="80" y="36" text-anchor="end">avance x</text><rect class="case" x="90" y="22" width="24" height="19"/><rect class="case" x="116" y="22" width="24" height="19"/><rect class="plein" x="116" y="22" width="24" height="19" opacity="0.37"/><rect class="case" x="142" y="22" width="24" height="19"/><rect class="case" x="168" y="22" width="24" height="19"/><rect class="plein" x="168" y="22" width="24" height="19" opacity="0.41"/><rect class="case" x="194" y="22" width="24" height="19"/><rect class="case" x="220" y="22" width="24" height="19"/><rect class="plein" x="220" y="22" width="24" height="19" opacity="0.28"/><rect class="case" x="246" y="22" width="24" height="19"/><text x="80" y="57" text-anchor="end">y</text><rect class="case" x="90" y="43" width="24" height="19"/><rect class="plein" x="90" y="43" width="24" height="19" opacity="1.00"/><rect class="case" x="116" y="43" width="24" height="19"/><rect class="case" x="142" y="43" width="24" height="19"/><rect class="plein" x="142" y="43" width="24" height="19" opacity="0.84"/><rect class="case" x="168" y="43" width="24" height="19"/><rect class="case" x="194" y="43" width="24" height="19"/><rect class="plein" x="194" y="43" width="24" height="19" opacity="0.25"/><rect class="case" x="220" y="43" width="24" height="19"/><rect class="case" x="246" y="43" width="24" height="19"/><text x="80" y="78" text-anchor="end">z</text><rect class="case" x="90" y="64" width="24" height="19"/><rect class="case" x="116" y="64" width="24" height="19"/><rect class="plein" x="116" y="64" width="24" height="19" opacity="1.00"/><rect class="case" x="142" y="64" width="24" height="19"/><rect class="case" x="168" y="64" width="24" height="19"/><rect class="plein" x="168" y="64" width="24" height="19" opacity="0.77"/><rect class="case" x="194" y="64" width="24" height="19"/><rect class="case" x="220" y="64" width="24" height="19"/><rect class="plein" x="220" y="64" width="24" height="19" opacity="0.21"/><rect class="case" x="246" y="64" width="24" height="19"/><text x="80" y="105" text-anchor="end">rotation x</text><rect class="case" x="90" y="91" width="24" height="19"/><rect class="case" x="116" y="91" width="24" height="19"/><rect class="case" x="142" y="91" width="24" height="19"/><rect class="plein" x="142" y="91" width="24" height="19" opacity="0.46"/><rect class="case" x="168" y="91" width="24" height="19"/><rect class="case" x="194" y="91" width="24" height="19"/><rect class="plein" x="194" y="91" width="24" height="19" opacity="0.98"/><rect class="case" x="220" y="91" width="24" height="19"/><rect class="case" x="246" y="91" width="24" height="19"/><rect class="plein" x="246" y="91" width="24" height="19" opacity="0.57"/><text x="80" y="126" text-anchor="end">y</text><rect class="case" x="90" y="112" width="24" height="19"/><rect class="case" x="116" y="112" width="24" height="19"/><rect class="plein" x="116" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="142" y="112" width="24" height="19"/><rect class="case" x="168" y="112" width="24" height="19"/><rect class="plein" x="168" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="194" y="112" width="24" height="19"/><rect class="case" x="220" y="112" width="24" height="19"/><rect class="plein" x="220" y="112" width="24" height="19" opacity="1.00"/><rect class="case" x="246" y="112" width="24" height="19"/><text x="80" y="147" text-anchor="end">z</text><rect class="case" x="90" y="133" width="24" height="19"/><rect class="plein" x="90" y="133" width="24" height="19" opacity="1.00"/><rect class="case" x="116" y="133" width="24" height="19"/><rect class="case" x="142" y="133" width="24" height="19"/><rect class="plein" x="142" y="133" width="24" height="19" opacity="0.93"/><rect class="case" x="168" y="133" width="24" height="19"/><rect class="case" x="194" y="133" width="24" height="19"/><rect class="plein" x="194" y="133" width="24" height="19" opacity="0.32"/><rect class="case" x="220" y="133" width="24" height="19"/><rect class="case" x="246" y="133" width="24" height="19"/><rect class="plein" x="246" y="133" width="24" height="19" opacity="0.87"/></svg><p>La jacobienne J dit de combien chaque axe déplace la pince (ici au repos, plus foncé pour un effet plus fort). On l’inverse pour trouver les vitesses utiles. L’amortissement λ&nbsp;=&nbsp;0,05 évite les vitesses excessives près des singularités&nbsp;:</p><p class="mono">J<sup>†</sup> = J<sup>T</sup>(JJ<sup>T</sup> + λ²I)<sup>−1</sup></p></div>
 <div><h3>Sortie</h3><p>Une vitesse pour chacun des sept axes. La somme avec la strate&nbsp;3 est plafonnée à 5&nbsp;rad/s.</p></div>
 </div>
 <i class="fl f-3" aria-hidden="true"></i>
 <button type="button" class="bl st b-3" aria-expanded="false" aria-controls="nova-st3" data-s="3"><em>3</em><b>L’espace nul</b><span>ramène le bras à une bonne posture</span><small>4&nbsp;corrections par&nbsp;décision</small></button>
 <div class="vol" id="nova-st3" data-s="3" hidden>
 <div><h3>Entrées</h3><ul><li>Angles des sept axes</li><li>Posture de repos, coude en haut</li></ul></div>
-<div><h3>Traitement</h3><svg viewBox="0 0 270 164" role="img" aria-label="Bras vu de côté dans sa posture de repos, coude en haut."><path class="trait" d="M62 150H232"/><path class="membre" d="M100.0 150.0L100.0 90.2L126.5 25.3L195 41.3L206.4 60.3"/><circle class="axe-c" cx="100.0" cy="90.2" r="5.5"/><circle class="axe-c" cx="126.5" cy="25.3" r="5.5"/><circle class="axe-c" cx="195" cy="41.3" r="5.5"/><text x="86" y="95" text-anchor="end">A2 23°</text><text class="fort" x="112" y="28" text-anchor="end">coude, A4 −80°</text><text x="209" y="41">A6 46°</text><text x="218" y="76">pince</text></svg><p>L’écart à cette posture passe par le filtre I&nbsp;−&nbsp;J<sup>†</sup>J&nbsp;: il ne garde que les mouvements qui laissent la pince presque immobile.</p></div>
+<div><h3>Traitement</h3><svg viewBox="0 0 270 164" role="img" aria-label="Bras vu de côté dans sa posture de repos, coude en haut."><path class="trait" d="M62 150H232"/><path class="membre" d="M100.0 150.0L100.0 90.2L126.5 25.3L195 41.3L206.4 60.3"/><circle class="axe-c" cx="100.0" cy="90.2" r="5.5"/><circle class="axe-c" cx="126.5" cy="25.3" r="5.5"/><circle class="axe-c" cx="195" cy="41.3" r="5.5"/><text x="86" y="95" text-anchor="end">A2 23°</text><text class="fort" x="112" y="28" text-anchor="end">coude, A4 −80°</text><text x="209" y="41">A6 46°</text><text x="218" y="76">pince</text></svg><p>L’écart à cette posture passe par le projecteur I&nbsp;−&nbsp;J<sup>†</sup>J&nbsp;: il ne garde que les mouvements qui laissent la pince presque immobile.</p></div>
 <div><h3>Sortie</h3><p>Une vitesse ajoutée à celle de la strate&nbsp;2, avec un gain α&nbsp;=&nbsp;0,5.</p><p>L’évitement revient à l’agent, grâce aux échos vus du coude.</p></div>
 </div>
 <i class="fl f-4" aria-hidden="true"><span>vitesses des axes</span></i>
@@ -470,23 +472,24 @@
 
 <figure class="plateau plateau--ciel nul"><div class="cadre">
 <div class="cote-texte">
-<h2>Bouger le coude sans bouger la pince</h2>
-<p>Gardez le doigt posé sur une table&nbsp;: votre coude peut encore monter et descendre. Placer la pince et l’orienter demande six degrés de liberté, et ce bras en a&nbsp;sept.</p>
-<p>Celui qui reste laisse le coude parcourir un arc sans déranger la pince&nbsp;: plusieurs axes tournent ensemble et se compensent. C’est l’espace nul. NOVA_05 s’en sert pour ramener le bras vers sa posture de repos pendant que la pince suit sa route.</p>
+<h2>L’espace nul, ou comment exploiter la redondance du bras</h2>
+<p>Positionner et orienter la pince mobilise six degrés de liberté&nbsp;: trois en translation et trois en rotation. Le KUKA iiwa possède sept axes. Il est donc redondant&nbsp;: dans les limites de ses axes, il peut en général atteindre une même pose de la pince par une infinité de configurations.</p>
+<p>Les mouvements d’axes qui se compensent et laissent la pince immobile forment l’espace nul de la jacobienne, la matrice qui relie la vitesse des axes à celle de la pince. Dans cet espace, le coude décrit un arc autour de l’axe épaule-poignet.</p>
+<p>NOVA_05 y place une tâche secondaire&nbsp;: ramener le bras vers sa posture de repos. Le suivi du point visé reste la tâche principale, et l’amortissement du calcul n’y ajoute qu’un très faible écart.</p>
 <ul class="nul-axes" id="nova-axes" aria-label="Angles des sept axes, en direct"></ul>
 </div>
 <div class="scene" data-scene="nova-05-espace-nul" role="img" aria-label="Bras à sept axes boulonné sur un banc de métal percé. Sa pointe reste au contact d’une pointe fixe pendant que son coude parcourt un arc de cercle tracé en orange."></div>
 <div class="bas"><div class="reglages" data-reglages="nova-05-espace-nul"></div>
 <figcaption class="legende">Démonstration avec la géométrie de l’iiwa&nbsp;7, l’amortissement du projet et 40&nbsp;corrections par seconde. L’écart de la pointe est mesuré en direct.</figcaption></div>
 <div class="film"><video controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/nova-05-video-coude.jpg" data-src="video/nova-05-coude.mp4" aria-label="Dans Isaac Sim, deux cubes jaunes passent près du coude du bras pendant que sa pointe rejoint des cibles rouges."></video>
-<div><h3>Le coude à l’épreuve dans Isaac Sim</h3>
+<div><h3>Essai dans Isaac Sim, avec deux obstacles mobiles près du coude</h3>
 <p>Deux cubes jaunes de 8&nbsp;cm vont et viennent autour du coude pendant que la pince va d’une cible à l’autre. Sur une session de 20&nbsp;cibles, le bras les atteint toutes sans collision.</p></div></div>
 </div></figure>
 
 <section class="cadre bloc"><div class="regle">
 <div>
-<h2>Ce que l’agent gagne et ce qu’il perd</h2>
-<p class="intro">C’est le principe de l’apprentissage par renforcement&nbsp;: chaque action de l’agent reçoit une note, et il cherche seul à obtenir la meilleure.</p>
+<h2>La fonction de récompense</h2>
+<p class="intro">En apprentissage par renforcement, l’agent n’a aucun exemple à imiter. Après chaque action, il reçoit une récompense, positive ou négative, et il apprend la stratégie qui maximise leur somme. Huit termes traduisent ici les objectifs du projet&nbsp;: atteindre la cible, rester à distance des obstacles et bouger sans à-coups.</p>
 <table class="empile">
 <thead><tr><th>Terme</th><th>Effet</th><th class="n">Poids</th></tr></thead>
 <tbody>
@@ -513,9 +516,9 @@
 <div class="cadre">
 <p class="legende">Calcul groupé&nbsp;: la cinématique inverse des 128&nbsp;bras est résolue d’un seul bloc, chaque bras sur sa propre trajectoire.</p>
 <div>
-<h2>128&nbsp;bras s’entraînent en même temps</h2>
-<p>Un seul bras mettrait trop de temps à accumuler assez d’essais. J’en ai donc calculé 128 d’un bloc sur une seule carte graphique, une RTX&nbsp;4060. SAC a ainsi parcouru 3&nbsp;millions de pas en 2&nbsp;h&nbsp;35, soit environ 320&nbsp;pas par seconde. Un pas est une action d’un des bras.</p>
-<p>Simuler chaque onde du sonar aurait été trop lent&nbsp;: pendant cet entraînement, la distance au point le plus proche de chaque obstacle est calculée sur des volumes simplifiés, puis bruitée. SAC et TD3 relisent une mémoire d’un million de situations, par paquets de 1&nbsp;024.</p>
+<h2>Un entraînement parallèle sur 128&nbsp;bras</h2>
+<p>Un seul bras mettrait trop de temps à accumuler assez d’essais. J’en ai donc simulé 128 en parallèle sur une seule carte graphique, une RTX&nbsp;4060. SAC a ainsi parcouru 3&nbsp;millions de pas en 2&nbsp;h&nbsp;35, soit environ 320&nbsp;pas par seconde. Un pas est une action d’un des bras.</p>
+<p>Simuler chaque onde du sonar aurait été trop lent&nbsp;: pendant cet entraînement, la distance au point le plus proche de chaque obstacle est calculée sur des volumes simplifiés, puis bruitée. SAC et TD3 réutilisent une mémoire de rejeu d’un million de situations, par lots de 1&nbsp;024.</p>
 </div>
 <div>
 <h3>Les conditions de l’entraînement final</h3>
@@ -531,7 +534,7 @@
 
 <section class="cadre bloc resultats">
 <div class="tete-s"><h2>En simulation, 99&nbsp;% au pic et environ 88&nbsp;% en moyenne</h2>
-<p>J’ai comparé trois algorithmes d’apprentissage, SAC, TD3 et PPO, dans le même environnement et sur 3&nbsp;millions de pas. 99&nbsp;% est la meilleure mesure de SAC&nbsp;: 99&nbsp;réussites sur les 100&nbsp;derniers essais, une seule fois. Après 2,5&nbsp;millions de pas, la moyenne de SAC est de 88&nbsp;%. Un essai est réussi quand la pointe du bras arrive à moins de 2&nbsp;cm de la cible sans rien toucher.</p></div>
+<p>J’ai comparé SAC à deux autres algorithmes de référence, TD3 (<i lang="en">Twin Delayed DDPG</i>) et PPO (<i lang="en">Proximal Policy Optimization</i>), dans le même environnement et sur 3&nbsp;millions de pas. 99&nbsp;% est la meilleure mesure de SAC&nbsp;: 99&nbsp;réussites sur les 100&nbsp;derniers essais, une seule fois. Après 2,5&nbsp;millions de pas, la moyenne de SAC est de 88&nbsp;%. Un essai est réussi quand la pointe du bras arrive à moins de 2&nbsp;cm de la cible sans rien toucher.</p></div>
 <div class="grille-r">
 <div class="graphe" id="nova-reussite"></div>
 <div>
@@ -559,9 +562,9 @@
 
 <section class="cadre bloc"><div class="choix">
 <div class="pile">
-<h2>Pourquoi SAC, si TD3 fait aussi bien</h2>
-<p>Au pic, rien ne les départage, et TD3 finit même ses essais en moins d’actions. Mais TD3 apprend une seule réponse par situation, alors que SAC garde une part de hasard que l’entraînement règle lui-même.</p>
-<p>Entre 500&nbsp;000&nbsp;pas et la fin, le coefficient qui dose ce hasard est remonté de 0,33 à 0,78&nbsp;: l’algorithme pousse l’agent à garder plusieurs réponses possibles au lieu de se figer sur une seule.</p>
+<h2>Pourquoi retenir SAC plutôt que TD3</h2>
+<p>Au pic, rien ne les départage, et TD3 finit même ses essais en moins d’actions. La différence tient à la stratégie apprise. Celle de TD3 est déterministe&nbsp;: une seule action par situation. Celle de SAC est stochastique&nbsp;: elle garde une part de hasard, mesurée par l’entropie, que l’entraînement règle lui-même.</p>
+<p>Entre 500&nbsp;000&nbsp;pas et la fin, le coefficient d’entropie, qui dose ce hasard, est remonté de 0,33 à 0,78&nbsp;: l’algorithme pousse l’agent à garder plusieurs réponses possibles au lieu de se figer sur une seule.</p>
 <p>Cet avantage reste à mesurer dans une physique que l’agent n’a jamais vue.</p>
 </div>
 <figure class="photo"><img src="img/nova-05-agent-1.jpg" width="557" height="875" loading="lazy" alt="Capture d’Isaac Sim : le bras se tient à gauche d’un pilier sombre qui lui barre l’accès à une sphère rouge."><figcaption>Agent SAC entraîné, dans Isaac Sim&nbsp;: le bras s’écarte d’un obstacle mobile.</figcaption></figure>
@@ -572,7 +575,7 @@
 <div><h2>Prochaines étapes</h2>
 <ul class="reste">
 <li><b>Changer de simulateur.</b> La validation dans Gazebo Harmonic avec ROS&nbsp;2 est conçue et reste à faire. Le réseau, exporté au format d’échange ONNX, y affrontera le courant et la traînée, absents de l’entraînement final.</li>
-<li><b>Rendre l’amortissement variable.</b> Avec λ fixe, le bras prend un léger retard près des postures bloquées. La démonstration des 128&nbsp;bras relie déjà λ à la manipulabilité&nbsp;; il reste à le faire pour l’agent.</li>
+<li><b>Rendre l’amortissement variable.</b> Avec λ fixe, le bras prend un léger retard près des singularités. La démonstration des 128&nbsp;bras relie déjà λ à la manipulabilité&nbsp;; il reste à le faire pour l’agent.</li>
 <li><b>Passer au vrai bras.</b> Tous les résultats de cette page viennent de la simulation.</li>
 </ul>
 </div>
@@ -970,13 +973,13 @@
 </section>
 
 <section class="cadre bloc">
-<div class="deux"><h2>Comment la scène lit un panneau</h2><p class="intro">Dans la démonstration ci-dessus, la caméra 3D du véhicule donne une image de 160&nbsp;×&nbsp;120&nbsp;pixels, dix fois par seconde. Chaque image passe par cinq questions, toujours dans le même ordre.</p></div>
+<div class="deux"><h2>Comment la scène lit un panneau</h2><p class="intro">Dans la démonstration ci-dessus, la caméra 3D du véhicule donne une image de 160&nbsp;×&nbsp;120&nbsp;pixels, dix fois par seconde. Chaque image suit une chaîne de traitement en cinq étapes, de la couleur des pixels à la consigne de vitesse.</p></div>
 <ol class="etapes">
-<li><b>Est-ce rouge&nbsp;?</b>Un pixel est gardé si sa couleur est vive et proche du rouge pur. Le reste est écarté&nbsp;: c’est le masque.</li>
-<li><b>Est-ce un panneau&nbsp;?</b>Les pixels voisins forment des régions. Un rond ou un octogone passe, un toit est refusé.</li>
-<li><b>Lequel&nbsp;?</b>La région est ramenée à 32&nbsp;×&nbsp;32&nbsp;pixels et comparée à des panneaux modèles, les gabarits. Il faut une ressemblance d’au moins 0,62 sur 1.</li>
-<li><b>Est-ce sûr&nbsp;?</b>Il faut trois images de suite avec la même réponse, soit trois dixièmes de seconde.</li>
-<li><b>Quelle vitesse&nbsp;?</b>La limite donne la consigne&nbsp;: la vitesse que les moteurs doivent tenir. Ici, un panneau 50 demande 20&nbsp;cm/s.</li>
+<li><b>Segmentation par couleur</b>Un pixel est gardé si sa couleur est vive et proche du rouge pur. Le reste est écarté&nbsp;: c’est le masque.</li>
+<li><b>Analyse de la forme</b>Les pixels voisins sont regroupés en régions. Seuls les contours ronds ou octogonaux sont conservés&nbsp;; un toit rouge, par exemple, est rejeté.</li>
+<li><b>Reconnaissance</b>La région est ramenée à 32&nbsp;×&nbsp;32&nbsp;pixels et comparée à des panneaux modèles, les gabarits. Il faut une ressemblance d’au moins 0,62 sur 1.</li>
+<li><b>Confirmation</b>Il faut trois images de suite avec la même réponse, soit trois dixièmes de seconde.</li>
+<li><b>Consigne de vitesse</b>La limite donne la consigne&nbsp;: la vitesse que les moteurs doivent tenir. Ici, un panneau 50 demande 20&nbsp;cm/s.</li>
 </ol>
 <div class="moitie cas"><p>Le panneau de fin de limitation n’a pas de rouge. S’il ne trouve ni rond ni octogone rouge, le programme cherche donc un disque blanc barré. Ses candidats sont en gris sur le masque.</p><p>La taille du panneau dans l’image donne sa distance. Vers 30&nbsp;cm, le stop sort du champ&nbsp;: le véhicule finit son freinage en comptant le chemin parcouru.</p></div>
 </section>
@@ -1086,7 +1089,7 @@
 <header class="cadre tete">
 <a class="retour" href="#projets">Tous les projets</a>
 <h1>Bras à six axes, imprimé en 3D et mis en équations</h1>
-<p class="chapeau">Six servomoteurs commandés par une Arduino Mega&nbsp;: cinq pour les articulations, le sixième pour la pince. Un tableau de six lignes sert à calculer la position de la pince.</p>
+<p class="chapeau">Six servomoteurs commandés par une Arduino Mega&nbsp;: cinq pour les articulations, le sixième pour la pince. Le modèle géométrique direct, établi par la méthode de Denavit-Hartenberg, donne la position de la pince à partir de l’angle des moteurs.</p>
 </header>
 
 <dl class="cadre fiche">
@@ -1110,7 +1113,7 @@
 <div class="texte">
 <h2>Le bras monté</h2>
 <p>Les moteurs font partie de la structure. Chacun est vissé dans une pièce imprimée et porte la suivante directement sur son axe.</p>
-<p>En contrepartie, l’épaule et le coude portent aussi le poids des moteurs placés plus loin sur le bras. Le servomoteur du coude est plus gros que les deux bleus, au poignet et sous la pince.</p>
+<p>En contrepartie, l’épaule et le coude portent aussi le poids des moteurs placés plus loin sur le bras, et doivent fournir un couple plus élevé. Le servomoteur du coude est plus gros que les deux bleus, au poignet et sous la pince.</p>
 <p>J’ai aussi cherché la tension qui convient au fonctionnement du bras. Il faisait partie d’un projet plus large : une chaîne de production miniature automatisée.</p>
 </div>
 <figure class="photo"><img src="img/bras-6-axes-cablage.jpg" width="1085" height="678" loading="lazy" alt="Carte Arduino Mega 2560 et platine d’essai reliées aux câbles des servomoteurs"><figcaption>L’Arduino Mega 2560 et la platine d’essai.</figcaption></figure>
@@ -1131,15 +1134,15 @@
 <div class="deux">
 <h2>À quoi sert un tableau DH</h2>
 <div class="texte">
-<p>Un programme connaît l’angle qu’il demande à chaque moteur. Pour prendre un objet, il doit aussi savoir où se trouve la pince. Le tableau de <span class="nc">Denavit-Hartenberg</span>, ou DH, permet de passer des angles à cette position.</p>
-<p>Il découpe le bras en segments. Chaque ligne décrit le trajet d’une articulation à la suivante, toujours avec les quatre mêmes gestes. Quand le moteur tourne, seul θ change. Les trois autres valeurs sont fixes.</p>
+<p>Le programme commande des angles, mais la tâche se définit dans l’espace&nbsp;: pour prendre un objet, il faut connaître la position de la pince. Le modèle géométrique direct établit ce lien. Je l’ai construit avec les paramètres de <span class="nc">Denavit-Hartenberg</span>, ou DH, une convention courante en robotique.</p>
+<p>Un repère est attaché à chaque articulation. Chaque ligne du tableau décrit le passage d’un repère au suivant par quatre transformations élémentaires, deux rotations et deux translations. Quand le moteur tourne, seul θ change. Les trois autres valeurs sont fixes.</p>
 </div>
 </div>
 <ul class="gestes">
-<li><b>θ</b>Tourner autour de l’axe du moteur</li>
-<li><b>d</b>Avancer le long de cet axe</li>
-<li><b>a</b>Se décaler jusqu’à l’axe suivant</li>
-<li><b>α</b>Basculer pour s’aligner sur lui</li>
+<li><b>θ</b>Rotation autour de l’axe du moteur</li>
+<li><b>d</b>Translation le long de cet axe</li>
+<li><b>a</b>Translation jusqu’à l’axe suivant</li>
+<li><b>α</b>Rotation pour s’aligner sur lui</li>
 </ul>
 </section>
 
@@ -1175,8 +1178,8 @@
 <div class="deux">
 <h2>Du tableau à la position de la pince</h2>
 <div class="texte">
-<p>Les quatre gestes d’une ligne tiennent dans une matrice de quatre lignes et quatre colonnes. En multipliant les six matrices dans l’ordre, on obtient T<sub>06</sub>, qui va de la base à la pince.</p>
-<p>Ses trois premières colonnes disent comment la pince est orientée. La dernière donne sa position en millimètres&nbsp;: ce sont les x, y et z affichés plus haut.</p>
+<p>Les quatre transformations d’une ligne se composent en une matrice de transformation homogène, de dimension 4&nbsp;×&nbsp;4. Le produit des six matrices, dans l’ordre, donne T<sub>06</sub>, la pose de la pince dans le repère de la base.</p>
+<p>Ses trois premières colonnes décrivent l’orientation de la pince. La dernière donne sa position en millimètres&nbsp;: ce sont les x, y et z affichés plus haut.</p>
 <div class="generale"><span>T<sub>i</sub> =</span><table class="mat" aria-label="Matrice générale d’une ligne du tableau"><tbody><tr><td>cos θ</td><td>−sin θ cos α</td><td>sin θ sin α</td><td>a cos θ</td></tr><tr><td>sin θ</td><td>cos θ cos α</td><td>−cos θ sin α</td><td>a sin θ</td></tr><tr><td>0</td><td>sin α</td><td>cos α</td><td>d</td></tr><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>
 </div>
 </div>
@@ -1430,8 +1433,8 @@
   [data-vue="suiveur-de-mur"] .roles dd{font-size:15px;color:var(--p-encre2)}
 }
 </style>
-<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Longer un mur et esquiver les obstacles</h1>
-<p class="chapeau">Il mesure la distance au mur avec un capteur à ultrasons placé à droite. Un second capteur surveille la voie devant lui. J’ai construit ce prototype pour valider une navigation réactive simple&nbsp;: le robot décide après chaque mesure.</p></header>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Un robot mobile qui suit un mur et évite les obstacles</h1>
+<p class="chapeau">J’ai construit ce prototype pour valider une navigation réactive&nbsp;: sans carte ni trajet prévu, le robot décide à partir de chaque nouvelle mesure. Un capteur à ultrasons placé à droite mesure la distance au mur, un second surveille la voie devant lui.</p></header>
 <dl class="cadre fiche">
 <div><dt>Période</dt><dd>Avril et mai 2025, projet académique</dd></div>
 <div><dt>Commande</dt><dd>Arduino Mega 2560, programme en C++</dd></div>
@@ -1449,7 +1452,7 @@
 
 <section class="cadre bloc">
 <div class="regle"><h2>Comment le robot décide</h2>
-<p>Le programme lit les deux capteurs, choisit une réponse, puis recommence. Le test de l’obstacle passe en premier. Si la voie est libre, seule la distance au mur compte. Pour tourner, le robot fait aller une roue plus vite que l’autre.</p></div>
+<p>Le programme lit les deux capteurs, choisit une réponse, puis recommence. Le test de l’obstacle passe en premier. Si la voie est libre, seule la distance au mur compte. Pour tourner, il fait varier l’écart de vitesse entre ses deux roues&nbsp;: c’est l’entraînement différentiel.</p></div>
 <div class="cas" id="suiveur-cas">
 <div data-cas="obstacle"><p><b>Obstacle devant</b>Le robot arrête d’avancer et esquive.</p></div>
 <div data-cas="pres"><p><b>Trop près du mur</b>Il s’en écarte.</p></div>
@@ -1488,7 +1491,7 @@
 
 <section class="cadre bloc limites">
 <div><h2>Limites et corrections</h2>
-<p class="avant">Le prototype a validé le principe. Il garde quatre limites. Les trois premières se voient dans la simulation en haut de la page, où le mode PID essaie leurs corrections&nbsp;: le virage est dosé selon l’écart au mur, les mesures sont filtrées et les capteurs restent lus pendant l’esquive.</p>
+<p class="avant">Le prototype a validé le principe. Il garde quatre limites. Les trois premières se voient dans la simulation en haut de la page, où le mode PID essaie leurs corrections&nbsp;: un correcteur PID (proportionnel, intégral, dérivé) dose le virage selon l’écart au mur, les mesures sont filtrées et les capteurs restent lus pendant l’esquive.</p>
 <div class="defile"><table class="empile">
 <thead><tr><th>Constat</th><th>Cause</th><th>Correction envisagée</th></tr></thead>
 <tbody>
@@ -1751,7 +1754,7 @@
 [data-vue="coffre-fort"] .plan li{grid-template-columns:minmax(0,1fr)}
 }
 </style>
-<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Coffre-fort à badge et mot de passe</h1><p class="chapeau">Un badge réveille l’écran et le clavier, puis un code ouvre la porte. Une boîte en carton, une carte Arduino et 212&nbsp;lignes de C++&nbsp;: j’ai conçu, câblé et programmé l’ensemble.</p></header>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Coffre-fort à badge et mot de passe</h1><p class="chapeau">Un système d’accès à double authentification&nbsp;: un badge RFID active l’écran et le clavier, puis un mot de passe déverrouille la porte. J’ai conçu, câblé et programmé l’ensemble autour d’une carte Arduino&nbsp;Uno.</p></header>
 <dl class="cadre fiche"><div><dt>Année</dt><dd>2022-2023</dd></div><div><dt>Cadre</dt><dd>Projet individuel d’électronique embarquée, 2<sup>e</sup>&nbsp;année à l’EIDIA</dd></div><div><dt>Matériel</dt><dd>Arduino Uno, lecteur RC522, clavier&nbsp;4&nbsp;×&nbsp;4, écran LCD, servomoteur</dd></div><div><dt>Programme</dt><dd>C++, liaisons SPI et I2C</dd></div></dl>
 
 <figure class="plateau plateau--kraft"><div class="poste">
@@ -1765,7 +1768,7 @@
 <figure class="photo"><img src="img/coffre-fort-photo.jpg" width="1540" height="866" loading="lazy" alt="Photo du coffre terminé : boîte noire, écran bleu qui affiche « Entrer votre mot de passe », clavier, volant à chevilles de bois. Le lecteur RFID sort d’une fente du couvercle, ses fils débranchés."></figure>
 <div class="texte"><h2 style="margin-bottom:20px">Le prototype</h2>
 <p>L’écran, le clavier et trois voyants sont fixés sur la porte. Le lecteur de badge passe par une fente du couvercle. Le reste du montage devait être caché à l’intérieur.</p>
-<p>Je voulais deux sécurités qui dépendent l’une de l’autre. Le badge seul n’ouvre rien, et le mot de passe seul n’est même pas lu.</p></div>
+<p>La sécurité repose sur deux vérifications successives, dont la seconde dépend de la première. Le badge seul n’ouvre pas la porte, et sans badge valide, le programme ne lit pas le clavier.</p></div>
 </section>
 
 <section class="sombre"><div class="cadre bloc atelier">
@@ -1773,7 +1776,7 @@
 <p class="intro">Chaque trait est une ligne du programme. En orange, celles qui ont réglé les trois problèmes rencontrés pendant la mise au point. En pointillés, l’identifiant du badge et le mot de passe.</p>
 <div id="coffre-carte"></div></div>
 <div>
-<article class="defaut"><div><h3>Le coffre se figeait après le badge</h3><p>Le badge était reconnu, puis plus rien&nbsp;: le clavier ne répondait pas et l’écran gardait le même message. La communication avec le badge restait ouverte. Le programme la coupe maintenant dès la validation.</p><button type="button" class="touche" data-rejouer="fige">Rejouer sur le coffre</button></div>
+<article class="defaut"><div><h3>Le coffre se figeait après le badge</h3><p>Le badge était reconnu, mais le programme restait bloqué ensuite&nbsp;: le clavier ne répondait pas et l’écran gardait le même message. La communication avec le badge restait ouverte. Le programme la coupe maintenant dès la validation.</p><button type="button" class="touche" data-rejouer="fige">Rejouer sur le coffre</button></div>
 <figure class="essai" data-lcd="  Entrer votre  |  mot de passe  "><div class="frappe" role="img" aria-label="2 5 8 0 : touches ignorées"><span>2</span><span>5</span><span>8</span><span>0</span></div><figcaption><b>Avant.</b> Quatre touches plus tard, rien n’a changé</figcaption></figure>
 <figure class="essai" data-lcd="Mot de passe : |****"><div class="frappe lue" role="img" aria-label="2 5 8 0 : touches lues"><span>2</span><span>5</span><span>8</span><span>0</span></div><figcaption><b>Après.</b> Chaque touche est lue</figcaption></figure>
 <pre><code><i>74</i>rfid.PICC_HaltA();</code><code><i>75</i>rfid.PCD_StopCrypto1();</code></pre></article>
@@ -1795,7 +1798,7 @@
 <li><b>Servomoteur</b><span>Il ouvre et ferme après la saisie du code</span></li>
 <li><b>LED et buzzer</b><span>Ils signalent la réussite ou l’échec</span></li>
 <li><b>Badge</b><span>Ajouté en dernier, comme condition pour activer tout le reste</span></li>
-<li><b>Boîte</b><span>Achat du carton, fabrication, puis plusieurs essais</span></li></ol></div>
+<li><b>Boîte</b><span>Fabrication, intégration du montage, puis plusieurs essais</span></li></ol></div>
 <figure class="photo"><img src="img/coffre-fort-montage.jpg" width="685" height="481" loading="lazy" alt="Photo du montage sur une table : carte Arduino Uno, plaque d’essai, lecteur RFID, clavier, écran et servomoteur reliés par des fils de couleur."><figcaption>Le montage étalé sur une table, avant la mise en boîte.</figcaption></figure>
 </section>
 
@@ -1998,7 +2001,7 @@
 @media (max-width:600px){[data-vue="codes-mrz"] .scene{height:470px}[data-vue="codes-mrz"] .calcul th{padding-right:12px}[data-vue="codes-mrz"] .calcul td{min-width:30px;font-size:14px}[data-vue="codes-mrz"] .segment button{padding-inline:11px}}
 </style>
 <header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Un générateur de codes MRZ pour des cartes professionnelles</h1>
-<p class="chapeau">Les deux lignes en bas d’une carte d’identité ou d’un passeport sont écrites pour les machines. Pendant mon stage au Gabon, j’ai programmé en Python un générateur de ces lignes, destiné aux cartes d’agents publics.</p></header>
+<p class="chapeau">La MRZ (<i lang="en">machine-readable zone</i>) est la zone de lecture automatique des pièces d’identité&nbsp;: des lignes de caractères normalisées, conçues pour être lues par une machine. Pendant mon stage au Gabon, j’ai programmé en Python un générateur de MRZ à deux lignes, destiné aux cartes d’agents publics.</p></header>
 <dl class="cadre fiche">
 <div><dt>Période</dt><dd>Juillet à septembre 2024</dd></div>
 <div><dt>Cadre</dt><dd>Stage, Initial Développement, Gabon</dd></div>
@@ -2024,8 +2027,8 @@
 </figure>
 
 <section class="cadre bloc deux"><h2>À quoi sert le chiffre de contrôle</h2>
-<div class="texte"><p>Une machine peut confondre un 8 et un B, et une personne peut se tromper en recopiant un numéro. Le code porte donc de quoi se vérifier.</p>
-<p>Chaque caractère vaut un nombre&nbsp;: 0 à 9 pour les chiffres, 10 à 35 pour les lettres, 0 pour un chevron. On le multiplie par 7, 3 ou 1, à tour de rôle, puis on additionne. Le dernier chiffre de la somme est imprimé à côté du champ. À la lecture, on refait le calcul&nbsp;: si le résultat diffère, il y a une erreur.</p>
+<div class="texte"><p>Une machine peut confondre un 8 et un B, et une personne peut se tromper en recopiant un numéro. La norme ajoute donc des chiffres de contrôle, calculés à partir des données, qui permettent de détecter ces erreurs.</p>
+<p>Chaque caractère vaut un nombre&nbsp;: 0 à 9 pour les chiffres, 10 à 35 pour les lettres, 0 pour un chevron. On le multiplie par 7, 3 ou 1, à tour de rôle, puis on additionne. Le dernier chiffre de cette somme pondérée, son reste modulo&nbsp;10, est imprimé à côté du champ. À la lecture, on refait le calcul&nbsp;: si le résultat diffère, il y a une erreur.</p>
 <p>Le dernier chiffre de la ligne, «&nbsp;Ensemble&nbsp;», contrôle tous les champs d’un coup. Ces chiffres repèrent la plupart des erreurs, mais ils ne prouvent pas qu’une carte est authentique&nbsp;: la méthode de calcul est publique.</p></div></section>
 
 <section class="cadre bloc"><div class="deux"><h2>Plus d’un million d’entrées à nettoyer</h2>
@@ -2176,7 +2179,7 @@
 <div class="plateau">
 <div class="studio">
 <div class="scene" data-scene="pub-jus-plateau" data-affiche="img/pub-jus-plateau.jpg" role="img" aria-label="Le plateau de tournage en 3D&nbsp;: la bouteille au centre, une caméra et son cône de vue, un grand fond jaune courbé qui sert de sol et de mur, les glaçons ou les fruits en orbite."></div>
-<video class="moniteur" controls muted loop playsinline preload="none" width="1080" height="1920" poster="img/pub-jus-plan-2.jpg" data-src="video/pub-jus.mp4" aria-label="Le film, calé sur la même image que le plateau"></video>
+<video data-pilote class="moniteur" controls muted loop playsinline preload="none" width="1080" height="1920" poster="img/pub-jus-plan-2.jpg" data-src="video/pub-jus.mp4" aria-label="Le film, calé sur la même image que le plateau"></video>
 <ol class="recits" data-recits>
 <li data-de="1"><h3>Gros plan</h3><p>La bouteille est posée au sol. La caméra&nbsp;1 tourne de 163° autour d’elle, à moins de 2&nbsp;m, et vise l’étiquette.</p></li>
 <li data-de="80" hidden><h3>Glaçons</h3><p>On passe à la caméra&nbsp;2. Au même instant, le sol descend de 1,97&nbsp;m d’un coup. La bouteille n’a pas bougé, mais elle semble flotter. Les glaçons font un tour complet.</p></li>
@@ -2331,7 +2334,7 @@
 <div class="duo">
 <div class="scene" data-scene="mclaren-plateau" data-affiche="img/mclaren-plateau.jpg" role="img" aria-label="Le plateau vu de l’extérieur&nbsp;: une route sinueuse entre des panneaux blancs, un tunnel droit à deux galeries, puis une grande boucle. Une petite voiture blanche suit la route. Une caméra orange se déplace près d’elle et la vise toujours."></div>
 <div class="ecran">
-<video data-film controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/mclaren-film.jpg" data-src="video/mclaren-film.mp4" aria-label="L’image du film au même instant"></video>
+<video data-pilote data-film controls muted loop playsinline preload="none" width="1920" height="1080" poster="img/mclaren-film.jpg" data-src="video/mclaren-film.mp4" aria-label="L’image du film au même instant"></video>
 </div>
 <div class="reglages" data-reglages="mclaren-plateau"></div>
 <div class="infos">
@@ -2412,7 +2415,7 @@
 @media (max-width:900px){[data-vue="prevision-lstm"] .mesures{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){[data-vue="prevision-lstm"] .donnees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Prévoir un cours de bourse avec un réseau LSTM</h1><p class="chapeau">J’ai entraîné un petit réseau de neurones à lire soixante jours de cours d’AMD, de Boeing ou de Cisco, puis à proposer le cours du lendemain.</p></header>
+<header class="cadre tete"><a class="retour" href="#projets">Tous les projets</a><h1>Prévoir un cours de bourse avec un réseau LSTM</h1><p class="chapeau">Un LSTM (<i lang="en">Long Short-Term Memory</i>) est un réseau de neurones récurrent, adapté aux séries temporelles. J’ai entraîné ce modèle à prévoir le cours du lendemain d’AMD, de Boeing ou de Cisco à partir des soixante séances précédentes.</p></header>
 <dl class="cadre fiche">
 <div><dt>Date</dt><dd>Juin 2025</dd></div>
 <div><dt>Données</dt><dd>Cours de clôture, de&nbsp;2010 à fin&nbsp;2023</dd></div>
@@ -2420,19 +2423,19 @@
 <div><dt>Outils</dt><dd>Python, TensorFlow et Keras, <span style="white-space:nowrap">scikit-learn</span>, yfinance</dd></div>
 </dl>
 <figure class="plateau"><div class="scene" data-scene="prevision-lstm-principale" data-affiche="img/vignette-prevision-lstm.jpg" role="img" aria-label="Machine imaginaire qui montre le calcul du réseau. Une lame verte découpée selon le cours de bourse défile sur un banc. Soixante palpeurs relèvent les soixante derniers jours, une tête orange les lit un par un, cinquante barrettes montent ou descendent, puis un curseur sur une colonne graduée se place à la valeur prévue."></div>
-<div class="cadre"><div class="reglages" data-reglages="prevision-lstm-principale"></div><figcaption class="legende">Cette machine imaginaire montre le calcul&nbsp;: le cours réel en vert, la prévision en orange. Une prévision sur douze est montrée au ralenti.</figcaption></div></figure>
+<div class="cadre"><div class="reglages" data-reglages="prevision-lstm-principale"></div><figcaption class="legende">Cette machine illustre le calcul du réseau&nbsp;: le cours réel en vert, la prévision en orange. Une prévision sur douze est montrée au ralenti.</figcaption></div></figure>
 
 <section class="cadre bloc">
-<div class="entre"><div><h2>La prévision suit, avec un peu de retard</h2><p>Les 80&nbsp;% les plus anciens des cours servent à entraîner le réseau, les 20&nbsp;% restants à le tester. Sur la partie test, la prévision suit la tendance avec environ une semaine de bourse de retard.</p></div>
+<div class="entre"><div><h2>Une tendance bien suivie, avec un retard</h2><p>Les 80&nbsp;% les plus anciens des cours servent à entraîner le réseau, les 20&nbsp;% restants à le tester. Sur la partie test, la prévision suit la tendance avec environ une semaine de bourse de retard.</p></div>
 <div class="segment" role="group" aria-label="Action affichée"><button type="button" data-lstm-action="AMD">AMD</button><button type="button" data-lstm-action="BA">Boeing</button><button type="button" data-lstm-action="CSCO">Cisco</button></div></div>
 <div class="graphe" id="lstm-courbe" role="img" aria-label="Cours réel et prévision de l’action choisie. En haut, toute la période de 2010 à fin 2023. En bas, la partie test, de 2021 à fin 2023."></div>
 <p class="lu mono" id="lstm-lecture" data-vide="Pointer ou toucher la courbe pour lire une séance">Pointer ou toucher la courbe pour lire une séance</p>
 </section>
 
 <section class="cadre bloc mesures">
-<div class="texte"><h2>Plus une action bouge, plus elle est dure à prévoir</h2>
+<div class="texte"><h2>L’erreur augmente avec la volatilité</h2>
 <p>J’ai entraîné la même architecture sur trois actions pour voir l’effet de la volatilité, autrement dit de l’ampleur des mouvements du cours.</p>
-<p>Le réseau prolonge ce qu’il vient de lire. Quand le cours avance à petits pas, cela suffit. Quand il bondit, la prévision met quelques séances à le rattraper et l’erreur grandit.</p>
+<p>La prévision reste proche des derniers cours lus. Elle est donc précise quand le cours varie peu. Lors d’une variation brusque, elle met quelques séances à s’ajuster et l’erreur augmente.</p>
 <p>En cinq séances, AMD se déplace en moyenne de près de 5&nbsp;%, contre environ 2&nbsp;% pour Cisco. L’erreur de prévision suit le même ordre.</p></div>
 <div><div class="graphe" id="lstm-erreurs" role="img" aria-label="Variation moyenne du cours en cinq séances, puis erreur moyenne de prévision. AMD : 4,7 % et 4,2 %. Boeing : 3,4 % et 2,8 %. Cisco : 1,9 % et 1,7 %."></div>
 <p class="legende">Moyennes sur la partie test, en pourcentage du cours (pour l’erreur, c’est la mesure MAPE).</p></div>
@@ -2451,7 +2454,7 @@
 <li><b>Plus de données.</b> Ajouter les volumes échangés et des indicateurs économiques. Aujourd’hui, le réseau ne lit que le cours.</li>
 <li><b>Un autre modèle.</b> Associer le LSTM à ARIMA, une méthode statistique classique. Ajouter un mécanisme d’attention, qui pèse l’importance de chaque séance, pour les événements ponctuels.</li>
 <li><b>De meilleurs réglages.</b> Optimiser les hyperparamètres, les choix faits avant l’entraînement, comme la taille du réseau.</li>
-<li><b>Un point de repère.</b> Comparer les résultats à la règle la plus simple, «&nbsp;demain vaudra comme aujourd’hui&nbsp;».</li>
+<li><b>Un point de repère.</b> Comparer les résultats au modèle de persistance, qui prend le cours du jour comme prévision du lendemain.</li>
 <li><b>Une mise à l’échelle séparée.</b> Ramener les cours entre 0 et 1 à partir de la seule partie d’entraînement.</li>
 </ul>
 </div>
@@ -2460,9 +2463,9 @@
 </article>
 </main>
 <footer class="pied" id="contact"><div class="cadre">
-<div class="appel"><p>Je cherche un poste ou une mission en robotique</p>
+<div class="appel"><p>À l’écoute d’opportunités en robotique</p>
 <div class="liens"><a class="bouton bouton--fort" href="mailto:mesnadbabala@gmail.com">mesnadbabala@gmail.com</a><a class="bouton" href="https://www.linkedin.com/in/vicky-demesnad-babala-236a50300">LinkedIn</a><a class="bouton" href="https://github.com/vickydemes21">GitHub</a></div></div>
-<p class="credit">Modèle 3D du KUKA iiwa&nbsp;: iiwa_stack, Technische Universität München, licence BSD. Les autres scènes sont modélisées en code avec three.js. <a href="licences.txt">Licences</a></p>
+<p class="credit">© Vicky Demesnad Babala · <a href="licences.txt">Licences</a></p>
 </div></footer>
 <script src="js/three.js"></script>
 <script src="js/atelier.js"></script>
@@ -2485,5 +2488,6 @@
 <script src="js/scenes/prevision-lstm.js"></script>
 <script src="js/site.js"></script>
 <script src="js/visionneuse.js"></script>
+<script src="js/videos.js"></script>
 </body>
 </html>
